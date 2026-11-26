@@ -1,0 +1,163 @@
+# Testfälle – Tempus
+
+Stand: 26.11.2026 · Status: vorbereitet, nicht ausgeführt. Diese wiederholbaren manuellen Fälle decken die in Aufgabe 6 genannten Kernbereiche risikobasiert ab. Ausgangsdaten und Rechenwege: [Testdaten](Testdaten.md), Rollenrechte: [Rollen und Testkonten](Rollen-und-Testkonten.md), Methoden und Risiken: [Testkonzept](Testkonzept.md) und [Risiken und Prioritäten](Risiken-und-Prioritaeten.md).
+
+## Allgemeine Voraussetzungen und Protokollierung
+
+Pro unabhängigem Fall eine frische Arbeitskopie der Demodatenbank nach [Testumgebung und Softwarestand](Testumgebung-und-Softwarestand.md) verwenden. Die dort vorgesehenen zusätzlichen Testkonten nach Testdaten Abschnitt 2 über die Administration anlegen; Rollen und Projektzuordnungen überprüfen. Auf dem Testserver zuerst Freigabe, Konten und Isolation klären. Vor dem Test prüfen, dass die gewählten Zeiträume offen und frei von widersprechenden Buchungen, Abwesenheiten und laufenden Uhren sind. Falls die Voraussetzung nicht erfüllbar ist: **blockiert**, mit Grund; nicht als bestanden markieren.
+
+Tests mit einer Uhrzeit dürfen nur ausgeführt werden, wenn die Zeit nicht in der Zukunft liegt. Den Stichtag dokumentieren; Monatswerte hängen vom heutigen Datum ab. Tests, die Änderungen vornehmen, beginnen jeweils mit frischem Ausgangszustand, ausser wenn ausdrücklich auf einen vorherigen Schritt im selben Fall verwiesen wird. Nach Abschluss Anwendung beenden und für den nächsten Fall eine neue Kopie verwenden. Ein Test ist bestanden, wenn **alle** Soll-Ergebnisse zutreffen; sonst fehlgeschlagen bzw. bei fehlender Voraussetzung blockiert.
+
+Für jeden Lauf festhalten: Fall-ID, Datum/Uhrzeit und ausführende Person, Version/Commit bzw. Paketstand, Umgebung/URL, Browser und Version, Rolle, Ausgangsdaten, Soll, tatsächliches Ergebnis, Status sowie Beleg oder Fehler-ID. Keine Passwörter, Cookies oder echten Personendaten in Belegen aufnehmen. Die Fälle unten sind noch keine Ergebnisnachweise.
+
+## Zeiterfassung und Datenbestand
+
+### ZEIT-01 – Buchung speichern, ändern und löschen
+
+**Risiko/Anforderung:** R03–R05; F01, F02, F06, F15 · **Priorität:** P0/P1 · **Rolle/Daten:** `test.vollzeit`, TD-01/TD-02. Zusätzlich `samira` für Projektbericht.
+
+**Ausgangszustand:** Testkonto ohne Buchungen; 23.11.2026 offen, Kundenportal vorhanden. Monatliche persönliche Arbeitssumme und Kundenportal-Gesamtsumme vor der Buchung notieren.
+
+1. Als `test.vollzeit` eine Buchung am 23.11. für Kundenportal, 08:00–12:30 mit 30 Minuten Pause anlegen.
+2. Journal und Monatsauswertung erneut öffnen; anschliessend als `samira` den Projektbericht für November abrufen und Summen notieren.
+3. Als `test.vollzeit` das Ende auf 13:30 ändern und erneut speichern. Monatsauswertung und als `samira` den Projektbericht erneut abrufen.
+4. Als `test.vollzeit` die Buchung löschen und Journal sowie Summen erneut abrufen.
+
+**Soll:** Schritt 1 ergibt 240 Minuten, die nach erneutem Abruf bestehen bleiben. Schritt 3 ergibt 300 Minuten; persönliches Monatstotal und Projektgesamtsumme steigen gegenüber Schritt 2 jeweils um 60 Minuten. Nach dem Löschen fehlt die Buchung; beide Summen sind wieder auf dem vor Schritt 1 notierten Wert. Bei parallelen Änderungen durch andere Personen ist der Fall ungültig und isoliert zu wiederholen.
+
+### ZEIT-02 – Grenzen und Konflikt
+
+**Risiko/Anforderung:** R06; F02–F03 · **Priorität:** P1 · **Rolle/Daten:** `test.vollzeit`, TD-03 und TD-10.
+
+1. Am 23.11. eine Buchung 08:00–12:00 ohne Pause und eine weitere 12:00–13:00 ohne Pause für Kundenportal speichern.
+2. Eine dritte Buchung 11:30–12:30 ohne Pause versuchen.
+3. Auf einem anderen freien vergangenen Tag eine Buchung 23:00–24:00 ohne Pause speichern.
+
+**Soll:** Die ersten beiden Buchungen sind zulässig und ergeben zusammen 300 Minuten. Die überlappende Buchung wird mit Hinweis auf die Überschneidung abgewiesen; die beiden vorhandenen bleiben unverändert. Die Buchung mit Tagesende 24:00 ergibt 60 Minuten.
+
+### ZEIT-03 – Stempeluhr
+
+**Risiko/Anforderung:** R04; F04–F05 · **Priorität:** P1 · **Rolle:** `test.vollzeit`.
+
+**Voraussetzung:** Heute ist ein offener Tag ohne bewilligte Abwesenheit; ein Projekt ist vorhanden und keine Uhr läuft.
+
+1. Uhr für Kundenportal starten und sofort versuchen, eine zweite Uhr zu starten.
+2. Nach mindestens einer vollen Minute die erste Uhr mit 0 Minuten Pause stoppen und das Journal erneut öffnen.
+3. Eine neue Uhr starten und verwerfen; das Journal erneut lesen.
+
+**Soll:** Zweiter Start wird abgewiesen. Nach dem Stoppen ist eine Buchung ab gespeicherter Startminute bis zur Stoppminute vorhanden; die Uhr ist beendet. Das Verwerfen erzeugt keine weitere Buchung. Die tatsächlichen Zeiten und den Vergleich festhalten. Die Aufteilung über Mitternacht ist ein zusätzlicher gesondert vorzubereitender Fall und wird durch diesen Fall nicht belegt.
+
+## Abrechnung, Teilzeit und Abwesenheiten
+
+### ABR-01 – Teilzeit und planfreier Tag
+
+**Risiko/Anforderung:** R01; F07–F08, F12 · **Priorität:** P0 · **Rolle/Daten:** `test.teilzeit`, TD-04 und TD-05 in getrennten frischen Läufen.
+
+1. Lauf A: Wochenplan und Anfangssaldo prüfen; am Montag 23.11. 08:00–16:30 mit 30 Minuten Pause buchen. Tages- und Monatsauswertung öffnen.
+2. Lauf B mit frischem Ausgangszustand: am Mittwoch 25.11. 08:00–10:00 ohne Pause buchen; Tages- und Monatsauswertung öffnen.
+
+**Soll:** Lauf A: Montag 480 Minuten Arbeit, 480 Soll, Differenz 0. Lauf B: Mittwoch 120 Arbeit, 0 Soll, Differenz +120. Bei Stichtag 25.11. betragen die Saldi −480 bzw. −840 Minuten gemäss TD-04/TD-05. Bei späterem Stichtag die zusätzlichen erreichten Solltage vorab nachrechnen und den abweichenden Sollsaldo im Protokoll festhalten; die genannten Stichtagswerte nicht unverändert übernehmen.
+
+### ABR-02 – Ferien und Gleitzeitabbau
+
+**Risiko/Anforderung:** R01; F09–F11 · **Priorität:** P0 · **Rolle/Daten:** `test.vollzeit`, `hr`, TD-06/TD-07 in getrennten Läufen.
+
+1. Lauf A: als `test.vollzeit` Ferien für Montag 23.11. beantragen. Tagesauswertung vor Bewilligung notieren.
+2. Als `hr` den Antrag bewilligen; als Testperson die Tages- und Monatsauswertung öffnen.
+3. Lauf B mit frischen Daten: gleiches Vorgehen für Gleitzeitabbau statt Ferien.
+
+**Soll:** Ein offener Antrag verändert die Bilanz nicht. Bewilligte Ferien ergeben bei 480 Minuten Tagesplan und keiner Arbeit 480 Minuten Gutschrift und Tagesdifferenz 0. Gleitzeitabbau ergibt 480 Minuten Soll, 0 Gutschrift und −480 Minuten Tagesdifferenz. Monatswerte anhand der gesamten tatsächlich erreichten Tage und des Vortrags nachrechnen; die Tagesdifferenz ist nicht automatisch der Monatssaldo.
+
+### ABR-03 – Lohnberechnung
+
+**Risiko/Anforderung:** R01; F19–F20 · **Priorität:** P0 · **Daten:** TD-08, isolierter Berechnungsfall.
+
+1. Eine geeignete wiederholbare Berechnungsprüfung mit 450 Arbeitsminuten, 30 bezahlten Gutschriftminuten, Stundenansatz CHF 30.00, Korrektur CHF 0, Zulage CHF 20 und Abzügen CHF 35 vorbereiten.
+2. Berechnung ausführen und Grundlohn, Brutto und Auszahlung mit den handgerechneten Werten vergleichen.
+
+**Soll:** 480 bezahlte Minuten, CHF 240.00 Grundlohn, CHF 260.00 Brutto, CHF 225.00 Auszahlung. Das dafür benötigte Skript bzw. der konkrete Mehrtages-Ausgangszustand ist noch zu implementieren; bis dahin ist der Fall **nicht ausführbar und nicht bestanden**. Ein zusätzlicher UI-/HR-Integrationsfall muss die Daten fachlich gültig vorbereiten.
+
+## Rollenrechte
+
+### RECHT-01 – Eigene und fremde Journale
+
+**Risiko/Anforderung:** R02; F01, Q02 · **Priorität:** P0 · **Rollen/Daten:** `test.vollzeit`, `test.zweit`, TD-12.
+
+1. Als `test.vollzeit` TD-01 speichern und die Buchung eindeutig identifizieren.
+2. Abmelden und als `test.zweit` das eigene Journal öffnen. Fremdes Journal sowie Änderung und Löschung der TD-01-Buchung über Oberfläche und, soweit möglich, durch direkten API-Aufruf versuchen.
+3. Als `test.vollzeit` die ursprüngliche Buchung erneut lesen.
+
+**Soll:** Eigenes Journal ist zugänglich. Fremdes Journal wird nicht offengelegt; fremde Änderung und Löschung werden abgewiesen. Die ursprüngliche Buchung bleibt unverändert. Ein lediglich versteckter UI-Knopf genügt nicht als Nachweis der serverseitigen Prüfung.
+
+### RECHT-02 – Projektleitung und Entwicklungsleitung
+
+**Risiko/Anforderung:** R02, R05; F15–F16, Q02 · **Priorität:** P0/P1 · **Rollen:** `samira`, `mara`, `jonas`.
+
+1. Als `samira` den November-Projektbericht öffnen und Projekte sowie Beiträge dokumentieren. Dasselbe mit `mara` in einer getrennten Sitzung wiederholen.
+2. Als `jonas` den Bericht abrufen und mit den vorhandenen Projekten vergleichen.
+3. Als `samira` und `jonas` jeweils versuchen, ein fremdes Journal mit Absenzgründen sowie ein Lohnblatt zu lesen; auch direkte API-Aufrufe verwenden, soweit möglich.
+
+**Soll:** Samira sieht nur ihr zugewiesenes Kundenportal, Mara nur ihre beiden zugewiesenen Projekte. Jonas sieht alle Projekte und die Gesamtsumme. Keine der Leitungsrollen erhält dadurch fremde Personaljournale, Absenzgründe oder Löhne. Projektliste für eigene Buchungen nicht mit dem Projektbericht verwechseln.
+
+### RECHT-03 – HR und Administration
+
+**Risiko/Anforderung:** R02, R08; F10, F13, F18–F21, F22 · **Priorität:** P0/P1 · **Rollen:** `hr`, `admin`, Testperson.
+
+**Voraussetzung:** Gültiger offener Antrag einer anderen Person; zusätzlich eigener offener HR-Antrag ohne Konflikte. Für Abschlussprüfung ein vollständig vergangener, fachlich abschliessbarer Monat.
+
+1. Als `hr` fremdes Journal lesen und fremden Antrag bewilligen. Eigenen HR-Antrag zu bewilligen versuchen und eigenen Monat abzuschliessen versuchen.
+2. Als `admin` den eigenen HR-Antrag bei erfüllten Voraussetzungen bearbeiten und den zuvor vorbereiteten HR-Monat verwalten.
+3. Als `hr` und `admin` jeweils Stundenliste und ein vorbereitetes Lohnblatt aufrufen; als Testperson fremdes Lohnblatt lesen/ändern versuchen.
+4. Als `hr` eine administrative Projekt- oder Kontoverwaltung versuchen; als `admin` eine gültige administrative Aktion ausführen.
+
+**Soll:** HR darf fremdes Journal und fremden Antrag bearbeiten, aber eigenen HR-Antrag nicht selbst entscheiden und eigenen Monat nicht selbst abschliessen; beide abgewiesenen Versuche ändern nichts. Administration kann die eigenen HR-Vorgänge übernehmen. HR und Administration haben die vorgesehenen HR-Rechte; fremder Lohnzugriff durch Mitarbeit und administrative Änderung durch HR werden abgewiesen. Fachliche Sperren separat protokollieren.
+
+## Fehleingaben und Datenintegrität
+
+### FEHLER-01 – Ungültige Pause erhält vorhandene Daten
+
+**Risiko/Anforderung:** R03, R06; F02–F03, Q03 · **Priorität:** P0/P1 · **Rolle/Daten:** `test.vollzeit`, TD-09.
+
+1. TD-01 speichern und Journalinhalt sowie 240 Minuten dokumentieren.
+2. Für denselben Tag auf freiem Intervall 14:00–15:00 eine Pause von 60 Minuten eingeben und speichern versuchen.
+3. Angezeigte Fehlermeldung dokumentieren und Journal erneut laden.
+
+**Soll:** Eingabe wird abgewiesen; die Meldung erklärt verständlich, dass die Pause zu lang ist bzw. kürzer als die Anwesenheit sein muss. Es entsteht keine neue Buchung; TD-01 und ihr Wert sind unverändert. Der Inhalt der Meldung und der Vorher-/Nachher-Vergleich sind zu belegen.
+
+## Gleichzeitige Nutzung, Leistung und Zugangsorte
+
+### LAST-01 – Überlappende Buchungen gleichzeitig
+
+**Risiko/Anforderung:** R03, R07; Q06 · **Priorität:** P0 · **Rolle/Daten:** `test.vollzeit`, TD-13.
+
+1. Zwei getrennte gültige Sitzungen desselben Testkontos vorbereiten; identischen freien Ausgangszeitraum bestätigen.
+2. Anfragen für 23.11. 14:00–15:00 und 14:30–15:30 mit Pause 0 möglichst gleichzeitig auslösen; Zeitpunkt und Antworten beider Anfragen erfassen.
+3. Nach Abschluss beider Anfragen Journal erneut lesen und alle Einträge im betroffenen Zeitraum vergleichen.
+
+**Soll:** Höchstens eine der überlappenden Buchungen besteht; keine Teilbuchung oder zwei überlappenden Einträge. Beide Antworten und der endgültige Datenzustand werden belegt. Falls echte Gleichzeitigkeit nicht erzeugt oder nachgewiesen werden kann, ist der Fall blockiert bzw. die Aussagekraft eingeschränkt.
+
+### LAST-02 – Antwortzeit und Stabilität unter vereinbarter Last
+
+**Risiko/Anforderung:** R07; Auftrag gleichzeitige Nutzung · **Priorität:** P1 · **Rollen:** mehrere getrennte Testkonten.
+
+**Voraussetzung:** Auftraggeberschaft und Entwicklung haben Benutzerzahl, Aktionen, Testdauer, Lastprofil, Messverfahren, Antwortzeit- und Fehlergrenzen sowie zulässige Testumgebung vereinbart. Lastwerkzeug und Version sind dokumentiert.
+
+1. Auf isoliertem bzw. freigegebenem Testsystem den Datenstand sichern oder dokumentieren und vereinbarte Konten vorbereiten.
+2. Vereinbarte gleichzeitige Lese- und Schreibaktionen über die festgelegte Dauer ausführen; Antwortzeiten, erfolgreiche und fehlgeschlagene Anfragen, Abbrüche und Systemzustand erfassen.
+3. Messwerte mit den vereinbarten Grenzen vergleichen; Testdaten und gespeicherte Ergebnisse nach Abschluss auf fehlende, doppelte oder teilweise Änderungen prüfen.
+
+**Soll:** Antwortzeiten und Fehlerquote erfüllen die vereinbarten Grenzen; keine Daten gehen verloren oder werden teilweise gespeichert. Die konkreten Zahlen und die Prüfmethode sind vor dem Lauf einzutragen. Ohne Vereinbarung oder geeignete Umgebung ist der Fall **blockiert**; Messung allein ist keine Leistungsabnahme.
+
+### ZUGANG-01 – Büro, Homeoffice und unterwegs
+
+**Risiko/Anforderung:** R04, R09; F01, Q03–Q05 · **Priorität:** P1 · **Rolle:** Testkonto Mitarbeit.
+
+1. Je Nutzungssituation mit freigegebenem Gerät, Browser und vorgesehenem Zugang anmelden; Ortssituation, Gerät, Browser und Verbindung dokumentieren.
+2. Einen zuvor festgelegten gültigen Eintrag in einem freien Zeitraum speichern und erneut laden; anschliessend abmelden. Für jede Situation getrennte Testdaten verwenden.
+3. Auf schmalem Bildschirm Navigation, Formular, Person, Monat und Status prüfen.
+
+**Soll:** Anmeldung und Speicherung funktionieren je verfügbarer Situation, der gespeicherte Wert bleibt nach erneutem Laden erhalten und die zentralen Bedienelemente sind nutzbar. Nicht verfügbare Geräte, Netze oder HTTPS-/VPN-Zugänge einzeln als blockiert und als Testlücke ausweisen; lokale Simulation nicht als tatsächlich getesteten externen Zugang ausgeben.
+
+## Noch zu ergänzen
+
+Diese Kernfälle ersetzen keine vollständige Zuordnung aller F01–F23 und Q01–Q08. Insbesondere Nachtaufteilung, weitere Abwesenheitsarten, Passwort-/Sitzungsschutz, Monatsabschluss und Wiederöffnung, HR-Lohnblatt, CSV/Druck, Migration und Wiederherstellung benötigen weitere konkrete Testfälle. Die vollständige Anforderungs-Testfall-Matrix und die Ergebnis- bzw. Fehlerberichtsvorlagen folgen in den entsprechenden Arbeitsschritten.
