@@ -66,6 +66,6 @@ Der Abschlussbericht zeigt je Risiko Abdeckung, Ergebnisse, offene Fehler und L�
 
 - **26.11.2026:** Testkonzept, Testfälle und Testdaten vorbereiten.
 - **Woche ab 30.11.2026:** Tests nach Bereitstellung auf dem Testserver beginnen.
-- **03.12.2026:** Statusbericht; **17.12.2026:** M306-Präsentation; **20.12.2026, 23:59:** Projektabgabe gemäss Kickoff. Abgabeform separat klären.
+- **03.12.2026:** Statusbericht; **10.12.2026:** Projektarbeit und Präsentation gemäss Kickoff; **17.12.2026:** M306-Präsentation aller Gruppen; **20.12.2026, 23:59:** Projektabgabe. Abgabeform separat klären.
 - Auftraggeberschaft/Entwicklung: Anzahl gleichzeitiger Benutzer, Aktionen, Testdauer, Antwortzeitgrenze, zulässige Fehlerquote und Messmethode vereinbaren. Beispielwerte sind keine verbindlichen Vorgaben.
 - Unterstützte Browser und Geräte, Zugriff im Homeoffice/unterwegs, Serverversion, Testkonten, Rücksetzung, Fehler-Meldeweg und verbindliche Freigabekriterien klären. Bis zur Entscheidung als offen führen.
