@@ -16,7 +16,7 @@ Für jeden Lauf festhalten: Fall-ID, Datum/Uhrzeit und ausführende Person, Vers
 
 **Risiko/Anforderung:** R03–R05; F01, F02, F06, F15 · **Priorität:** P0/P1 · **Rolle/Daten:** `test.vollzeit`, TD-01/TD-02. Zusätzlich `samira` für Projektbericht.
 
-**Ausgangszustand:** Testkonto ohne Buchungen; 23.11.2026 offen, Kundenportal vorhanden. Monatliche persönliche Arbeitssumme und Kundenportal-Gesamtsumme vor der Buchung notieren.
+**Ausgangszustand:** Testkonto ohne Buchungen; 23.11.2026 offen, Kundenportal vorhanden. Als `test.vollzeit` die monatliche persönliche Arbeitssumme und getrennt als `samira` die Kundenportal-Gesamtsumme vor der Buchung notieren. Danach als `test.vollzeit` anmelden.
 
 1. Als `test.vollzeit` eine Buchung am 23.11. für Kundenportal, 08:00–12:30 mit 30 Minuten Pause anlegen.
 2. Journal und Monatsauswertung erneut öffnen; anschliessend als `samira` den Projektbericht für November abrufen und Summen notieren.
