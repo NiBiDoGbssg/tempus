@@ -1,10 +1,10 @@
 # Testfälle – Tempus
 
-Stand: 26.11.2026 · Status: vorbereitet, nicht ausgeführt. Diese wiederholbaren manuellen Fälle decken die in Aufgabe 6 genannten Kernbereiche risikobasiert ab. Ausgangsdaten und Rechenwege: [Testdaten](Testdaten.md), Rollenrechte: [Rollen und Testkonten](Rollen-und-Testkonten.md), Methoden und Risiken: [Testkonzept](Testkonzept.md) und [Risiken und Prioritäten](Risiken-und-Prioritaeten.md).
+Stand: 03.12.2026. Die manuellen und automatisierten Fälle decken die in Aufgabe 6 genannten Kernbereiche risikobasiert ab. Ausgangsdaten und Rechenwege: [Testdaten](Testdaten.md), Rollenrechte: [Rollen und Testkonten](Rollen-und-Testkonten.md), Methoden und Risiken: [Testkonzept](Testkonzept.md) und [Risiken und Prioritäten](Risiken-und-Prioritaeten.md).
 
 ## Allgemeine Voraussetzungen und Protokollierung
 
-Pro unabhängigem Fall eine frische Arbeitskopie der Demodatenbank nach [Testumgebung und Softwarestand](Testumgebung-und-Softwarestand.md) verwenden. Die dort vorgesehenen zusätzlichen Testkonten nach Testdaten Abschnitt 2 über die Administration anlegen; Rollen und Projektzuordnungen überprüfen. Auf dem Testserver zuerst Freigabe, Konten und Isolation klären. Vor dem Test prüfen, dass die gewählten Zeiträume offen und frei von widersprechenden Buchungen, Abwesenheiten und laufenden Uhren sind. Falls die Voraussetzung nicht erfüllbar ist: **blockiert**, mit Grund; nicht als bestanden markieren.
+Für jeden unabhängigen Anwendungsfall mit Datenbank eine frische Arbeitskopie der Demodatenbank nach [Testumgebung und Softwarestand](Testumgebung-und-Softwarestand.md) verwenden. Die dort vorgesehenen zusätzlichen Testkonten nach Testdaten Abschnitt 2 über die Administration anlegen; Rollen und Projektzuordnungen überprüfen. Auf dem Testserver zuerst Freigabe, Konten und Isolation klären. Vor dem Test prüfen, dass die gewählten Zeiträume offen und frei von widersprechenden Buchungen, Abwesenheiten und laufenden Uhren sind. Falls die Voraussetzung nicht erfüllbar ist: **blockiert**, mit Grund; nicht als bestanden markieren.
 
 Tests mit einer Uhrzeit dürfen nur ausgeführt werden, wenn die Zeit nicht in der Zukunft liegt. Den Stichtag dokumentieren; Monatswerte hängen vom heutigen Datum ab. Tests, die Änderungen vornehmen, beginnen jeweils mit frischem Ausgangszustand, ausser wenn ausdrücklich auf einen vorherigen Schritt im selben Fall verwiesen wird. Nach Abschluss Anwendung beenden und für den nächsten Fall eine neue Kopie verwenden. Ein Test ist bestanden, wenn **alle** Soll-Ergebnisse zutreffen; sonst fehlgeschlagen bzw. bei fehlender Voraussetzung blockiert.
 
@@ -72,10 +72,17 @@ Für jeden Lauf festhalten: Fall-ID, Datum/Uhrzeit und ausführende Person, Vers
 
 **Risiko/Anforderung:** R01; F19–F20 · **Priorität:** P0 · **Daten:** TD-08, isolierter Berechnungsfall.
 
-1. Eine geeignete wiederholbare Berechnungsprüfung mit 450 Arbeitsminuten, 30 bezahlten Gutschriftminuten, Stundenansatz CHF 30.00, Korrektur CHF 0, Zulage CHF 20 und Abzügen CHF 35 vorbereiten.
-2. Berechnung ausführen und Grundlohn, Brutto und Auszahlung mit den handgerechneten Werten vergleichen.
+Der [MSTest-Test](../Tempus.Core.Tests/LohnTests.cs) übergibt `Lohn.Berechne` die Summe aus 450 Arbeitsminuten und 30 bezahlten Gutschriftminuten. Der Stundenansatz beträgt CHF 30.00, die Korrektur CHF 0.00, die Zulage CHF 20.00 und die Abzüge total CHF 35.00.
 
-**Soll:** 480 bezahlte Minuten, CHF 240.00 Grundlohn, CHF 260.00 Brutto, CHF 225.00 Auszahlung. Das dafür benötigte Skript bzw. der konkrete Mehrtages-Ausgangszustand ist noch zu implementieren; bis dahin ist der Fall **nicht ausführbar und nicht bestanden**. Ein zusätzlicher UI-/HR-Integrationsfall muss die Daten fachlich gültig vorbereiten.
+Vom Stammordner des Repositories mit dem .NET 10 SDK ausführen:
+
+```powershell
+dotnet run --configuration Release --project Tempus.Core.Tests/Tempus.Core.Tests.csproj -- --filter 'TestCategory=ABR-03' --show-test-results passed
+```
+
+**Soll:** 480 bezahlte Minuten, CHF 240.00 Grundlohn, CHF 260.00 Brutto, CHF 35.00 Abzüge und CHF 225.00 Auszahlung. Der Test-Runner zeigt das Ergebnis in der Konsole an.
+
+Der isolierte Test benötigt weder Datenbank noch Testkonto. Das Ergebnis steht im [lokalen Testlaufprotokoll](Testlaeufe/Testlauf-2026-12-03-01.md). Der zusätzliche UI-/HR-Integrationsfall benötigt fachlich gültige Mehrtagesdaten und prüft unter anderem, wie Arbeit und Gutschrift für das Lohnblatt ermittelt werden.
 
 ## Rollenrechte
 

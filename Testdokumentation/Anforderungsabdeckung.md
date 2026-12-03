@@ -24,8 +24,8 @@ Stand: 26.11.2026 · Dokumentenprüfung vor Testdurchführung. Bewertet wird, ob
 | F16 | Projekte und Leitung verwalten | RECHT-03; teilweise | Eindeutige Namen, Zuweisung, Wechsel, Entfernung und sofortige Wirkung auf Monate ergänzen. |
 | F17 | Änderungen nachvollziehen | Kein Fall; offen | Protokollfelder, letzte 50 Vorgänge und Journalrechte prüfen. |
 | F18 | Stundenliste erstellen | RECHT-03; teilweise | Spalten, Eintrittsgrenze, unbezahlte Minuten, Druck und CSV mit Sollwerten prüfen. |
-| F19 | Grundlohn bestimmen | ABR-03; teilweise, noch nicht ausführbar | Konkrete ausführbare Grundlage und Rundungsfall sowie Monatslohn und Korrekturen ergänzen. |
-| F20 | Auszahlungsbetrag berechnen | ABR-03; teilweise, noch nicht ausführbar | Gültige/ungültige Beträge, Grenzwerte und Netto/Brutto-Regeln ergänzen. |
+| F19 | Grundlohn bestimmen | ABR-03; teilweise, automatisierter Stundenlohnfall | Rundungsfall, Monatslohn, Korrekturen und Ermittlung der bezahlten Minuten im UI-/HR-Ablauf ergänzen. |
+| F20 | Auszahlungsbetrag berechnen | ABR-03; teilweise, automatisierter Normalfall mit Zulage und Abzügen | Ungültige Beträge und Grenzwerte für Brutto und Auszahlung ergänzen. |
 | F21 | Lohnblatt speichern und ausgeben | RECHT-03; teilweise | Entwurf, Neuberechnung, definitiver Stand, Schutz, Wiederöffnung und Ausgabe prüfen. |
 | F22 | Konten anlegen | RECHT-03; teilweise | Konkrete gültige und ungültige Konten, Login-, Saldo-, Passwort- und Plangrenzen prüfen. |
 | F23 | Anmeldung und Kontowechsel | ZEIT-01, RECHT-01; teilweise | Passwortwechsel, ungültiges altes Passwort und Sitzungsinvalidierung konkret prüfen. |
