@@ -1,39 +1,85 @@
 # Statusbericht M450 – Softwaretest Tempus
 
-**3. Dezember 2026** · Testvorbereitung und erste lokale Testläufe
+**Projekt:** Softwaretest Zeiterfassungssystem, Projekt 001
 
-Das Testkonzept und die manuellen Kernfälle sind vorbereitet. Die ersten automatisierten Berechnungsprüfungen sind lokal bestanden. Der Start der offiziellen Testläufe ist für die Woche ab dem 30. November vorgesehen. Zum Stichtag fehlt dem Projektteam der Zugang zum Testserver. Dadurch sind die Serverläufe blockiert. Die Vorbereitung kann lokal weitergehen.
+**Klasse und Gruppe:** Ina3a · Projektteam 001
 
-## Erledigte Arbeiten
+**Projektgruppe:** Nicola Bianchini (Projektleitung), Aaron Hellmüller und Nico Reisacher (Test)
 
-- Das Testkonzept beschreibt die Risiken, Prioritäten, Testziele, Methoden und Sollwerte und liegt zur Abstimmung vor. Die Anforderungsabdeckung weist offene und teilweise vorbereitete Prüfungen aus. [Testkonzept](Testkonzept.md) · [Anforderungsabdeckung](Anforderungsabdeckung.md)
-- Für die manuellen Kernfälle sind Rollen, Ausgangsdaten, Prüfschritte und Sollwerte dokumentiert. Ausführungshinweise und Vorlagen für Testläufe und Fehlerberichte liegen vor. [Testfälle](Testfaelle.md) · [Testdaten](Testdaten.md) · [Ausführungshinweise](Ausfuehrung-und-Wiederherstellung.md) · [Vorlagen](Vorlagen/README.md)
-- Die Berechnungsprüfungen ABR-01 bis ABR-03 sind im MSTest-Projekt ausführbar. Der gemeinsame lokale Testlauf `2026-12-03-02` prüfte den Release-Build von `Tempus.Core` auf Windows x64 mit .NET 10. Getestet wurde der Quellstand `261cdc5` auf Basis von Tempus 1.1.0. **Vier von vier Ausführungen bestanden.** [Testlaufprotokoll](Testlaeufe/Testlauf-2026-12-03-02.md)
+**Auftraggeber:** Riccardo Russo · **Stichtag und Druckdatum:** 03.12.2026
 
-| Fall | Lokales Ist-Ergebnis | Status |
-| --- | --- | --- |
-| ABR-01 / TD-05 – Arbeit am planfreien Tag | 120 Minuten Arbeit bei 0 Minuten Soll und 0 Minuten Gutschrift ergeben +120 Minuten Tagesdifferenz. | Bestanden |
-| ABR-02 / TD-06 – Bewilligte Ferien | 480 Minuten Soll und 480 Minuten Gutschrift bei 0 Minuten Arbeit ergeben 0 Minuten Tagesdifferenz. | Bestanden |
-| ABR-02 / TD-07 – Bewilligter Gleitzeitabbau | 480 Minuten Soll und 0 Minuten Gutschrift bei 0 Minuten Arbeit ergeben −480 Minuten Tagesdifferenz. | Bestanden |
-| ABR-03 / TD-08 – Stundenlohn | 480 bezahlte Minuten ergeben CHF 240.00 Grundlohn, CHF 260.00 Brutto und nach CHF 35.00 Abzügen CHF 225.00 Auszahlung. | Bestanden |
+**Inhaltsverzeichnis** · 1 Projektüberblick, 2 Zielerreichung, 3 Soll-Ist-Vergleich, 4 Aufwände (S. 1) · 5 Abweichungen und Massnahmen, 6 Risiken, 7 Ausblick, Glossar, Quellen (S. 2)
 
-Im geprüften lokalen Umfang wurden keine fachlichen Abweichungen festgestellt. Beim Wiederherstellen der Pakete konnte NuGet die Online-Sicherheitsdaten nicht abrufen (`NU1900`). Der Testlauf wurde mit Exitcode 0 abgeschlossen.
+## 1 Projektüberblick
 
-## Blocker und offene Nachweise
+**Gelb.** Ziel ist eine belastbare Empfehlung zur Einführung von Tempus. Die Testvorbereitung steht, lokal sind sieben Testausführungen bestanden. Der fehlende Testserverzugang blockiert die offiziellen Läufe und gefährdet den Terminplan.
 
-| Thema | Stand und Auswirkung |
+## 2 Zielerreichung
+
+| Ziel | Stand am 03.12.2026 und Beleg |
 | --- | --- |
-| Testserver (OF-06 bis OF-08) | Zugang ausstehend. Vor dem ersten offiziellen Lauf sind Serverversion und Konfiguration, Testkonten und Rollen, Ausgangsdaten und Rücksetzung sowie die Zugangswege zu bestätigen. |
-| Fachliche Kernabläufe | Der monatliche Teilzeitsaldo, die Monatsabrechnung mit Abwesenheiten und die Wirkung einer Buchungskorrektur auf Monatstotal und Projektsumme sind noch nachzuweisen. Die Prüfungen zu Rollenrechten, Datenerhalt nach Fehleingaben und Zeiterfassung im Büro, im Homeoffice und unterwegs sind ebenfalls noch auszuführen. |
-| Gleichzeitige Nutzung (OF-01 bis OF-05) | Für LAST-02 fehlen vereinbarte Vorgaben zu Benutzerzahl, Aktionen, Messverfahren, Antwortzeit und Stabilität. Für LAST-01 steht der Nachweis zur Datenintegrität bei parallelen Buchungen aus. |
+| Testvorbereitung | **Erreicht.** Testkonzept, Kernfälle mit Sollwerten, Rollen, Testdaten und Protokollvorlagen liegen vor. [4] |
+| Zeiterfassung und Abrechnung | **Teilweise erreicht.** ZEIT-01 bestätigt 240 Min. nach dem Speichern und je +60 Min. in Monats- und Projektsumme nach Korrektur. ABR-01 ergibt +120 Min. am planfreien Tag. ABR-02 ergibt im November −2’400 Min. bei Ferien und −2’880 Min. bei Gleitzeitabbau. ABR-03 ergibt CHF 225 Auszahlung. [5] |
+| Offizielle Nachweise und Einführungsempfehlung | **Offen.** Es fehlen Nachweise für Browser und Einsatzorte, monatlichen Teilzeitsaldo, Rollenrechte, Robustheit, Last und Bedienbarkeit. Das Ausführungsziel liegt bei 100 % der Muss- und mindestens 90 % der Soll-Testfälle. Die Quote ist noch nicht ermittelt. [3, 4] |
 
-Die Nachweise für eine Einführungsempfehlung stehen damit noch aus. Die offenen Entscheidungen werden in der [Entscheidungsliste](Offene-Fragen-und-Entscheidungen.md) geführt.
+Lauf 2026-12-03-03 (Tempus 1.1.0, Commit 9ca5dac) belegt vier Berechnungs- und drei Integrationstests. Die Integrationstests liefen lokal auf der Anwendungsschicht mit SQLite unter Windows x64 und .NET 10. [5]
 
-## Nächste Schritte
+## 3 Soll-Ist-Vergleich zum Stichtag
 
-1. Für ABR-02 einen festen Stichtag und vollständige Monats-Sollwerte für Ferien und Gleitzeitabbau vorbereiten. Bei ZEIT-01 ergänzen, dass nach dem ersten Speichern 240 Arbeitsminuten im Journal stehen und die Projektsumme um 240 Minuten steigt.
-2. Testserverzugang und Voraussetzungen mit der verantwortlichen Stelle klären. Parallel mit der Auftraggeberschaft und der Entwicklung die Kriterien für Antwortzeit und Stabilität vereinbaren.
-3. Nach der Freigabe zuerst die priorisierten Fälle zu Abrechnung, Rollenrechten und Datenintegrität durchführen. Je Lauf Version, Umgebung, Ist-Ergebnis, Status und Belege erfassen. Kritische Abweichungen frühzeitig melden und bereitgestellte Korrekturen erneut prüfen.
-4. Vor der Abgabe Rücksetzung und Wiederholbarkeit belegen. Die Ergebnisse je Risiko zusammenführen und die Einführungsempfehlung anhand der Befunde, offenen Fehler, Testlücken und Restrisiken begründen.
+| Grösse | Soll | Ist | Abweichung |
+| --- | --- | --- | --- |
+| Interner Aufwand und Kosten | 18 h / CHF 1’800 bis Ende Konzept. Gesamt 42 h / CHF 4’200. [2, 3] | 6 h Vorleistung laut Projektauftrag (CHF 600 kalkulatorisch). Weitere Ist-Werte nicht belegt. | Nicht berechenbar. Vollständige Ist-Daten und Zeitbudget für den Stichtag fehlen. |
+| Aufwand und Kosten ausserhalb des Teams | 3 h / CHF 300 für Auftraggeber und IT, geschätzt für das Gesamtprojekt. [2] | Ist-Aufwand und Ausgaben nicht bestätigt. | Nicht berechenbar. |
+| Zwischenstand | 12.11. im Projektauftrag, 03.12. im GBS-Kickoff. [1, 2] | Bericht mit lokalen Protokollen vom 03.12. erstellt. | +21 Kalendertage zum ursprünglichen Berichtsdatum. GBS-Stichtag eingehalten. |
+| Serverstart und Ergebnisse | Testbeginn in der Woche ab 30.11. [1] | 0 offizielle Serverläufe. 7 lokale Ausführungen bestanden. [5] | Serverstart ausstehend. Lokale Ergebnisse liegen als Vorprüfung vor. |
 
-**Nächste Termine gemäss Kickoff** Projektarbeit und Präsentation am 10. Dezember, M306-Präsentation am 17. Dezember und Projektabgabe am 20. Dezember 2026 um 23:59 Uhr. Die Abgabeform ist noch offen.
+## 4 Aufwände
+
+Intern sind 6 h für Initialisierung, 12 h für Konzept, 18 h für Realisierung und 6 h für den Abschluss vorgesehen. Kalkuliert wird mit CHF 100 je Personenstunde. Die geschätzten 3 h ausserhalb des Teams betreffen Testumgebung, Testdaten und Konten. Der Gesamtplan beträgt CHF 4’500. Weitere externe Leistungen sind im Projektauftrag nicht budgetiert. Der Verrechnungssatz ist ein Planwert. Für die Realisierung liegt kein auf den Stichtag datierter Stundenplan vor.
+
+<!-- PDF page break -->
+
+## 5 Abweichungen und Massnahmen
+
+Die folgenden Massnahmen haben vorgeschlagene interne Zieltermine.
+
+| Abweichung und Ursache | Massnahme, Zuständigkeit und Zieltermin |
+| --- | --- |
+| Der Zugang zum Testserver fehlt. | Nicola Bianchini klärt bis **04.12.** Freigabe, Softwarestand, Konten und Testdaten mit Riccardo Russo und der zuständigen IT. Bei weiter fehlendem Zugang am **07.12.** Testumfang und Termine abstimmen. |
+| Die Abnahmevorgaben unterscheiden sich. Das Projektpflichtenheft nennt 42 h/Woche bei Vollzeit und 50 gleichzeitige Nutzer. Tempus definiert 40 h/Woche und lässt die Lastgrenzen offen. Im Projektauftrag stehen 10 gleichzeitige Nutzer. [2, 3] | Nico Reisacher klärt bis **07.12.** mit Riccardo Russo Vollzeit-Soll, Benutzerzahl, Messverfahren, Antwortzeit und Stabilitätsgrenzen. Entscheide dokumentieren. |
+| Aufwand und Kosten zum Stichtag sind nur teilweise nachvollziehbar. | Nicola Bianchini gleicht bis **07.12.** Arbeitsjournal und Rückmeldung der Auftraggeberseite ab und ergänzt die Soll-Ist-Abweichung. |
+
+## 6 Risiken
+
+| Risiko und Auswirkung | Massnahme |
+| --- | --- |
+| Später Serverstart verkürzt das Zeitfenster für Nachtests und gefährdet die vollständige Abnahme. | Nicola Bianchini priorisiert Zeiterfassung, Abrechnung und Rollenrechte. Ausfälle und ihre Folgen im Abschlussbericht ausweisen. |
+| Ungeklärte Sollwerte können zu falschen Abnahmeentscheiden führen. Ungeprüfte Rollen und Parallelzugriffe lassen Datenschutz- und Datenrisiken offen. | Nico Reisacher prüft Salden mit nachgerechneten Sollwerten, Fehleingaben und Last. Aaron Hellmüller prüft erlaubte und verweigerte Zugriffe. |
+
+## 7 Ausblick
+
+| Termin | Aktivität und Verantwortung |
+| --- | --- |
+| Bis 10.12. · Projektarbeit und Präsentation | Aaron Hellmüller und Nico Reisacher starten nach Freigabe die Kernprüfungen. Version, Ist-Ergebnis und Status erfassen. Aaron meldet kritische Fehler innerhalb von 24 h, hohe innerhalb von 48 h. Die Entwicklung behebt, das Testteam prüft Korrekturen erneut. [2, 3] |
+| 17.12. · M306-Präsentation | Nicola Bianchini koordiniert die Präsentation der Ergebnisse und Lücken. |
+| 20.12., 23:59 · M450-Abgabe | Nicola Bianchini bündelt Testkonzept, ausführbare Tests, Daten, Anleitung und Belege. Endtermin des ursprünglichen Projektauftrags: 14.01.2027. [1, 2] |
+
+Die M450-Abgabe bleibt erreichbar. Die vollständigen Testziele hängen von einer zeitnahen Serverfreigabe und geklärten Abnahmewerten ab. Die Einführungsempfehlung folgt nach Auswertung, Nachtests und Beurteilung der Restrisiken.
+
+## Glossar
+
+**CHF** Schweizer Franken. **Gleitzeitsaldo** Vortrag plus Arbeitszeit und Gutschriften minus Sollzeit. **Grenzfall** Fall an einer Regelgrenze. **Integrationstest** Prüfung des Zusammenspiels mehrerer Komponenten. **Lasttest** Messung von Antwortzeit und Stabilität bei gleichzeitiger Nutzung. **Personenstunde (h)** Arbeitsstunde einer Person. **Retest** Nachprüfung eines behobenen Fehlers. **Soll-Ist-Vergleich** Abgleich von Plan und Ergebnis. **SQLite** eingebettete Datenbank.
+
+## Quellenverzeichnis
+
+[1] GBS, *M450_Aufgabenstellung_Statusbericht_GBS*, S. 1–2, *Kickoff Softwaretest* und *Aufgabenstellung und Bewertungsraster*.
+
+[2] *Projektauftrag Softwaretest Zeiterfassungssystem*, V1.0, 21.10.2026, Kap. 8 und 10.
+
+[3] *Pflichtenheft M306*, V1.0, Kap. 3–6, und *Pflichtenheft Tempus*, V1.1.0, F07, Q06 und offene Abnahmegrösse.
+
+[4] Tempus, [Testkonzept](Testkonzept.md), [Testfälle](Testfaelle.md), [Anforderungsabdeckung](Anforderungsabdeckung.md), [offene Entscheidungen](Offene-Fragen-und-Entscheidungen.md).
+
+[5] Tempus, [Testlaufprotokoll 2026-12-03-03](Testlaeufe/Testlauf-2026-12-03-03.md).
+
+**Fusszeile PDF** · Statusbericht M450 · Nicola Bianchini, Aaron Hellmüller, Nico Reisacher · Druckdatum 03.12.2026
