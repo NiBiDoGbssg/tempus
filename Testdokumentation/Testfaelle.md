@@ -10,6 +10,16 @@ Tests mit einer Uhrzeit dürfen nur ausgeführt werden, wenn die Zeit nicht in d
 
 Für jeden Lauf festhalten: Fall-ID, Datum/Uhrzeit und ausführende Person, Version/Commit bzw. Paketstand, Umgebung/URL, Browser und Version, Rolle, Ausgangsdaten, Soll, tatsächliches Ergebnis, Status sowie Beleg oder Fehler-ID. Keine Passwörter, Cookies oder echten Personendaten in Belegen aufnehmen. Die Fälle unten sind noch keine Ergebnisnachweise.
 
+Die lokalen Integrationsprüfungen für ZEIT-01 und ABR-02 laufen über die Anwendungsschicht `Journal`. Jeder Test verwendet eine eigene SQLite-Kopie der Demodaten im Arbeitsspeicher. Vom Stammordner des Repositories mit dem .NET 10 SDK ausführen:
+
+```powershell
+dotnet build Tempus.Integration.Tests/Tempus.Integration.Tests.csproj --configuration Release --disable-build-servers -m:1 -p:UseSharedCompilation=false
+if ($LASTEXITCODE -ne 0) { throw 'Build fehlgeschlagen.' }
+dotnet run --no-build --configuration Release --project Tempus.Integration.Tests/Tempus.Integration.Tests.csproj -- --show-test-results all
+```
+
+Die Ergebnisse stehen im [lokalen Testlaufprotokoll](Testlaeufe/Testlauf-2026-12-03-03.md). Browser, HTTP und Testserver werden in eigenen Läufen geprüft.
+
 ## Zeiterfassung und Datenbestand
 
 ### ZEIT-01 – Buchung speichern, ändern und löschen
@@ -23,7 +33,9 @@ Für jeden Lauf festhalten: Fall-ID, Datum/Uhrzeit und ausführende Person, Vers
 3. Als `test.vollzeit` das Ende auf 13:30 ändern und erneut speichern. Monatsauswertung und als `samira` den Projektbericht erneut abrufen.
 4. Als `test.vollzeit` die Buchung löschen und Journal sowie Summen erneut abrufen.
 
-**Soll:** Schritt 1 ergibt 240 Minuten, die nach erneutem Abruf bestehen bleiben. Schritt 3 ergibt 300 Minuten; persönliches Monatstotal und Projektgesamtsumme steigen gegenüber Schritt 2 jeweils um 60 Minuten. Nach dem Löschen fehlt die Buchung; beide Summen sind wieder auf dem vor Schritt 1 notierten Wert. Bei parallelen Änderungen durch andere Personen ist der Fall ungültig und isoliert zu wiederholen.
+**Soll:** Nach dem ersten Speichern und erneutem Abruf weist das Journal 240 Minuten für die Buchung aus. Persönliches Monatstotal und Kundenportal-Gesamtsumme liegen je 240 Minuten über dem Ausgangswert. Nach der Korrektur weist die Buchung 300 Minuten aus und beide Summen steigen gegenüber Schritt 2 je um weitere 60 Minuten. Nach dem Löschen fehlt die Buchung und beide Summen entsprechen wieder dem Ausgangswert. Bei parallelen Änderungen durch andere Personen den Fall isoliert wiederholen.
+
+Der [lokale Integrationstest](../Tempus.Integration.Tests/JournalTests.cs) prüft Speichern, Korrigieren und Löschen mit getrennter Mitarbeit- und Projektleitungsrolle.
 
 ### ZEIT-02 – Grenzen und Konflikt
 
@@ -68,15 +80,20 @@ Der [automatisierte Teil von Lauf B](../Tempus.Core.Tests/ArbeitszeitTests.cs) b
 
 ### ABR-02 – Ferien und Gleitzeitabbau
 
-**Risiko/Anforderung:** R01; F09–F11 · **Priorität:** P0 · **Rolle/Daten:** `test.vollzeit`, `hr`, TD-06/TD-07 in getrennten Läufen.
+**Risiko/Anforderung:** R01; F09–F12 · **Priorität:** P0 · **Rolle/Daten:** `test.vollzeit`, `hr`, TD-06/TD-07 in getrennten Läufen. November 2026 ist vollständig vergangen und für die Testperson offen. Eintritt, Wochenplan und Anfangssaldo entsprechen TD-P100. Es gibt keine Buchungen oder anderen Abwesenheiten.
 
-1. Lauf A: als `test.vollzeit` Ferien für Montag 23.11. beantragen. Tagesauswertung vor Bewilligung notieren.
-2. Als `hr` den Antrag bewilligen; als Testperson die Tages- und Monatsauswertung öffnen.
-3. Lauf B mit frischen Daten: gleiches Vorgehen für Gleitzeitabbau statt Ferien.
+1. Lauf A mit Ferien, Lauf B mit Gleitzeitabbau. Jeweils mit frischen Daten beginnen und als `test.vollzeit` die Tageswerte vom 23.11. und die Monatswerte für November vor dem Antrag festhalten.
+2. Als `test.vollzeit` für Montag, 23.11., die Abwesenheit beantragen. Danach den offenen Antrag und beide Auswertungen abrufen.
+3. Als `hr` den Antrag bewilligen. Als Testperson den Status sowie die Tages- und Monatswerte erneut abrufen und mit den Sollwerten vergleichen.
 
-**Soll:** Ein offener Antrag verändert die Bilanz nicht. Bewilligte Ferien ergeben bei 480 Minuten Tagesplan und keiner Arbeit 480 Minuten Gutschrift und Tagesdifferenz 0. Gleitzeitabbau ergibt 480 Minuten Soll, 0 Gutschrift und −480 Minuten Tagesdifferenz. Monatswerte anhand der gesamten tatsächlich erreichten Tage und des Vortrags nachrechnen; die Tagesdifferenz ist nicht automatisch der Monatssaldo.
+**Soll:** Vor dem Antrag und im Status `Beantragt` beträgt die Tagesdifferenz am 23.11. je −480 Minuten bei 0 Gutschrift. Im November betragen Vortrag, Arbeit und Gutschrift je 0 Minuten, das Soll 2’880 Minuten und Monatsdifferenz sowie Endsaldo je −2’880 Minuten. Nach der Bewilligung wechseln die Anträge auf `Bewilligt`. Vortrag, Arbeit und Soll entsprechen weiterhin den Ausgangswerten.
 
-Der [automatisierte Test](../Tempus.Core.Tests/ArbeitszeitTests.cs) prüft die Tagesbilanz für beide bewilligten Abwesenheitsarten separat. Antrag, Bewilligung, Verhalten vor der Bewilligung und Monatsauswertung bleiben im manuellen Ablauf.
+| Lauf | Erwartete Tageswerte am 23.11. | Gutschrift im November | Monatsdifferenz und Endsaldo November |
+| --- | --- | --- | --- |
+| A – Ferien | 480 Min. Gutschrift, 0 Min. Tagesdifferenz | 480 Min. | je −2’400 Min. |
+| B – Gleitzeitabbau | 0 Min. Gutschrift, −480 Min. Tagesdifferenz | 0 Min. | je −2’880 Min. |
+
+Der [lokale Integrationstest](../Tempus.Integration.Tests/JournalTests.cs) prüft Antrag, HR-Bewilligung sowie Tages- und Monatswerte. Die [isolierte Berechnungsprüfung](../Tempus.Core.Tests/ArbeitszeitTests.cs) prüft die Tageswerte zusätzlich.
 
 ### ABR-03 – Lohnberechnung
 

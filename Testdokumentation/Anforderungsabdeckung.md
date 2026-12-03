@@ -11,13 +11,13 @@ Stand: 03.12.2026. Bewertet wird, ob die vorhandenen [Testfälle](Testfaelle.md)
 | F03 | Buchungskonflikte erkennen | ZEIT-02, LAST-01; teilweise | Konflikte mit laufender Uhr, bewilligter Abwesenheit und abgeschlossenem Monat ergänzen. |
 | F04 | Stempeluhr bedienen | ZEIT-03; teilweise | Stopp vor voller Minute und weitere Randbedingungen konkret ergänzen. |
 | F05 | Über Mitternacht buchen | Kein Fall; offen | Automatische Tagesaufteilung und Pausenregel sowie manuelle Tagesbuchungen vorbereiten. |
-| F06 | Journal und Übersicht | ZEIT-01; teilweise | Journalfilter und Übersicht, inklusive 240 Minuten im Journal und in der Projektsumme, explizit prüfen. |
+| F06 | Journal und Übersicht | ZEIT-01, teilweise mit lokaler Prüfung der 240 Minuten im Journal und in der Projektsumme | Journalfilter und Übersicht im Browser prüfen. |
 | F07 | Wochenplan datieren | ABR-01; teilweise | Plan anlegen/ändern, Wirksamkeits- und Summengrenzen, Eintritt und geschlossene Monate prüfen. |
 | F08 | Zeitkonto berechnen | ABR-01 und ABR-02, teilweise mit automatisierten Tagesdifferenzen | Monatswerte mit Vortrag, aktuelles volles Tagessoll und Vorschau zukünftiger Tage gesondert prüfen. |
 | F09 | Abwesenheit beantragen | ABR-02; teilweise | Grenzen, Überschneidungen, inklusive Enddatum und Rückzug ergänzen. |
 | F10 | Über Anträge entscheiden | ABR-02, RECHT-03; teilweise | Ablehnung, Widerruf, Konflikte und Sperren gesondert prüfen. |
 | F11 | Abwesenheitsarten verrechnen | ABR-02, teilweise mit automatisierter Tagesbilanz für bewilligte Ferien und Gleitzeitabbau | Krankheit, unbezahlter Urlaub und Sabbatical mit nachgerechneten Werten ergänzen. |
-| F12 | Persönliche Monatsauswertung | ABR-01, ABR-02, ZEIT-01; teilweise | Alle Summenfelder inklusive Vortrag, Tageswerte sowie CSV und Druck konkret nachweisen. |
+| F12 | Persönliche Monatsauswertung | ABR-01, ABR-02 und ZEIT-01, teilweise mit lokalen Prüfungen der Monatswerte zu Abwesenheiten und Buchungsänderungen | Monatlichen Teilzeitsaldo, von null abweichenden Vortrag, Anzeige im Browser, CSV und Druck nachweisen. |
 | F13 | Zeitmonat abschliessen | RECHT-03; teilweise | Positiven Abschluss und Blockierungen durch Zeit, Reihenfolge, Antrag und Uhr konkret ausarbeiten. |
 | F14 | Abschluss wieder öffnen | Kein Fall; offen | Jüngster Abschluss, definitives Lohnblatt und anschliessende Korrektur prüfen. |
 | F15 | Projektstunden auswerten | ZEIT-01, RECHT-02; teilweise | Projekt ohne Buchungen, Summen und Rollenabgrenzung vollständig nachweisen. |
@@ -53,7 +53,7 @@ Die folgende Übersicht schätzt die **Vorbereitung**, vergibt keine Punkte und 
 | Testziele | [Testkonzept](Testkonzept.md), [offene Fragen](Offene-Fragen-und-Entscheidungen.md) | Last-Sollwerte und weitere Annahmen mit Auftraggeberschaft klären; offene Entscheidungen dokumentieren. |
 | Testmethoden | Testkonzept und [Testdaten](Testdaten.md) | Konkrete Werkzeugwahl und Umsetzung der geplanten Automatisierung ergänzen; Daten je Fall auf Serverstand abstimmen. |
 | Zeiterfassung | ZEIT-01, ZUGANG-01 | Fälle auf Testserver bzw. tatsächlich verfügbaren Nutzungssituationen ausführen und Speichern belegen. |
-| Abrechnung | ZEIT-01, ABR-01, ABR-02 | Projektsumme nach Korrektur, Teilzeitsaldo und Monatsabrechnung mit Abwesenheit anhand vollständiger konkreter Monatssollwerte nachweisen. ABR-02 hat Tageswerte, aber noch keinen festen nachgerechneten Gesamtmonat für den tatsächlichen Lauf. |
+| Abrechnung | ZEIT-01 und ABR-02 prüfen Monatstotal und Projektsumme nach Buchungsänderungen sowie feste November-Sollwerte für Abwesenheiten lokal. ABR-01 prüft die Tagesdifferenz bei Teilzeit. | Monatlichen Teilzeitsaldo prüfen und die vorbereiteten Fälle auf dem Testserver ausführen. |
 | Rollenrechte | [Rollenübersicht](Rollen-und-Testkonten.md), RECHT-01–03 | Getrennte Rollen und erlaubte/verbotene Lese- und Schreibzugriffe tatsächlich ausführen und belegen. |
 | Fehleingaben | FEHLER-01 | Ungültige Eingabe, Verständlichkeit und Datenvergleich im Lauf belegen. |
 | Gleichzeitige Nutzung | LAST-01, LAST-02; [Entscheidungsvorlage](Offene-Fragen-und-Entscheidungen.md) | Benutzerzahl/Aktionen, Antwortzeit- und Stabilitätskriterien vereinbaren; Last erzeugen, messen und Zustand prüfen. |
