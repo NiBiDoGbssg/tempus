@@ -1,6 +1,6 @@
 # Anforderungsabdeckung – Tempus
 
-Stand: 26.11.2026 · Dokumentenprüfung vor Testdurchführung. Bewertet wird, ob die vorhandenen [Testfälle](Testfaelle.md) konkrete Prüfschritte und Sollwerte für die jeweilige Anforderung enthalten. **Teilweise** bedeutet, dass nur einzelne Aspekte enthalten sind; **offen** bedeutet kein geeigneter konkreter Testfall. Ein Verweis auf eine Risiko-, Daten- oder Rollenidee allein gilt nicht als fertiger Testfall. Kein Status besagt, dass die Software bereits bestanden hat.
+Stand: 03.12.2026. Bewertet wird, ob die vorhandenen [Testfälle](Testfaelle.md) konkrete Prüfschritte und Sollwerte für die jeweilige Anforderung enthalten. **Teilweise** bedeutet, dass nur einzelne Aspekte enthalten sind. **Offen** bedeutet, dass ein geeigneter konkreter Testfall fehlt. Ein Verweis auf eine Risiko-, Daten- oder Rollenidee allein gilt nicht als fertiger Testfall. Die Ergebnisse stehen in den Testlaufprotokollen.
 
 ## Funktionale Anforderungen
 
@@ -13,10 +13,10 @@ Stand: 26.11.2026 · Dokumentenprüfung vor Testdurchführung. Bewertet wird, ob
 | F05 | Über Mitternacht buchen | Kein Fall; offen | Automatische Tagesaufteilung und Pausenregel sowie manuelle Tagesbuchungen vorbereiten. |
 | F06 | Journal und Übersicht | ZEIT-01; teilweise | Journalfilter und Übersicht, inklusive 240 Minuten im Journal und in der Projektsumme, explizit prüfen. |
 | F07 | Wochenplan datieren | ABR-01; teilweise | Plan anlegen/ändern, Wirksamkeits- und Summengrenzen, Eintritt und geschlossene Monate prüfen. |
-| F08 | Zeitkonto berechnen | ABR-01, ABR-02; teilweise | Vortrag, aktuelles volles Tagessoll und Vorschau zukünftiger Tage gesondert prüfen. |
+| F08 | Zeitkonto berechnen | ABR-01 und ABR-02, teilweise mit automatisierten Tagesdifferenzen | Monatswerte mit Vortrag, aktuelles volles Tagessoll und Vorschau zukünftiger Tage gesondert prüfen. |
 | F09 | Abwesenheit beantragen | ABR-02; teilweise | Grenzen, Überschneidungen, inklusive Enddatum und Rückzug ergänzen. |
 | F10 | Über Anträge entscheiden | ABR-02, RECHT-03; teilweise | Ablehnung, Widerruf, Konflikte und Sperren gesondert prüfen. |
-| F11 | Abwesenheitsarten verrechnen | ABR-02; teilweise | Krankheit, unbezahlter Urlaub und Sabbatical mit nachgerechneten Werten ergänzen. |
+| F11 | Abwesenheitsarten verrechnen | ABR-02, teilweise mit automatisierter Tagesbilanz für bewilligte Ferien und Gleitzeitabbau | Krankheit, unbezahlter Urlaub und Sabbatical mit nachgerechneten Werten ergänzen. |
 | F12 | Persönliche Monatsauswertung | ABR-01, ABR-02, ZEIT-01; teilweise | Alle Summenfelder inklusive Vortrag, Tageswerte sowie CSV und Druck konkret nachweisen. |
 | F13 | Zeitmonat abschliessen | RECHT-03; teilweise | Positiven Abschluss und Blockierungen durch Zeit, Reihenfolge, Antrag und Uhr konkret ausarbeiten. |
 | F14 | Abschluss wieder öffnen | Kein Fall; offen | Jüngster Abschluss, definitives Lohnblatt und anschliessende Korrektur prüfen. |
@@ -62,7 +62,7 @@ Die folgende Übersicht schätzt die **Vorbereitung**, vergibt keine Punkte und 
 
 ## Priorisierte nächste Schritte
 
-1. P0-Lücken zuerst schliessen: ausführbaren Lohnfall mit gültigen Daten erstellen; Rollen-/API-Rechte und Monatsabrechnung mit unabhängig berechnetem vollständigem Soll konkretisieren.
+1. Für die offenen P0-Anforderungen den UI-/HR-Integrationsfall zum Lohnblatt, die Rollen- und API-Rechte sowie die Monatsabrechnung mit vollständigen, unabhängig berechneten Sollwerten konkretisieren.
 2. Abschluss/Wiederöffnung, Abwesenheitsarten, Wochenplangrenzen und Datenintegrität um konkrete Fälle ergänzen; anschliessend weitere oben offene F- und Q-Anforderungen ausarbeiten.
 3. Lastkriterien und Testserverzugang gemäss offenen Fragen abstimmen. Fehlende Voraussetzungen als blockiert ausweisen.
 4. Alle Fälle nach Serverfreigabe durchführen und dokumentieren; danach Matrix um Lauf-ID, Ergebnis, Fehler und verbleibende Lücken erweitern. Bis dahin bleibt die Abdeckung eine Planungsprüfung und keine Abnahme.

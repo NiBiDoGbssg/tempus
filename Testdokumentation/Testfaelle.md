@@ -49,6 +49,12 @@ Für jeden Lauf festhalten: Fall-ID, Datum/Uhrzeit und ausführende Person, Vers
 
 ## Abrechnung, Teilzeit und Abwesenheiten
 
+Die automatisierten Berechnungsprüfungen ABR-01 bis ABR-03 vom Stammordner des Repositories mit dem .NET 10 SDK ausführen. Das Ergebnis steht im [lokalen Testlaufprotokoll](Testlaeufe/Testlauf-2026-12-03-02.md).
+
+```powershell
+dotnet run --configuration Release --project Tempus.Core.Tests/Tempus.Core.Tests.csproj -- --show-test-results all
+```
+
 ### ABR-01 – Teilzeit und planfreier Tag
 
 **Risiko/Anforderung:** R01; F07–F08, F12 · **Priorität:** P0 · **Rolle/Daten:** `test.teilzeit`, TD-04 und TD-05 in getrennten frischen Läufen.
@@ -57,6 +63,8 @@ Für jeden Lauf festhalten: Fall-ID, Datum/Uhrzeit und ausführende Person, Vers
 2. Lauf B mit frischem Ausgangszustand: am Mittwoch 25.11. 08:00–10:00 ohne Pause buchen; Tages- und Monatsauswertung öffnen.
 
 **Soll:** Lauf A: Montag 480 Minuten Arbeit, 480 Soll, Differenz 0. Lauf B: Mittwoch 120 Arbeit, 0 Soll, Differenz +120. Bei Stichtag 25.11. betragen die Saldi −480 bzw. −840 Minuten gemäss TD-04/TD-05. Bei späterem Stichtag die zusätzlichen erreichten Solltage vorab nachrechnen und den abweichenden Sollsaldo im Protokoll festhalten; die genannten Stichtagswerte nicht unverändert übernehmen.
+
+Der [automatisierte Teil von Lauf B](../Tempus.Core.Tests/ArbeitszeitTests.cs) berechnet die Arbeitszeit aus 08:00–10:00 ohne Pause und prüft die Tagesbilanz bei 0 geplanten Minuten. Lauf A, das Speichern der Buchung und die Monatsauswertung bleiben im manuellen Ablauf.
 
 ### ABR-02 – Ferien und Gleitzeitabbau
 
@@ -67,6 +75,8 @@ Für jeden Lauf festhalten: Fall-ID, Datum/Uhrzeit und ausführende Person, Vers
 3. Lauf B mit frischen Daten: gleiches Vorgehen für Gleitzeitabbau statt Ferien.
 
 **Soll:** Ein offener Antrag verändert die Bilanz nicht. Bewilligte Ferien ergeben bei 480 Minuten Tagesplan und keiner Arbeit 480 Minuten Gutschrift und Tagesdifferenz 0. Gleitzeitabbau ergibt 480 Minuten Soll, 0 Gutschrift und −480 Minuten Tagesdifferenz. Monatswerte anhand der gesamten tatsächlich erreichten Tage und des Vortrags nachrechnen; die Tagesdifferenz ist nicht automatisch der Monatssaldo.
+
+Der [automatisierte Test](../Tempus.Core.Tests/ArbeitszeitTests.cs) prüft die Tagesbilanz für beide bewilligten Abwesenheitsarten separat. Antrag, Bewilligung, Verhalten vor der Bewilligung und Monatsauswertung bleiben im manuellen Ablauf.
 
 ### ABR-03 – Lohnberechnung
 
