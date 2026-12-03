@@ -36,7 +36,9 @@ public partial class Journal
             """, new { alle = actor.Role != "Projektleitung", id = actor.Id, von = first.Iso(), bis = first.AddMonths(1).Iso() });
         var projekte = rows.GroupBy(r => r.ProjektId).Select(g => new
         {
-            id = g.Key, name = g.First().Projekt, leitung = g.First().Leitung,
+            id = g.Key,
+            name = g.First().Projekt,
+            leitung = g.First().Leitung,
             minuten = g.Sum(r => (long)r.Minuten),
             beteiligte = g.Where(r => r.PersonId.HasValue).Select(r => new { id = r.PersonId, name = r.Person, minuten = r.Minuten })
         }).ToArray();
