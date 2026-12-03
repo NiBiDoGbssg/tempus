@@ -1,0 +1,31 @@
+name: Pull Request Checks (v2)
+
+on:
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-test:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore tempus/Tempus.sln
+
+      - name: Build
+        run: dotnet build tempus/Tempus.sln --configuration Release --no-restore
+
+      - name: Tests
+        run: dotnet test tempus/Tempus.sln --configuration Release --no-build
+
+      - name: Format prüfen
+        run: dotnet format tempus/Tempus.sln --verify-no-changes
+
+      - name: Publish prüfen
+        run: dotnet publish tempus/Tempus.Web/Tempus.Web.csproj --configuration Release --no-restore
