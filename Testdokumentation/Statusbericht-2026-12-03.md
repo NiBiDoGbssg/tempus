@@ -2,7 +2,7 @@
 
 **Projekt:** Softwaretest Zeiterfassungssystem, Projekt 001
 
-**Klasse und Gruppe:** Ina3a · Projektteam 001
+**Klasse und Gruppe:** Ina3a · g04
 
 **Projektgruppe:** Nicola Bianchini (Projektleitung), Aaron Hellmüller und Nico Reisacher (Test)
 
@@ -28,15 +28,16 @@ Lauf 2026-12-03-03 (Tempus 1.1.0, Commit 9ca5dac) belegt vier Berechnungs- und d
 
 | Grösse | Soll | Ist | Abweichung |
 | --- | --- | --- | --- |
-| Interner Aufwand und Kosten | 18 h / CHF 1’800 bis Ende Konzept. Für den Stichtag kein separates Budget belegt. [2, 3] | 6 h Vorleistung dokumentiert (CHF 600 kalkulatorisch). Weitere Ist-Werte offen. [2] | Ohne vollständige Ist-Werte und Stichtagsbudget nicht berechenbar. |
-| Externer Aufwand und Kosten | 3 h / CHF 300 geschätzt, Gesamtprojekt. [2] | Aufwand und Kosten zum Stichtag unbestätigt. | Nicht berechenbar. |
+| Intern bis Ende Konzept | 18 h / CHF 1’800. [2, 3] | Ca. 14 h / CHF 1’400. [2, 6] | Ca. −4 h / −CHF 400. |
+| Intern · Realisierung bis 03.12. | Bis Phasenende 18 h / CHF 1’800. [2, 3] | Ca. 4–5 h / CHF 400–500. [6] | Restbudget 13–14 h / CHF 1’300–1’400. Kein separates Stichtags-Soll. |
+| Externer Aufwand und Kosten | 3 h / CHF 300 für die geplante Bereitstellung, Gesamtprojekt. [2] | 0 h externer Aufwand und CHF 0 bezahlte Ausgaben bis 03.12. [6] | Das externe Gesamtbudget von 3 h / CHF 300 ist bisher unbeansprucht. |
 | Zwischenstand | 12.11. im Projektauftrag, 03.12. im GBS-Kickoff. [1, 2] | Bericht und lokale Protokolle liegen per 03.12. vor. | +21 Kalendertage zum ursprünglichen Berichtsdatum. Stand gemäss GBS-Kickoff. |
 | Serverstart | Testbeginn in der Woche ab 30.11. [1] | Bis 03.12. kein Zugang, 0 offizielle Läufe. | Start ausstehend. Kein fixer Starttag vorgegeben. |
 | Testergebnisse | Kernabläufe auf Testserver prüfen und protokollieren. [1, 3] | 7 lokale Ausführungen bestanden, siehe Abschnitt 2. [5] | Prüfprotokolle für die Serverumgebung fehlen. |
 
 ## 4 Aufwände
 
-Gesamtplan intern 42 h (Initialisierung 6 h, Konzept 12 h, Realisierung 18 h, Abschluss 6 h). Der Projektauftrag kalkuliert mit CHF 100 pro Personenstunde. Extern sind insgesamt 3 h für Testumgebung, Testdaten und Konten geschätzt. Die 6 h Vorleistung sind im Projektauftrag als Ist erfasst. Der Gesamtplan beträgt CHF 4’500. [2, 3]
+Intern ca. 18–19 h (CHF 1’800–1’900 kalkulatorisch). Basis sind 6 h dokumentierte Vorleistung und die Teamschätzung von 8 h fürs Konzept und 4–5 h für die Realisierung. Der Gesamtplan umfasst 42 interne und 3 externe Personenstunden (CHF 4’500 bei CHF 100/h). Externe Stunden sind für Testumgebung, Daten und Konten vorgesehen. [2, 3, 6]
 
 <!-- PDF page break -->
 
@@ -48,7 +49,7 @@ Die folgenden Massnahmen haben vorgeschlagene interne Zieltermine.
 | --- | --- |
 | Der Zugang zum Testserver fehlt. | Nicola Bianchini klärt bis **04.12.** Freigabe, Softwarestand, Konten und Testdaten mit Riccardo Russo und der zuständigen IT. Bei weiter fehlendem Zugang am **07.12.** Testumfang und Termine abstimmen. |
 | Die Abnahmevorgaben unterscheiden sich. Das Projektpflichtenheft nennt 42 h/Woche bei Vollzeit und 50 gleichzeitige Nutzer. Tempus definiert 40 h/Woche und lässt die Lastgrenzen offen. Im Projektauftrag stehen 10 gleichzeitige Nutzer. [2, 3] | Nico Reisacher klärt bis **07.12.** mit Riccardo Russo Vollzeit-Soll, Benutzerzahl, Messverfahren, Antwortzeit und Stabilitätsgrenzen. Entscheide dokumentieren. |
-| Vollständige Ist-Stunden und Kosten zum Stichtag sind noch nicht belegt. | Nicola Bianchini gleicht bis **07.12.** Arbeitsjournal und Rückmeldung der Auftraggeberseite ab. |
+| Das Konzept beanspruchte ca. 4 h weniger als geplant. Die Realisierung läuft noch. | Nicola Bianchini überprüft bis **10.12.** den Restaufwand für die priorisierten Serverläufe gegen das verbleibende Phasenbudget. |
 
 ## 6 Risiken
 
@@ -82,5 +83,7 @@ Die M450-Abgabe am 20.12. ist weiterhin erreichbar. Die vollständigen Testziele
 [4] Tempus, [Testkonzept](Testkonzept.md), [Testfälle](Testfaelle.md), [Anforderungsabdeckung](Anforderungsabdeckung.md), [offene Entscheidungen](Offene-Fragen-und-Entscheidungen.md).
 
 [5] Tempus, [Testlaufprotokoll 2026-12-03-03](Testlaeufe/Testlauf-2026-12-03-03.md).
+
+[6] Rückmeldung des Projektteams vom 03.12.2026 zu Zeitaufwand und Ausgaben.
 
 **Fusszeile PDF** · Statusbericht M450 · Nicola Bianchini, Aaron Hellmüller, Nico Reisacher · Druckdatum 03.12.2026
