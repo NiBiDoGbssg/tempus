@@ -12,7 +12,7 @@
 
 ## 1 Projektüberblick
 
-**Gelb.** Ziel ist eine belastbare Empfehlung zur Einführung von Tempus. Die Testvorbereitung steht, lokal sind sieben Testausführungen bestanden. Der fehlende Testserverzugang blockiert die offiziellen Läufe und gefährdet den Terminplan.
+**Gelb.** Die Testvorbereitung steht, lokal sind sieben Testausführungen bestanden. Der Testserver war zunächst nicht erreichbar. Seit dem 03.12. ist der Zugang verfügbar und die offiziellen Läufe können beginnen. Die Einführungsempfehlung hängt noch von diesen Ergebnissen ab. [5, 6]
 
 ## 2 Zielerreichung
 
@@ -32,12 +32,12 @@ Lauf 2026-12-03-03 (Tempus 1.1.0, Commit 9ca5dac) belegt vier Berechnungs- und d
 | Intern · Realisierung bis 03.12. | Bis Phasenende 18 h / CHF 1’800. [2, 3] | Ca. 4–5 h / CHF 400–500. [6] | Restbudget 13–14 h / CHF 1’300–1’400. Kein separates Stichtags-Soll. |
 | Externer Aufwand und Kosten | 3 h / CHF 300 für die geplante Bereitstellung, Gesamtprojekt. [2] | 0 h externer Aufwand und CHF 0 bezahlte Ausgaben bis 03.12. [6] | Das externe Gesamtbudget von 3 h / CHF 300 ist bisher unbeansprucht. |
 | Zwischenstand | 12.11. im Projektauftrag, 03.12. im GBS-Kickoff. [1, 2] | Bericht und lokale Protokolle liegen per 03.12. vor. | +21 Kalendertage zum ursprünglichen Berichtsdatum. Stand gemäss GBS-Kickoff. |
-| Serverstart | Testbeginn in der Woche ab 30.11. [1] | Bis 03.12. kein Zugang, 0 offizielle Läufe. | Start ausstehend. Kein fixer Starttag vorgegeben. |
+| Serverstart | Testbeginn in der Woche ab 30.11. [1] | Seit 03.12. erreichbar. 0 offizielle Läufe ausgewiesen. [6] | Zugang in der geplanten Woche verfügbar. Der Testbeginn steht noch an. |
 | Testergebnisse | Kernabläufe auf Testserver prüfen und protokollieren. [1, 3] | 7 lokale Ausführungen bestanden, siehe Abschnitt 2. [5] | Prüfprotokolle für die Serverumgebung fehlen. |
 
 ## 4 Aufwände
 
-Intern ca. 18–19 h (CHF 1’800–1’900 kalkulatorisch). Basis sind 6 h dokumentierte Vorleistung und die Teamschätzung von 8 h fürs Konzept und 4–5 h für die Realisierung. Der Gesamtplan umfasst 42 interne und 3 externe Personenstunden (CHF 4’500 bei CHF 100/h). Externe Stunden sind für Testumgebung, Daten und Konten vorgesehen. [2, 3, 6]
+Intern ca. 18–19 h (CHF 1’800–1’900 kalkulatorisch), davon 6 h Vorleistung, ca. 8 h Konzept und 4–5 h Realisierung. Gesamtplan 42 h intern, 3 h extern (CHF 4’500 bei CHF 100/h). Das Team erstellte das Konzept lokal und mit GitHub. Dafür brauchte es keine externen Leistungen oder Ausgaben. [2, 3, 6]
 
 <!-- PDF page break -->
 
@@ -47,26 +47,26 @@ Die folgenden Massnahmen haben vorgeschlagene interne Zieltermine.
 
 | Abweichung und Ursache | Massnahme, Zuständigkeit und Zieltermin |
 | --- | --- |
-| Der Zugang zum Testserver fehlt. | Nicola Bianchini klärt bis **04.12.** Freigabe, Softwarestand, Konten und Testdaten mit Riccardo Russo und der zuständigen IT. Bei weiter fehlendem Zugang am **07.12.** Testumfang und Termine abstimmen. |
+| Der Testserver war am 03.12. zunächst nicht erreichbar. [6] | Nicola Bianchini prüft bis **04.12.** Softwarestand, Testkonten und Testdaten und koordiniert den Start der Serverläufe. |
 | Die Abnahmevorgaben unterscheiden sich. Das Projektpflichtenheft nennt 42 h/Woche bei Vollzeit und 50 gleichzeitige Nutzer. Tempus definiert 40 h/Woche und lässt die Lastgrenzen offen. Im Projektauftrag stehen 10 gleichzeitige Nutzer. [2, 3] | Nico Reisacher klärt bis **07.12.** mit Riccardo Russo Vollzeit-Soll, Benutzerzahl, Messverfahren, Antwortzeit und Stabilitätsgrenzen. Entscheide dokumentieren. |
-| Das Konzept beanspruchte ca. 4 h weniger als geplant. Die Realisierung läuft noch. | Nicola Bianchini überprüft bis **10.12.** den Restaufwand für die priorisierten Serverläufe gegen das verbleibende Phasenbudget. |
+| KI-Unterstützung beschleunigte die Konzeptarbeit. Der Aufwand lag damit bei ca. 8 h statt der geplanten 12 h. [6] | Nicola Bianchini überprüft bis **10.12.** den Restaufwand für die Serverläufe gegen das verbleibende Phasenbudget. |
 
 ## 6 Risiken
 
 | Risiko und Auswirkung | Massnahme |
 | --- | --- |
-| Später Serverstart verkürzt das Zeitfenster für Nachtests und gefährdet die vollständige Abnahme. | Nicola Bianchini priorisiert Zeiterfassung, Abrechnung und Rollenrechte. Ausfälle und ihre Folgen im Abschlussbericht ausweisen. |
+| Verzögern sich die ersten Serverläufe, bleibt weniger Zeit für Nachtests und Abnahme. | Nicola Bianchini priorisiert Zeiterfassung, Abrechnung und Rollenrechte. Ausfälle und ihre Folgen im Abschlussbericht ausweisen. |
 | Ungeklärte Sollwerte können zu falschen Abnahmeentscheiden führen. Ungeprüfte Rollen und Parallelzugriffe lassen Datenschutz- und Datenrisiken offen. | Nico Reisacher prüft Salden mit nachgerechneten Sollwerten, Fehleingaben und Last. Aaron Hellmüller prüft erlaubte und verweigerte Zugriffe. |
 
 ## 7 Ausblick
 
 | Termin | Aktivität und Verantwortung |
 | --- | --- |
-| Bis 10.12. · Projektarbeit und Präsentation | Aaron Hellmüller und Nico Reisacher starten nach Freigabe die Kernprüfungen. Version, Ist-Ergebnis und Status erfassen. Aaron meldet kritische Fehler innerhalb von 24 h, hohe innerhalb von 48 h. Die Entwicklung behebt, das Testteam prüft Korrekturen erneut. [2, 3] |
+| Bis 10.12. · Projektarbeit und Präsentation | Aaron Hellmüller und Nico Reisacher starten die Kernprüfungen auf dem Testserver. Sie erfassen Version, Ist-Ergebnis und Status. Aaron meldet kritische Fehler innerhalb von 24 h, hohe innerhalb von 48 h. Das Testteam prüft Korrekturen erneut. [2, 3] |
 | 17.12. · M306-Präsentation | Nicola Bianchini koordiniert die Präsentation der Ergebnisse und Lücken. |
 | 20.12., 23:59 · M450-Abgabe | Nicola Bianchini bündelt Testkonzept, ausführbare Tests, Daten, Anleitung und Belege. Endtermin des ursprünglichen Projektauftrags: 14.01.2027. [1, 2] |
 
-Die M450-Abgabe am 20.12. ist weiterhin erreichbar. Die vollständigen Testziele sind gefährdet, solange Zugang und Abnahmewerte offen sind. Fehlt der Zugang am 07.12. weiterhin, legt Nicola mit Riccardo Russo den machbaren Testumfang fest. Lücken und Restrisiken fliessen in die Einführungsempfehlung ein.
+Die M450-Abgabe am 20.12. ist weiterhin erreichbar. Ob alle Testziele erreichbar bleiben, hängt vom Verlauf der Serverläufe und von der Klärung der Abnahmewerte ab. Lücken und Restrisiken fliessen in die Einführungsempfehlung ein.
 
 ## Glossar
 
@@ -84,6 +84,6 @@ Die M450-Abgabe am 20.12. ist weiterhin erreichbar. Die vollständigen Testziele
 
 [5] Tempus, [Testlaufprotokoll 2026-12-03-03](Testlaeufe/Testlauf-2026-12-03-03.md).
 
-[6] Rückmeldung des Projektteams vom 03.12.2026 zu Zeitaufwand und Ausgaben.
+[6] Rückmeldung des Projektteams vom 03.12.2026 zu Aufwand, KI-Unterstützung und Testserverzugang.
 
 **Fusszeile PDF** · Statusbericht M450 · Nicola Bianchini, Aaron Hellmüller, Nico Reisacher · Druckdatum 03.12.2026
