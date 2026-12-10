@@ -2,6 +2,7 @@ using System.Text.Json;
 using Dapper;
 using Microsoft.Data.Sqlite;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Tempus.Core;
 using Tempus.Web;
 
 namespace Tempus.Integration.Tests;
@@ -90,6 +91,42 @@ public class JournalTests
         Assert.IsEmpty(geloescht.Entries);
         Assert.AreEqual(vorher.Summary, geloescht.Summary);
         Assert.AreEqual(projektVorher, Projektminuten(projektleitung, kundenportal));
+    }
+
+    [TestMethod]
+    [TestCategory("RECHT-02")]
+    [DataRow("samira", DisplayName = "RECHT-02: Projektleitung hat keinen Zugriff auf fremde Personaldaten")]
+    [DataRow("jonas", DisplayName = "RECHT-02: Entwicklungsleitung hat keinen Zugriff auf fremde Personaldaten")]
+    public void Leitungsrollen_KoennenKeineFremdenPersonaldatenLesen(string login)
+    {
+        using var db = KopiereDemodaten();
+        var mitarbeit = VollzeitkontoAnlegen(db);
+        var journal = new Journal(db, mitarbeit);
+        var hr = new Journal(db, PersonLaden(db, "hr"));
+
+        journal.Request(new Antrag(ErsterArbeitstag, ErsterArbeitstag, "Ferien", "Testabsenz"));
+        var antrag = Monatsauswertung(hr, mitarbeit.Id).Absences.Single();
+        hr.Decide(antrag.Id, "Bewilligt");
+        hr.SaveSlip(mitarbeit.Id, November, new LohnEingabe(
+            Arbeitgeber: "Testbetrieb",
+            Modell: "Stundenlohn",
+            Ansatz: 30m,
+            Korrektur: 0m,
+            Zulagen: 0m,
+            Sozialbeitraege: 0m,
+            Pensionskasse: 0m,
+            Versicherung: 0m,
+            Steuer: 0m,
+            Weitere: 0m,
+            Bemerkung: "",
+            Definitiv: false));
+
+        Assert.AreEqual("Ferien", Monatsauswertung(hr, mitarbeit.Id).Absences.Single().Kind);
+        Assert.IsNotNull(hr.ReadSlip(mitarbeit.Id, November));
+
+        var leitung = new Journal(db, PersonLaden(db, login));
+        Assert.ThrowsExactly<Zugriff>(() => leitung.State(mitarbeit.Id, November));
+        Assert.ThrowsExactly<Zugriff>(() => leitung.ReadSlip(mitarbeit.Id, November));
     }
 
     private static SqliteConnection KopiereDemodaten()
