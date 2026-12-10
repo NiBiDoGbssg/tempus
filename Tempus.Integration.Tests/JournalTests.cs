@@ -13,6 +13,19 @@ public class JournalTests
     private const string November = "2026-11";
     private const string ErsterArbeitstag = "2026-11-23";
     private static readonly JsonSerializerOptions WebJson = new(JsonSerializerDefaults.Web);
+    private static readonly LohnEingabe Stundenlohnentwurf = new(
+        Arbeitgeber: "Testbetrieb",
+        Modell: "Stundenlohn",
+        Ansatz: 30m,
+        Korrektur: 0m,
+        Zulagen: 20m,
+        Sozialbeitraege: 0m,
+        Pensionskasse: 0m,
+        Versicherung: 0m,
+        Steuer: 0m,
+        Weitere: 35m,
+        Bemerkung: "",
+        Definitiv: false);
 
     [TestMethod]
     [TestCategory("ABR-02")]
@@ -93,6 +106,49 @@ public class JournalTests
         Assert.AreEqual(projektVorher, Projektminuten(projektleitung, kundenportal));
     }
 
+    [TestMethod(DisplayName = "ABR-03 (TD-08): HR-Lohnblatt verwendet Arbeitszeit und bewilligte Gutschrift")]
+    [TestCategory("ABR-03")]
+    public void Stundenlohnentwurf_BerechnetBezahlteMinutenUndWeistZuHoheAbzuegeAb()
+    {
+        const string ferientag = "2026-11-24";
+        using var db = KopiereDemodaten();
+        var administration = new Journal(db, PersonLaden(db, "admin"));
+        administration.CreatePerson(new Konto("Test Lohn", "test.lohn", Guid.NewGuid().ToString("N"), "Mitarbeit",
+            ErsterArbeitstag, 0, [0, 30, 0, 0, 0, 0, 0]));
+        var mitarbeit = PersonLaden(db, "test.lohn");
+        var journal = new Journal(db, mitarbeit);
+        var hr = new Journal(db, PersonLaden(db, "hr"));
+        var kundenportal = db.QuerySingle<int>("select id from projects where name = 'Kundenportal'");
+
+        journal.Save(0, new Buchung(ErsterArbeitstag, "08:00", "16:00", 30, kundenportal, "TD-08"));
+        journal.Request(new Antrag(ferientag, ferientag, "Ferien", "TD-08"));
+        var offen = Monatsauswertung(journal, mitarbeit.Id);
+        var antrag = offen.Absences.Single();
+        Assert.AreEqual("Beantragt", antrag.Status);
+        Assert.AreEqual(450, offen.Summary.Actual);
+        Assert.AreEqual(0, offen.Summary.Credit);
+        hr.Decide(antrag.Id, "Bewilligt");
+
+        var monatswerte = Monatsauswertung(hr, mitarbeit.Id).Summary;
+        Assert.AreEqual(450, monatswerte.Actual);
+        Assert.AreEqual(30, monatswerte.Credit);
+        Assert.IsNull(hr.ReadSlip(mitarbeit.Id, November));
+
+        hr.SaveSlip(mitarbeit.Id, November, Stundenlohnentwurf);
+
+        var lohnblatt = hr.ReadSlip(mitarbeit.Id, November);
+        Assert.IsNotNull(lohnblatt);
+        Assert.AreEqual(mitarbeit.Login, lohnblatt.Login);
+        Assert.AreEqual(November, lohnblatt.Monat);
+        Assert.AreEqual(Stundenlohnentwurf, lohnblatt.Eingabe);
+        Assert.AreEqual(new LohnBetrag(480, 240m, 260m, 35m, 225m), lohnblatt.Betrag);
+
+        var zuHoheAbzuege = Stundenlohnentwurf with { Weitere = 260.01m };
+        var fehler = Assert.ThrowsExactly<Fachfehler>(() => hr.SaveSlip(mitarbeit.Id, November, zuHoheAbzuege));
+        Assert.AreEqual("Abzüge oder Korrekturen übersteigen den Bruttolohn.", fehler.Message);
+        Assert.AreEqual(lohnblatt, hr.ReadSlip(mitarbeit.Id, November));
+    }
+
     [TestMethod]
     [TestCategory("RECHT-02")]
     [DataRow("samira", DisplayName = "RECHT-02: Projektleitung hat keinen Zugriff auf fremde Personaldaten")]
@@ -107,19 +163,7 @@ public class JournalTests
         journal.Request(new Antrag(ErsterArbeitstag, ErsterArbeitstag, "Ferien", "Testabsenz"));
         var antrag = Monatsauswertung(hr, mitarbeit.Id).Absences.Single();
         hr.Decide(antrag.Id, "Bewilligt");
-        hr.SaveSlip(mitarbeit.Id, November, new LohnEingabe(
-            Arbeitgeber: "Testbetrieb",
-            Modell: "Stundenlohn",
-            Ansatz: 30m,
-            Korrektur: 0m,
-            Zulagen: 0m,
-            Sozialbeitraege: 0m,
-            Pensionskasse: 0m,
-            Versicherung: 0m,
-            Steuer: 0m,
-            Weitere: 0m,
-            Bemerkung: "",
-            Definitiv: false));
+        hr.SaveSlip(mitarbeit.Id, November, Stundenlohnentwurf);
 
         Assert.AreEqual("Ferien", Monatsauswertung(hr, mitarbeit.Id).Absences.Single().Kind);
         Assert.IsNotNull(hr.ReadSlip(mitarbeit.Id, November));
