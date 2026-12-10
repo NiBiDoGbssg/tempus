@@ -18,7 +18,7 @@ Stand: 26.11.2026 · Anleitung für lokale Vorbereitung und spätere Testläufe.
 Get-FileHash -LiteralPath .\Demodaten\tempus.sqlite3 -Algorithm SHA256
 if (Test-Path -LiteralPath .\Testlauf-01) { throw 'Testlauf-01 existiert bereits. Einen neuen Ordnernamen wählen.' }
 New-Item -ItemType Directory -Path .\Testlauf-01 -ErrorAction Stop
-Copy-Item -LiteralPath .\Demodaten\tempus.sqlite3 -Destination .\Testlauf-01\tempus.sqlite3 -NoClobber -ErrorAction Stop
+Copy-Item -LiteralPath .\Demodaten\tempus.sqlite3 -Destination .\Testlauf-01\tempus.sqlite3 -ErrorAction Stop
 Get-FileHash -LiteralPath .\Testlauf-01\tempus.sqlite3 -Algorithm SHA256
 ```
 

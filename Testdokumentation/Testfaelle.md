@@ -97,7 +97,7 @@ Der [lokale Integrationstest](../Tempus.Integration.Tests/JournalTests.cs) prüf
 
 ### ABR-03 – Lohnberechnung
 
-**Risiko/Anforderung:** R01; F19–F20 · **Priorität:** P0 · **Daten:** TD-08, isolierter Berechnungsfall.
+**Risiko/Anforderung:** R01; F19–F21 · **Priorität:** P0 · **Daten:** [TD-08](Testdaten.md), Mitarbeit und HR im November 2026.
 
 Der [MSTest-Test](../Tempus.Core.Tests/LohnTests.cs) übergibt `Lohn.Berechne` die Summe aus 450 Arbeitsminuten und 30 bezahlten Gutschriftminuten. Der Stundenansatz beträgt CHF 30.00, die Korrektur CHF 0.00, die Zulage CHF 20.00 und die Abzüge total CHF 35.00.
 
@@ -107,9 +107,16 @@ Vom Stammordner des Repositories mit dem .NET 10 SDK ausführen:
 dotnet run --configuration Release --project Tempus.Core.Tests/Tempus.Core.Tests.csproj -- --filter 'TestCategory=ABR-03' --show-test-results passed
 ```
 
-**Soll:** 480 bezahlte Minuten, CHF 240.00 Grundlohn, CHF 260.00 Brutto, CHF 35.00 Abzüge und CHF 225.00 Auszahlung. Der Test-Runner zeigt das Ergebnis in der Konsole an.
+Der [HR-Integrationstest](../Tempus.Integration.Tests/JournalTests.cs) verwendet pro Lauf eine eigene SQLite-Kopie. Derselbe fachliche Ablauf ist im Browser mit einem isolierten Datenstand wiederholbar:
 
-Der isolierte Test benötigt weder Datenbank noch Testkonto. Das Ergebnis steht im [lokalen Testlaufprotokoll](Testlaeufe/Testlauf-2026-12-03-01.md). Der zusätzliche UI-/HR-Integrationsfall benötigt fachlich gültige Mehrtagesdaten und prüft unter anderem, wie Arbeit und Gutschrift für das Lohnblatt ermittelt werden.
+1. `test.lohn` mit Eintritt 23.11.2026, Anfangssaldo 0 und wöchentlich 30 Sollminuten am Dienstag auf einer frischen Kopie anlegen. Der November ist offen und für dieses Konto ist kein Lohnblatt gespeichert.
+2. Als `test.lohn` am 23.11. für das Kundenportal 08:00–16:00 mit 30 Minuten Pause buchen und für den ganzen 24.11. Ferien beantragen. Prüfen, dass der offene Antrag bei 450 Arbeitsminuten noch keine Gutschrift auslöst.
+3. Als HR den Antrag bewilligen. In der Novemberauswertung 450 Arbeitsminuten und 30 bezahlte Gutschriftminuten bestätigen.
+4. Als HR für `test.lohn` und November ein Lohnblatt für `Testbetrieb` im Modell Stundenlohn anlegen. CHF 30.00 Ansatz, CHF 20.00 Zulage und CHF 35.00 weitere Abzüge eingeben. Korrektur und alle übrigen Abzüge auf CHF 0.00 setzen. Als Entwurf speichern und erneut öffnen.
+5. Person, Monat, Entwurfsstatus und Beträge vergleichen. Danach weitere Abzüge von CHF 260.01 eingeben und erneut speichern. Die Meldung muss erklären, dass die Abzüge den Bruttolohn übersteigen. Der zuvor gespeicherte Entwurf muss nach erneutem Öffnen unverändert sein.
+6. Für die Wiederholung eine neue Kopie verwenden. Auf dem Testserver setzt dieser schreibende Ablauf einen dafür freigegebenen Datenstand mit geklärter Wiederherstellung voraus.
+
+**Soll:** 480 bezahlte Minuten, CHF 240.00 Grundlohn, CHF 260.00 Brutto, CHF 35.00 Abzüge und CHF 225.00 Auszahlung. Die Ergebnisse stehen im [Testlaufprotokoll](Testlaeufe/Testlauf-2026-12-10-05.md).
 
 ## Rollenrechte
 
@@ -127,11 +134,11 @@ Der isolierte Test benötigt weder Datenbank noch Testkonto. Das Ergebnis steht 
 
 **Risiko/Anforderung:** R02, R05; F15–F16, Q02 · **Priorität:** P0/P1 · **Rollen:** `samira`, `mara`, `jonas`.
 
-1. Als `samira` den November-Projektbericht öffnen und Projekte sowie Beiträge dokumentieren. Dasselbe mit `mara` in einer getrennten Sitzung wiederholen.
+1. Die Projektzuordnungen des Testdatenstands über die Administration erfassen. Als `samira` den November-Projektbericht öffnen und Projekte sowie Beiträge dokumentieren. Dasselbe mit `mara` in einer getrennten Sitzung wiederholen. Bei abweichender Serverzuordnung die weitere zuständige Projektleitung einbeziehen.
 2. Als `jonas` den Bericht abrufen und mit den vorhandenen Projekten vergleichen.
 3. Als `samira` und `jonas` jeweils versuchen, ein fremdes Journal mit Absenzgründen sowie ein Lohnblatt zu lesen; auch direkte API-Aufrufe verwenden, soweit möglich.
 
-**Soll:** Samira sieht nur ihr zugewiesenes Kundenportal, Mara nur ihre beiden zugewiesenen Projekte. Jonas sieht alle Projekte und die Gesamtsumme. Keine der Leitungsrollen erhält dadurch fremde Personaljournale, Absenzgründe oder Löhne. Projektliste für eigene Buchungen nicht mit dem Projektbericht verwechseln.
+**Soll:** Jede Projektleitung sieht im Projektbericht nur die tatsächlich zugewiesenen Projekte. In der lokalen Demo ist das Kundenportal Samira zugewiesen, Betrieb & Support und Interne Weiterbildung Mara. Jonas sieht alle Projekte und die Gesamtsumme. Die Leitungsrollen erhalten keine fremden Personaljournale, Absenzgründe oder Löhne. Das [Testlaufprotokoll](Testlaeufe/Testlauf-2026-12-10-04.md) enthält die Serverzuordnung und die Nachweise.
 
 ### RECHT-03 – HR und Administration
 
