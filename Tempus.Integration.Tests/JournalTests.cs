@@ -173,6 +173,142 @@ public class JournalTests
         Assert.ThrowsExactly<Zugriff>(() => leitung.ReadSlip(mitarbeit.Id, November));
     }
 
+    [TestMethod]
+    [TestCategory("RECHT-01")]
+    [TestCategory("RECHT-02")]
+    [DataRow("luca")]
+    [DataRow("samira")]
+    [DataRow("jonas")]
+    public void FremdeBuchung_BleibtBeimAbgewiesenenAendernUndLoeschenUnveraendert(string login)
+    {
+        using var db = KopiereDemodaten();
+        var mitarbeit = VollzeitkontoAnlegen(db);
+        var eigen = new Journal(db, mitarbeit);
+        var fremdePerson = PersonLaden(db, login);
+        var fremd = new Journal(db, fremdePerson);
+        var projekt = db.QuerySingle<int>("select id from projects where name = 'Kundenportal'");
+        var buchung = new Buchung(ErsterArbeitstag, "08:00", "12:30", 30, projekt, "Rollenprüfung");
+        eigen.Save(0, buchung);
+        var vorher = Monatsauswertung(eigen, mitarbeit.Id);
+        var eintrag = vorher.Entries.Single();
+
+        _ = Monatsauswertung(fremd, fremdePerson.Id);
+        Assert.ThrowsExactly<Zugriff>(() => fremd.State(mitarbeit.Id, November));
+        var aenderung = Assert.ThrowsExactly<Fachfehler>(() => fremd.Save(eintrag.Id, buchung with { To = "13:30" }));
+        var loeschen = Assert.ThrowsExactly<Fachfehler>(() => fremd.Delete(eintrag.Id));
+        Assert.AreEqual("Buchung nicht gefunden.", aenderung.Message);
+        Assert.AreEqual("Buchung nicht gefunden.", loeschen.Message);
+
+        var nachher = Monatsauswertung(eigen, mitarbeit.Id);
+        Assert.AreEqual(Buchungswerte(eintrag), Buchungswerte(nachher.Entries.Single()));
+        Assert.AreEqual(vorher.Summary, nachher.Summary);
+    }
+
+    [TestMethod(DisplayName = "RECHT-03: HR und Administration verwalten Anträge und Zeitmonate gemäss Rollen")]
+    [TestCategory("RECHT-03")]
+    public void Personalbuero_BearbeitetFremdeVorgaengeUndAdministrationUebernimmtEigeneHrVorgaenge()
+    {
+        using var db = KopiereDemodaten();
+        var mitarbeit = VollzeitkontoAnlegen(db);
+        var personHr = VollzeitkontoAnlegen(db, "test.hr", "HR");
+        var journal = new Journal(db, mitarbeit);
+        var hr = new Journal(db, personHr);
+        var admin = new Journal(db, PersonLaden(db, "admin"));
+        var antrag = new Antrag(ErsterArbeitstag, ErsterArbeitstag, "Ferien", "Rollenprüfung");
+        var abschluss = new Abschluss(November, Closed: true);
+        journal.Request(antrag);
+        hr.Request(antrag);
+        var fremderAntrag = Monatsauswertung(hr, mitarbeit.Id).Absences.Single();
+        var eigenerAntrag = Monatsauswertung(hr, personHr.Id).Absences.Single();
+
+        hr.Decide(fremderAntrag.Id, "Bewilligt");
+        Assert.AreEqual("Bewilligt", Monatsauswertung(journal, mitarbeit.Id).Absences.Single().Status);
+        hr.SaveSlip(mitarbeit.Id, November, Stundenlohnentwurf with { Weitere = 0m });
+        var lohnblatt = hr.ReadSlip(mitarbeit.Id, November);
+        Assert.IsNotNull(lohnblatt);
+        Assert.AreEqual(lohnblatt, admin.ReadSlip(mitarbeit.Id, November));
+        admin.SaveSlip(personHr.Id, November, Stundenlohnentwurf with { Weitere = 0m });
+        var fremdesLohnblatt = admin.ReadSlip(personHr.Id, November);
+        Assert.IsNotNull(fremdesLohnblatt);
+        Assert.ThrowsExactly<Zugriff>(() => journal.ReadSlip(personHr.Id, November));
+        Assert.ThrowsExactly<Zugriff>(() => journal.SaveSlip(personHr.Id, November, Stundenlohnentwurf));
+        Assert.AreEqual(fremdesLohnblatt, admin.ReadSlip(personHr.Id, November));
+
+        var projekt = new Projekt("Projekt für Rollenprüfung");
+        Assert.ThrowsExactly<Zugriff>(() => hr.AddProject(projekt));
+        Assert.AreEqual(0, db.ExecuteScalar<int>("select count(*) from projects where name = @Name", projekt));
+        Assert.ThrowsExactly<Zugriff>(() => hr.Projektbericht(November));
+        Assert.ThrowsExactly<Zugriff>(() => hr.Decide(eigenerAntrag.Id, "Bewilligt"));
+        Assert.ThrowsExactly<Zugriff>(() => hr.Close(personHr.Id, abschluss));
+        Assert.AreEqual("Beantragt", Monatsauswertung(hr, personHr.Id).Absences.Single().Status);
+        Assert.IsFalse(IstMonatAbgeschlossen(hr, personHr.Id));
+
+        admin.AddProject(projekt);
+        Assert.AreEqual(1, db.ExecuteScalar<int>("select count(*) from projects where name = @Name", projekt));
+        admin.Decide(eigenerAntrag.Id, "Bewilligt");
+        admin.Close(personHr.Id, abschluss);
+        Assert.AreEqual("Bewilligt", Monatsauswertung(hr, personHr.Id).Absences.Single().Status);
+        Assert.IsTrue(IstMonatAbgeschlossen(hr, personHr.Id));
+    }
+
+    [TestMethod(DisplayName = "ABSCHLUSS-01: nach definitivem Lohnblatt Zeitmonat kontrolliert wieder öffnen")]
+    [TestCategory("ABSCHLUSS-01")]
+    public void Zeitmonat_WirdErstNachWiederoeffnungDesDefinitivenLohnblattsKorrigierbar()
+    {
+        using var db = KopiereDemodaten();
+        var mitarbeit = VollzeitkontoAnlegen(db);
+        var journal = new Journal(db, mitarbeit);
+        var hr = new Journal(db, PersonLaden(db, "hr"));
+        var projekt = db.QuerySingle<int>("select id from projects where name = 'Kundenportal'");
+        var buchung = new Buchung(ErsterArbeitstag, "08:00", "12:30", 30, projekt, "Monatsabschluss");
+        var schliessen = new Abschluss(November, Closed: true);
+        var oeffnen = schliessen with { Closed = false };
+        var definitivesLohnblatt = Stundenlohnentwurf with { Definitiv = true };
+        journal.Save(0, buchung);
+        var vorher = Monatsauswertung(journal, mitarbeit.Id);
+        var gespeicherteBuchung = vorher.Entries.Single();
+
+        var lohnSperre = Assert.ThrowsExactly<Fachfehler>(() => hr.SaveSlip(mitarbeit.Id, November, definitivesLohnblatt));
+        StringAssert.Contains(lohnSperre.Message, "Zeitmonat abgeschlossen");
+        Assert.IsNull(hr.ReadSlip(mitarbeit.Id, November));
+
+        hr.Close(mitarbeit.Id, schliessen);
+        Assert.IsTrue(IstMonatAbgeschlossen(hr, mitarbeit.Id));
+        hr.SaveSlip(mitarbeit.Id, November, definitivesLohnblatt);
+        Assert.IsTrue(hr.ReadSlip(mitarbeit.Id, November)!.Eingabe.Definitiv);
+
+        var abschlussSperre = Assert.ThrowsExactly<Fachfehler>(() => hr.Close(mitarbeit.Id, oeffnen));
+        StringAssert.Contains(abschlussSperre.Message, "definitive Lohnblatt");
+        Assert.IsTrue(IstMonatAbgeschlossen(hr, mitarbeit.Id));
+        Assert.ThrowsExactly<Fachfehler>(() => journal.Save(gespeicherteBuchung.Id, buchung with { To = "13:30" }));
+        Assert.AreEqual(vorher.Summary, Monatsauswertung(journal, mitarbeit.Id).Summary);
+
+        hr.ReopenSlip(mitarbeit.Id, November);
+        Assert.IsFalse(hr.ReadSlip(mitarbeit.Id, November)!.Eingabe.Definitiv);
+        hr.Close(mitarbeit.Id, oeffnen);
+        Assert.IsFalse(IstMonatAbgeschlossen(hr, mitarbeit.Id));
+        journal.Save(gespeicherteBuchung.Id, buchung with { To = "13:30" });
+        Assert.AreEqual(300, Monatsauswertung(journal, mitarbeit.Id).Summary.Actual);
+    }
+
+    [TestMethod(DisplayName = "ABSCHLUSS-01: ein offener Antrag blockiert den Monatsabschluss")]
+    [TestCategory("ABSCHLUSS-01")]
+    public void Zeitmonat_MitOffenemAntragBleibtOffen()
+    {
+        using var db = KopiereDemodaten();
+        var mitarbeit = VollzeitkontoAnlegen(db);
+        var journal = new Journal(db, mitarbeit);
+        var hr = new Journal(db, PersonLaden(db, "hr"));
+        journal.Request(new Antrag(ErsterArbeitstag, ErsterArbeitstag, "Ferien", "Monatsabschluss"));
+        var vorher = Monatsauswertung(hr, mitarbeit.Id);
+
+        var fehler = Assert.ThrowsExactly<Fachfehler>(() => hr.Close(mitarbeit.Id, new Abschluss(November, Closed: true)));
+
+        StringAssert.Contains(fehler.Message, "offene Anträge");
+        Assert.IsFalse(IstMonatAbgeschlossen(hr, mitarbeit.Id));
+        Assert.AreEqual(vorher.Absences.Single().Status, Monatsauswertung(hr, mitarbeit.Id).Absences.Single().Status);
+    }
+
     private static SqliteConnection KopiereDemodaten()
     {
         var quelle = new SqliteConnectionStringBuilder
@@ -198,11 +334,10 @@ public class JournalTests
         }
     }
 
-    private static Person VollzeitkontoAnlegen(SqliteConnection db)
+    private static Person VollzeitkontoAnlegen(SqliteConnection db, string login = "test.vollzeit", string rolle = "Mitarbeit")
     {
-        const string login = "test.vollzeit";
         var administration = new Journal(db, PersonLaden(db, "admin"));
-        administration.CreatePerson(new Konto("Test Vollzeit", login, Guid.NewGuid().ToString("N"), "Mitarbeit",
+        administration.CreatePerson(new Konto("Test Vollzeit", login, Guid.NewGuid().ToString("N"), rolle,
             ErsterArbeitstag, 0, [480, 480, 480, 480, 480, 0, 0]));
         return PersonLaden(db, login);
     }
@@ -216,6 +351,12 @@ public class JournalTests
         Assert.IsNotNull(daten);
         return daten;
     }
+
+    private static bool IstMonatAbgeschlossen(Journal journal, int personId) =>
+        JsonSerializer.SerializeToElement(journal.State(personId, November), WebJson).GetProperty("closed").GetBoolean();
+
+    private static (int, string, int, int, int, int, string) Buchungswerte(Zeit eintrag) =>
+        (eintrag.Id, eintrag.Day, eintrag.FromMin, eintrag.ToMin, eintrag.Pause, eintrag.ProjectId, eintrag.Note);
 
     private static long Projektminuten(Journal projektleitung, int projektId) =>
         JsonSerializer.SerializeToElement(projektleitung.Projektbericht(November), WebJson)
