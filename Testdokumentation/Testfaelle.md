@@ -1,6 +1,6 @@
 # Testfälle – Tempus
 
-Stand: 03.12.2026. Die manuellen und automatisierten Fälle decken die in Aufgabe 6 genannten Kernbereiche risikobasiert ab. Ausgangsdaten und Rechenwege: [Testdaten](Testdaten.md), Rollenrechte: [Rollen und Testkonten](Rollen-und-Testkonten.md), Methoden und Risiken: [Testkonzept](Testkonzept.md) und [Risiken und Prioritäten](Risiken-und-Prioritaeten.md).
+Stand: 16.12.2026. Die manuellen und automatisierten Fälle decken die in Aufgabe 6 genannten Kernbereiche risikobasiert ab. Ausgangsdaten und Rechenwege: [Testdaten](Testdaten.md), Rollenrechte: [Rollen und Testkonten](Rollen-und-Testkonten.md), Methoden und Risiken: [Testkonzept](Testkonzept.md) und [Risiken und Prioritäten](Risiken-und-Prioritaeten.md).
 
 ## Allgemeine Voraussetzungen und Protokollierung
 
@@ -118,6 +118,17 @@ Der [HR-Integrationstest](../Tempus.Integration.Tests/JournalTests.cs) verwendet
 
 **Soll:** 480 bezahlte Minuten, CHF 240.00 Grundlohn, CHF 260.00 Brutto, CHF 35.00 Abzüge und CHF 225.00 Auszahlung. Die Ergebnisse stehen im [Testlaufprotokoll](Testlaeufe/Testlauf-2026-12-10-05.md).
 
+### ABSCHLUSS-01 – Zeitmonat und definitives Lohnblatt
+
+**Risiko/Anforderung:** R01, R08; F13–F14, F21 · **Rollen:** HR und Mitarbeit. Der November 2026 ist der erste vollständig vergangene Monat des Testkontos. Separate Kopien für die beiden Varianten verwenden.
+
+1. Als Mitarbeit die TD-01-Buchung mit 240 Minuten erfassen. Als HR versuchen, das November-Lohnblatt ohne Monatsabschluss definitiv zu speichern. Es muss eine Meldung zur fehlenden Voraussetzung erscheinen, und es darf kein Lohnblatt entstehen.
+2. Als HR den Zeitmonat abschliessen und das definitive Lohnblatt speichern. Versuchen, den Zeitmonat direkt zu öffnen. Als Mitarbeit versuchen, die Buchung auf 300 Minuten zu erhöhen. Beide Operationen müssen scheitern. Zeitmonat und Buchung müssen unverändert bleiben.
+3. Als HR zuerst das definitive Lohnblatt und danach den Zeitmonat wieder öffnen. Als Mitarbeit die Korrektur erneut speichern. Der Zeitmonat bleibt offen und die Monatssumme beträgt 300 Minuten.
+4. Auf einer frischen Kopie mit offenem Ferienantrag versuchen, den Zeitmonat abzuschliessen. Der Monat muss offen bleiben, der Antrag im Status `Beantragt`.
+
+Lokale Ausführung und offene Serverfälle sind im [Abschlussnachweis](Testlaeufe/Testlauf-2026-12-16-01.md) dokumentiert.
+
 ## Rollenrechte
 
 ### RECHT-01 – Eigene und fremde Journale
@@ -155,15 +166,15 @@ Der [HR-Integrationstest](../Tempus.Integration.Tests/JournalTests.cs) verwendet
 
 ## Fehleingaben und Datenintegrität
 
-### FEHLER-01 – Ungültige Pause erhält vorhandene Daten
+### FEHLER-01 – Ungültige Buchung erhält vorhandene Daten
 
 **Risiko/Anforderung:** R03, R06; F02–F03, Q03 · **Priorität:** P0/P1 · **Rolle/Daten:** `test.vollzeit`, TD-09.
 
 1. TD-01 speichern und Journalinhalt sowie 240 Minuten dokumentieren.
 2. Für denselben Tag auf freiem Intervall 14:00–15:00 eine Pause von 60 Minuten eingeben und speichern versuchen.
-3. Angezeigte Fehlermeldung dokumentieren und Journal erneut laden.
+3. Fehlermeldung dokumentieren und das Journal erneut laden. Danach eine Buchung von 15:00 bis 14:00 mit 0 Minuten Pause versuchen. Fehlermeldung und Datenzustand nochmals vergleichen.
 
-**Soll:** Eingabe wird abgewiesen; die Meldung erklärt verständlich, dass die Pause zu lang ist bzw. kürzer als die Anwesenheit sein muss. Es entsteht keine neue Buchung; TD-01 und ihr Wert sind unverändert. Der Inhalt der Meldung und der Vorher-/Nachher-Vergleich sind zu belegen.
+**Soll:** Beide Eingaben werden abgewiesen. Die erste Meldung verlangt eine kürzere Pause, die zweite ein Ende nach dem Beginn. Es entsteht keine neue Buchung. TD-01 und ihr Wert bleiben nach beiden Versuchen unverändert. Der Inhalt der Meldungen und der Datenvergleich sind zu belegen. Der lokale HTTP-Nachweis steht im [Abschlussnachweis](Testlaeufe/Testlauf-2026-12-16-01.md). Die Prüfung im Browser und weitere Masken bleiben separate Fälle.
 
 ## Gleichzeitige Nutzung, Leistung und Zugangsorte
 
@@ -187,7 +198,15 @@ Der [HR-Integrationstest](../Tempus.Integration.Tests/JournalTests.cs) verwendet
 2. Vereinbarte gleichzeitige Lese- und Schreibaktionen über die festgelegte Dauer ausführen; Antwortzeiten, erfolgreiche und fehlgeschlagene Anfragen, Abbrüche und Systemzustand erfassen.
 3. Messwerte mit den vereinbarten Grenzen vergleichen; Testdaten und gespeicherte Ergebnisse nach Abschluss auf fehlende, doppelte oder teilweise Änderungen prüfen.
 
-**Soll:** Antwortzeiten und Fehlerquote erfüllen die vereinbarten Grenzen; keine Daten gehen verloren oder werden teilweise gespeichert. Die konkreten Zahlen und die Prüfmethode sind vor dem Lauf einzutragen. Ohne Vereinbarung oder geeignete Umgebung ist der Fall **blockiert**; Messung allein ist keine Leistungsabnahme.
+**Soll gemäss Projektauftrag:** Zehn gleichzeitige Benutzer, jede gemessene Ladezeit unter 2,0 s und kein Absturz. Fehler, Abbrüche und unvollständige Buchungen erfassen und den gespeicherten Datenzustand mit dem Soll vergleichen. Vor der Leistungsabnahme das Profil und die freigegebene Umgebung festhalten.
+
+Das [lokale Testskript](mehrbenutzer_lokal.py) prüft FEHLER-01, LAST-01, einen kurzen LAST-02-Lauf und eine frische Wiederherstellung. Es startet den Release-Build mit einer eigenen temporären Datenkopie und verwendet ausschliesslich Loopback. Aus dem Repository-Stammordner ausführen:
+
+```powershell
+dotnet build Tempus.Web/Tempus.Web.csproj -c Release
+if ($LASTEXITCODE -ne 0) { throw 'Build fehlgeschlagen.' }
+python Testdokumentation/mehrbenutzer_lokal.py
+```
 
 ### ZUGANG-01 – Büro, Homeoffice und unterwegs
 
@@ -201,4 +220,4 @@ Der [HR-Integrationstest](../Tempus.Integration.Tests/JournalTests.cs) verwendet
 
 ## Noch zu ergänzen
 
-Diese Kernfälle ersetzen keine vollständige Zuordnung aller F01–F23 und Q01–Q08. Insbesondere Nachtaufteilung, weitere Abwesenheitsarten, Passwort-/Sitzungsschutz, Monatsabschluss und Wiederöffnung, HR-Lohnblatt, CSV/Druck, Migration und Wiederherstellung benötigen weitere konkrete Testfälle. Die vollständige Anforderungs-Testfall-Matrix und die Ergebnis- bzw. Fehlerberichtsvorlagen folgen in den entsprechenden Arbeitsschritten.
+Weitere Fälle sind insbesondere für Nachtaufteilung, zusätzliche Abwesenheitsarten, Passwort- und Sitzungsschutz, weitere Sperren und Reihenfolgen beim Monatsabschluss, HR-Lohnblatt auf dem Server, CSV/Druck und Migration offen. Die Zuordnung und der Nachweisstand stehen in der [Anforderungsabdeckung](Anforderungsabdeckung.md).
