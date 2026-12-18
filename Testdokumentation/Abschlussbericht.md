@@ -8,16 +8,16 @@ Projektteam: Nicola Bianchini (Projektleitung), Aaron Hellmüller und Nico Reisa
 
 **Einführung zurückstellen.** Auf `g04` sind Kernabläufe zur Zeiterfassung und Abrechnung belegt, darunter Rollenrechte, Lohnentwurf und Monatsabschluss in den geprüften Varianten. Der gemischte Lasttest mit zehn Sitzungen verfehlte die Zwei-Sekunden-Grenze auch bei wiederverwendeten Verbindungen. [PERF-01](Fehlerberichte/PERF-01.md) ist als hohe offene Abnahmeabweichung dokumentiert. Ursache und Behebungstermin sind offen.
 
-Die Erfassung im Büro ist belegt. Für Homeoffice und unterwegs liegen Simulationsergebnisse vor. Die realen Läufe sowie die verbindliche Muss-/Hoch-Zuordnung für die Abdeckungs- und Freigabequoten stehen aus. Der Entscheid über die Einführung liegt bei der Geschäftsleitung.
+Gemäss Systemziel 6 schliesst ein hoher offener Fehler ohne Termin auch eine Freigabe unter Auflagen aus. Die Erfassung im Büro ist belegt. Für Homeoffice und unterwegs liegen Simulationsergebnisse vor. Die realen Läufe sowie die verbindliche Muss-/Hoch-Zuordnung für die Abdeckungs- und Freigabequoten stehen aus. Der Entscheid über die Einführung liegt bei der Geschäftsleitung.
 
 ## Umfang und Abdeckung
 
 | Kennzahl | Nachgewiesener Stand |
 | --- | --- |
-| Produktanforderungen | 31 Anforderungen in der Matrix, davon 23 funktionale und 8 Qualitätsanforderungen. |
+| Produktanforderungen | 26 von 31 Anforderungen haben mindestens einen ausgeführten Teilnachweis (83,9 %). Für F18, Q01, Q04, Q05 und Q08 fehlt ein gezielter Ergebnisnachweis. |
 | Benannte Testfälle | 14 Fall-IDs im Testfallkatalog. Varianten und automatisierte Einzeltests zählen hier nicht als zusätzliche Fall-ID. |
 | Nachweise auf `g04` | 13 Fall-IDs mit protokollierten Varianten: ZEIT-01/02, ABR-01–03, ABSCHLUSS-01, RECHT-01–03, FEHLER-01, LAST-01/02 und ZUGANG-01. Bei ZUGANG-01 wurde die Bürovariante real ausgeführt. LAST-02 verfehlte das Antwortzeitsoll. |
-| Lokale Regression | 4 Berechnungs- und 12 Integrationstests bestanden. Der zusätzliche lokale HTTP-Lauf umfasst Fehleingaben, konkurrierende Buchungen, Mehrbenutzerbetrieb und die Wiederherstellung der Testdaten. |
+| Lokale Regression | 4 Berechnungs- und 18 Integrationstests bestanden. Der HTTP-Lauf prüfte zusätzlich Fehleingaben, konkurrierende Buchungen, Last und Wiederherstellung. |
 
 Der Projektauftrag verlangt alle geplanten Muss-Fälle ausgeführt und protokolliert sowie mindestens 90 % der Muss-/Hoch-Anforderungen durch ausgeführte Tests abgedeckt. Für eine Freigabe verlangt er mindestens 95 % bestandene Muss-Fälle ohne offene kritische oder hohe Fehler. Für eine Freigabe unter Auflagen verlangt er mindestens 80 % bestandene Muss-Fälle, keinen offenen kritischen Fehler und für jeden offenen hohen Fehler einen vereinbarten Behebungstermin.
 
@@ -27,17 +27,17 @@ Die Anforderungsmatrix weist F01–F23 und Q01–Q08 aus. Die Prioritäten P0–
 
 | Risiko | Ausgeführter Nachweis | Offen und Auswirkung |
 | --- | --- | --- |
-| R01 Abrechnung | ABR-01/02 bestätigen Teilzeitsaldo und Abwesenheiten. ABR-03 speichert auf `g04` den Lohnentwurf mit CHF 225.00 netto und weist zu hohe Abzüge ab. | Weitere Abwesenheitsarten, Wochenplangrenzen und Rundungsvarianten sind offen. |
+| R01 Abrechnung | Teilzeitsaldo und Abwesenheiten auf g04 geprüft. Der Lohnentwurf ergab CHF 225.00 netto. Lokal stimmte die Bilanz bei allen fünf Abwesenheitsarten. | Mehrtägige Abwesenheiten, Wochenplangrenzen und Rundung können weitere Abweichungen zeigen. |
 | R02 Rollenrechte | RECHT-01–03 belegen auf `g04` eigene Journale, zugewiesene und übergreifende Projektberichte sowie die Abweisung unerlaubter Lese- und Schreibversuche. | Weitere Rollenvarianten und der Sitzungsschutz bleiben offen. |
 | R03 Datenintegrität | ZEIT-01 belegt erneuten Abruf. FEHLER-01 und LAST-01 auf `g04` bestätigen unveränderte Daten bei Fehleingabe und genau eine vollständige Buchung bei zwei konkurrierenden Anfragen. | Weitere Transaktionsfehler und Wiederherstellung des gemeinsamen Serverdatenstands sind offen. |
-| R04 Erfassung und Zugang | Im Büro blieb die korrigierte Buchung nach Neuladen mit 45 Minuten gespeichert. In der Homeoffice-Simulation unter Fast 4G und in der schmalen Ansicht blieben korrigierte Buchungen ebenfalls gespeichert. | Reale Läufe im Homeoffice und unterwegs sowie Stempeluhr und Aufteilung über Mitternacht bleiben offen. |
+| R04 Erfassung und Zugang | Im Büro blieben 45 Minuten nach Neuladen gespeichert. Lokal bestanden Doppelstart-Sperre, Verwerfen und Nachtstopp bis zur Tagesgrenze. | Homeoffice und unterwegs fehlen als reale Läufe. Folgetag und regulärer Stopp nach einer Minute sind offen. |
 | R05 Projektsummen | ZEIT-01 auf `g04`: Die Buchung stieg von 240 auf 300 Minuten. Projekt- und Monatssumme veränderten sich entsprechend. RECHT-02 belegt die Projektberichte. | Projekt ohne Buchungen und weitere Exportvarianten bleiben offen. |
-| R06 Fehleingaben | Vier ungültige Eingaben wurden auf `g04` abgewiesen. Im Browser erklärte die Meldung die unzulässige Pause. Buchung und Monatssumme blieben unverändert. | Die Darstellung weiterer Fehlerfälle und anderer Erfassungsmasken bleibt offen. |
+| R06 Fehleingaben | Die Oberfläche erklärte zu lange Pausen und ein Ende vor Beginn. Die Arbeitszeitsumme blieb bei 7:30 h. | Zwei Fehlversuche je weiterer Erfassungsmaske sind noch zu belegen. |
 | R07 Last und Stabilität | LAST-02 auf `g04`: 50 von 50 Antworten im ersten gemischten Lauf über zwei Sekunden. Mit wiederverwendeten Verbindungen waren es 10 von 50, maximal 5,02 s. Die gespeicherten Buchungen waren vollständig. | Hohe Abnahmeabweichung [PERF-01](Fehlerberichte/PERF-01.md). Ursache, Behebungstermin und verbindliches Dauerprofil sind offen. |
 | R08 Monatsabschluss | ABSCHLUSS-01 auf `g04` belegt die Sperre bei offenem Antrag und falscher Reihenfolge sowie Wiederöffnung und Neuberechnung auf CHF 255.00 netto. | Sperre durch eine laufende Stempeluhr bleibt offen. |
-| R09 Bedienung | In der 390-Pixel-Simulation waren Formular, Journal und Monatsauswertung nutzbar. FEHLER-01 belegt die sichtbare Meldung im Desktop-Browser. | Prüfung am Mobilgerät und systematisches Bedienfeedback bleiben offen. |
+| R09 Bedienung | Formular und Journal funktionierten bei 390 Pixeln Breite. Unter Slow 4G am Desktop blieben 50 Minuten nach Neuladen erhalten. | Mobilgerät, schmale Ansicht mit Slow 4G und Feedback aller drei Teammitglieder stehen aus. |
 | R10 Betrieb und Datenstand | Lokale Demodatenkopie erfolgreich neu erstellt. Prüfsumme entsprach dem Original, und der Ausgangsstand enthielt keine Lasttestkonten. | Wiederholung durch ein anderes Teammitglied, Server-Reset, Offline-Betrieb, HTTPS auf weiteren Geräten und Migration bleiben offen. |
-| R11 Ausgabe und Protokoll | Summen in Browser und Projektbericht geprüft. | CSV, Druck, Stundenliste und Änderungsprotokoll wurden nicht eigenständig nachgewiesen. |
+| R11 Ausgabe und Protokoll | Nach 50 Korrekturen stimmten die letzten 50 Aktionen, Akteur und Reihenfolge im lokalen Journal. Die Zeitangaben waren vorhanden. | Druck, CSV und HR-Stundenliste bleiben offen. Fehler in den Ausgaben sind möglich. |
 
 ## Abweichungen und Nacharbeiten
 
@@ -48,7 +48,7 @@ Die Anforderungsmatrix weist F01–F23 und Q01–Q08 aus. Die Prioritäten P0–
 | Serverstand teilweise bestätigt | Der Serverlauf vom 16.12. verglich die Frontenddateien mit Tempus 1.1.0. Die Browserläufe vom 10.12. bestimmten den Build nicht. Die Bestätigung des Backend-Builds steht aus. |
 | Wochensoll in den Unterlagen weicht ab | Für den getesteten Produktstand wurden 40 Wochenstunden gemäss F07 verwendet. Die Abweichung zu 42 Stunden im Projektpflichtenheft bleibt fachlich offen. Die 42 Stunden Projektaufwand im Projektauftrag sind eine separate Grösse. |
 
-**Reihenfolge bis zum Projektabschluss.** Reale Läufe im Homeoffice und unterwegs sowie eine unabhängige Testwiederholung samt Wiederherstellung protokollieren. Backend-Build und Muss-/Hoch-Zuordnung klären und die Quoten nachführen. Sobald eine Korrektur für PERF-01 bereitsteht, dasselbe Lastprofil erneut ausführen und die betroffenen Funktionen mit Regressionstests absichern. Die Resultate in Version 1.1 aufnehmen.
+**Reihenfolge bis zum Projektabschluss.** Reale Läufe im Homeoffice und unterwegs sowie eine unabhängige Testwiederholung samt Wiederherstellung protokollieren. Backend-Build und Muss-/Hoch-Zuordnung klären und die Quoten nachführen. Sobald eine Korrektur für PERF-01 bereitsteht, dasselbe Lastprofil erneut ausführen und die betroffenen Funktionen mit Regressionstests absichern. Die Resultate in Version 1.1 aufnehmen. Pro Person das Arbeitsjournal bis zum Projektabschluss nachführen.
 
 **Automatisierung.** Die MSTest-Suiten und den isolierten HTTP-Kurzlauf als Regression bei Änderungen an Berechnung, Rollen oder Buchungen beibehalten. Die Fälle liefern wiederholbare Soll-Ist-Vergleiche mit identischen Ausgangsdaten. Browserbedienung, Nutzung aus unterschiedlichen Netzen und die Leistungsabnahme auf der bereitgestellten Umgebung werden als eigene Prüfungen geführt.
 
@@ -59,3 +59,4 @@ Die Anforderungsmatrix weist F01–F23 und Q01–Q08 aus. Die Prioritäten P0–
 - Servernachweise [ZEIT-01](Testlaeufe/Testlauf-2026-12-10-01.md), [ABR-01](Testlaeufe/Testlauf-2026-12-10-02.md), [ABR-02](Testlaeufe/Testlauf-2026-12-10-03.md) und [RECHT-02](Testlaeufe/Testlauf-2026-12-10-04.md).
 - [Lokale Abschlussnachweise](Testlaeufe/Testlauf-2026-12-16-01.md) und [Serverlauf vom 16.12.](Testlaeufe/Testlauf-2026-12-16-02.md) zu Rollen, Lohnentwurf, Monatsabschluss, Fehleingaben, Datenintegrität und Last.
 - [Bürolauf](Testlaeufe/Testlauf-2026-12-18-01.md), [Simulationen](Testlaeufe/Testlauf-2026-12-18-02.md), [Fehleingabe im Browser](Testlaeufe/Testlauf-2026-12-18-03.md) und [Nachweise zum Bewertungsraster](Bewertungsraster-Nachweise.md).
+- [Regression und Slow-4G-Nachtest vom 18.12.](Testlaeufe/Testlauf-2026-12-18-04.md) auf Stand `b7f9a9b` sowie [Versionsübersicht](Testumgebung-und-Softwarestand.md).
