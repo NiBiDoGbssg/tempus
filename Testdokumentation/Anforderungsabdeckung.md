@@ -4,9 +4,9 @@ Stand 18.12.2026. Die Übersicht bewertet, ob die vorhandenen [Testfälle](Testf
 
 ## Reichweite der ausgeführten Prüfungen
 
-Für **26 von 31 Produktanforderungen (83,9 %)** liegt mindestens ein ausgeführter fachlicher Teilnachweis vor. Gezählt werden F01–F17, F19–F23 sowie Q02, Q03, Q06 und Q07 jeweils einmal. Eingeschlossen sind die [lokalen Regressionstests](Testlaeufe/Testlauf-2026-12-18-04.md) und [Serverprüfungen](M450-Abgabe.md#ergebnisnachweise). Ein einzelner geprüfter Aspekt reicht für diese Bestandsaufnahme. Die vollständige Erfüllung einer Anforderung kann weitere Varianten erfordern.
+Für **28 von 31 Produktanforderungen (90,3 %)** liegt mindestens ein ausgeführter fachlicher Teilnachweis vor. Gezählt werden F01–F23 sowie Q02–Q04, Q06 und Q07 jeweils einmal. Eingeschlossen sind die [lokalen Regressionstests und der Paketprüfung](Testlaeufe/Testlauf-2026-12-18-05.md) und [Serverprüfungen](M450-Abgabe.md#ergebnisnachweise). Ein einzelner geprüfter Aspekt reicht für diese Bestandsaufnahme. Die vollständige Erfüllung einer Anforderung kann weitere Varianten erfordern.
 
-Für F18 (HR-Stundenliste), Q01 (Sitzungsschutz), Q04 (Offline-Paket), Q05 (mehrere reale Geräte) und Q08 (Migration und Entwicklungsbetrieb) fehlt ein gezielter Ergebnisnachweis. Der Start einer lokalen Kopie und die Anmeldung allein genügen dafür nicht.
+Für Q01 (Sitzungsschutz), Q05 (mehrere reale Geräte) und Q08 (Migration und Entwicklungsbetrieb) fehlt ein gezielter Ergebnisnachweis. Der Start einer lokalen Kopie und die Anmeldung allein genügen dafür nicht.
 
 Der Projektauftrag priorisiert Systemziele. Im Produktpflichtenheft 1.1.0 fehlen die entsprechenden Einzelprioritäten für F01–F23 und Q01–Q08. Damit bleibt der Nenner für die 90-%-Muss-/Hoch-Abdeckung offen. Die 80-/95-%-Bestehensquoten setzen zusätzlich die verbindliche Liste der Muss-Testfälle voraus.
 
@@ -31,7 +31,7 @@ Der Projektauftrag priorisiert Systemziele. Im Produktpflichtenheft 1.1.0 fehlen
 | F15 | Projektstunden auswerten | ZEIT-01, RECHT-02, teilweise. [Projektberichte, Summen und Rollen](Testlaeufe/Testlauf-2026-12-10-04.md) auf g04 geprüft. | Projekt ohne Buchungen prüfen. |
 | F16 | Projekte und Leitung verwalten | [Lokaler Nachweis](Testlaeufe/Testlauf-2026-12-18-04.md) · RECHT-03 bestätigt die Projektanlage durch Administration und deren Abweisung für HR. | Leitungswechsel und Entfernung prüfen. |
 | F17 | Änderungen nachvollziehen | [Lokaler Nachweis](Testlaeufe/Testlauf-2026-12-18-04.md) · ZEIT-01 prüft nach 50 Korrekturen Zeitpunkt, Akteur, Aktion, Reihenfolge und Schutz des Journals. | Darstellung im Browser prüfen. |
-| F18 | Stundenliste erstellen | RECHT-03; teilweise | Spalten, Eintrittsgrenze, unbezahlte Minuten, Druck und CSV mit Sollwerten prüfen. |
+| F18 | Stundenliste erstellen | [ABR-04 lokal](Testlaeufe/Testlauf-2026-12-18-05.md) belegt Eintrittsgrenze, unbezahlte Minuten und nachgerechnete Summen. | Browseranzeige, Druck und CSV auf `g04` prüfen. |
 | F19 | Grundlohn bestimmen | [ABR-03 auf g04](Testlaeufe/Testlauf-2026-12-16-02.md) belegt 450 Arbeitsminuten, 30 Minuten Gutschrift und CHF 240.00 Grundlohn. | Rundungsfälle und Monatslohn prüfen. |
 | F20 | Auszahlungsbetrag berechnen | [ABR-03 auf g04](Testlaeufe/Testlauf-2026-12-16-02.md) belegt CHF 225.00 netto und die Abweisung überhöhter Abzüge. | Weitere Betragsgrenzen und Varianten prüfen. |
 | F21 | Lohnblatt speichern und ausgeben | [ABR-03 und ABSCHLUSS-01 auf g04](Testlaeufe/Testlauf-2026-12-16-02.md) belegen Speicherung, Schutz, Wiederöffnung und Neuberechnung auf CHF 255.00 netto. | Ausgabe prüfen. |
@@ -45,7 +45,7 @@ Der Projektauftrag priorisiert Systemziele. Im Produktpflichtenheft 1.1.0 fehlen
 | Q01 | Sitzungen und Zugang schützen | Kein Fall; offen | Zwölfstundenablauf, Anmeldebegrenzung, Passwortspeicherung und Cookieattribute prüfen. |
 | Q02 | Rechte serverseitig durchsetzen | [RECHT-01–03 auf g04](Testlaeufe/Testlauf-2026-12-16-02.md) belegen ausgewählte erlaubte und verweigerte Lese- und Schreibzugriffe mit getrennten Rollen. | Weitere Rollen- und Schnittstellenvarianten prüfen. |
 | Q03 | Bedienung am Gerät unterstützen | [Schmale Ansicht](Testlaeufe/Testlauf-2026-12-18-02.md) mit 390 CSS-Pixeln geprüft. [FEHLER-01](Testlaeufe/Testlauf-2026-12-18-03.md) belegt die verständliche Meldung im Browser. | Reales Mobilgerät und weitere Status- und Meldungsfälle prüfen. |
-| Q04 | Lokal und offline betreiben | Kein vollständiger Fall; offen | Windows-Paket, Offline-Betrieb, Loopback, Port und Benutzerrechte wiederholbar prüfen. Ein lokaler Kurztest ist kein vollständiger Nachweis. |
+| Q04 | Lokal und offline betreiben | [Start des bestehenden Windows-Pakets](Testlaeufe/Testlauf-2026-12-18-05.md) ohne Administratorrechte. Startseite und JavaScript über Loopback abgerufen. | Vollständigen Ablauf bei getrennter Netzwerkverbindung und automatisches Öffnen des Standardbrowsers prüfen. |
 | Q05 | Mehrere Geräte verbinden | [ZUGANG-01 im Büro](Testlaeufe/Testlauf-2026-12-18-01.md) belegt Zeiterfassung über HTTPS auf dem Bürogerät. | Reale Geräte und Netze im Homeoffice und unterwegs sowie gemeinsamen Datenstand und weitere Zugangsvoraussetzungen prüfen. |
 | Q06 | Gleichzeitige Änderungen konsistent speichern | [LAST-01 und LAST-02 auf g04](Testlaeufe/Testlauf-2026-12-16-02.md) belegen genau eine vollständige Buchung aus zwei konkurrierenden Anfragen sowie vollständige Buchungen beim Lasttest. Die Antwortzeitgrenze wurde verfehlt. | Weitere Transaktionsfehler prüfen und [PERF-01](Fehlerberichte/PERF-01.md) nach einer Korrektur erneut testen. |
 | Q07 | Ausgangsstand und Sicherung bereitstellen | Prüfsumme und frische Datenkopie nach Änderungen sind lokal belegt. | Unabhängige Wiederholung und Starterverhalten belegen, Server-Wiederherstellung klären. |

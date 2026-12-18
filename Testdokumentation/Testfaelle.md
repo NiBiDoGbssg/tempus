@@ -212,11 +212,22 @@ python Testdokumentation/mehrbenutzer_lokal.py
 
 **Risiko/Anforderung:** R04, R09; F01, Q03–Q05 · **Priorität:** P1 · **Rolle:** Testkonto Mitarbeit.
 
-1. Je Nutzungssituation mit freigegebenem Gerät, Browser und vorgesehenem Zugang anmelden; Ortssituation, Gerät, Browser und Verbindung dokumentieren.
-2. Einen zuvor festgelegten gültigen Eintrag in einem freien Zeitraum speichern und erneut laden; anschliessend abmelden. Für jede Situation getrennte Testdaten verwenden.
-3. Auf schmalem Bildschirm Navigation, Formular, Person, Monat und Status prüfen.
+1. Auf `g04` mit einem freigegebenen Mitarbeit-Testkonto anmelden. Pro Situation Gerät, Betriebssystem, Browser-Version, Netz und effektiven Zugang erfassen. Für Homeoffice das dortige Netz verwenden. Für unterwegs ein Mobilgerät über Mobilfunk nutzen.
+2. Einen offenen Monat und einen freien, bereits vergangenen Zeitraum wählen. Ausgangssumme und bestehenden Eintrag protokollieren. Eine Testbuchung über 30 Minuten ohne Pause mit einer eindeutigen Notiz speichern.
+3. Die Buchung auf 45 Minuten korrigieren. Seite vollständig neu laden. In Journal und Monatssumme müssen 45 zusätzliche Minuten erscheinen. In der mobilen Ansicht prüfen, dass Navigation, Person, Monat, Status und die Schaltflächen des Formulars bedienbar bleiben.
+4. Nur die markierte Testbuchung löschen, erneut laden und prüfen, dass Ausgangssumme und bestehender Eintrag unverändert sind. Abmelden. Je Situation Soll, Ist, Status sowie Bereinigung separat protokollieren.
 
-**Soll:** Anmeldung und Speicherung funktionieren je verfügbarer Situation, der gespeicherte Wert bleibt nach erneutem Laden erhalten und die zentralen Bedienelemente sind nutzbar. Nicht verfügbare Geräte, Netze oder HTTPS-/VPN-Zugänge einzeln als blockiert und als Testlücke ausweisen; lokale Simulation nicht als tatsächlich getesteten externen Zugang ausgeben.
+**Soll:** Anmeldung, Erfassung, Korrektur, Wiederabruf und Bereinigung sind je Nutzungssituation nachvollziehbar. Fehlende Geräte oder Zugänge im Protokoll als blockiert ausweisen. Simulationen und tatsächlich genutzte Netze separat aufführen.
+
+### ABR-04 – HR-Stundenliste auswerten
+
+**Risiko und Anforderung** R01/R11, F18 · **Priorität** P1 · **Rollen** Mitarbeit, Personalbüro, Administration.
+
+1. Auf einer isolierten Kopie zwei Vollzeitkonten mit Eintritt am 23.11.2026 und am 01.12.2026 anlegen. Der Wochenplan enthält 480 Minuten pro Werktag, der Anfangssaldo beträgt null.
+2. Für das Novemberkonto am 23.11. von 08:00 bis 12:30 mit 30 Minuten Pause buchen. Am 24.11. einen Tag unbezahlten Urlaub beantragen und durch HR bewilligen.
+3. Die HR-Stundenliste für November abrufen. Die Zeile des Novemberkontos muss 240 Minuten Arbeit, 2’400 Minuten Soll, 0 Gutschrift, 480 unbezahlte Minuten, −2’160 Minuten Differenz und Endsaldo sowie den Status «offen» enthalten. Das Dezemberkonto fehlt in der Liste.
+
+[Automatisierter Test](../Tempus.Integration.Tests/JournalTests.cs) und [Ergebnis](Testlaeufe/Testlauf-2026-12-18-05.md).
 
 ## Ergänzende automatisierte Varianten
 

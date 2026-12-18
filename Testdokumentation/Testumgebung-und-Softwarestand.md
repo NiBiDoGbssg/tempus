@@ -55,7 +55,7 @@ Diese Anleitung folgt den mitgelieferten Start- und Datenhinweisen. Ein vollstä
 
 Am 26.11.2026 wurde `dotnet build tempus\Tempus.sln --nologo` erfolgreich ausgeführt: 0 Fehler, 0 Warnungen. Bei einem lokalen technischen Kurztest antwortete die Startseite mit HTTP 200; die Anmeldung als `nora` lieferte HTTP 204 und der anschliessende Zustandsabruf HTTP 200. Dieser Kurztest verwendete eine separat erzeugte Datenbank, nicht nachweislich die mitgelieferte Ausgangskopie. Er ersetzt weder Browser- noch Fach-, Rollen- oder Servertests. Der Prozess wurde anschliessend beendet.
 
-## Noch zu erfassen: bereitgestellter Testserver
+## Bereitgestellter Testserver
 
 **Abgleich vom 18.12.2026.** Testserver [g04](https://g04.ina3a.gbssg.ch/) über HTTPS mit vorgeschalteter Anmeldung und Tempus-Testkonten. Die folgenden Angaben gelten jeweils für den angegebenen Zeitraum.
 
@@ -63,9 +63,13 @@ Am 26.11.2026 wurde `dotnet build tempus\Tempus.sln --nologo` erfolgreich ausgef
 | --- | --- |
 | 10.12., 01–05 | Die Browserprotokolle nennen Windows und Chrome. Die installierte Serverversion liess sich im Browser nicht ablesen. [Erster Journaltest](Testlaeufe/Testlauf-2026-12-10-01.md) |
 | 16.12., 02 | [HTTPS-Lauf](Testlaeufe/Testlauf-2026-12-16-02.md) unter Windows mit Python 3.12. Die drei Frontenddateien entsprachen nach Normalisierung der Zeilenenden dem Referenzstand 1.1.0. Schreibvorgänge liefen auf separaten Testkonten. |
-| 18.12., 01–03 | [Büro](Testlaeufe/Testlauf-2026-12-18-01.md), [Simulation](Testlaeufe/Testlauf-2026-12-18-02.md) und [Browserprüfung](Testlaeufe/Testlauf-2026-12-18-03.md) über Chrome auf Windows. Die Versionsangabe vom 16.12. gilt nur als Referenz. |
+| 18.12., 01–04 | [Büro](Testlaeufe/Testlauf-2026-12-18-01.md), [Simulation](Testlaeufe/Testlauf-2026-12-18-02.md) und [Browserprüfung](Testlaeufe/Testlauf-2026-12-18-03.md) sowie [Slow-4G-Nachtest](Testlaeufe/Testlauf-2026-12-18-04.md) über Chrome auf Windows. Die Versionsangabe vom 16.12. gilt nur als Referenz. |
 
 Das lokale Webprojekt deklariert Version 1.1.0 und .NET 10. Gegenüber dem Ausgangsstand `009b57c` enthält der lokale Produktstand `113b3c4` eine Formatänderung in Projektbericht.cs und eine Startkonfiguration. Die [Anwendung](../Tempus.Web/Program.cs) stellt über ihre dokumentierten Aufrufe keine Buildkennung bereit. Für die genaue Zuordnung des laufenden Backends braucht es den Bereitstellungsnachweis der Serververantwortlichen mit Version, Commit und Gültigkeitszeitraum. Auch Serverbetriebssystem und Laufzeit bleiben unbestätigt.
+
+## Lokaler Review-Lauf vom 18.12.2026
+
+Das [Protokoll der Regression und des Paketstarts](Testlaeufe/Testlauf-2026-12-18-05.md) weist den Release-Quellstand und die SHA-256-Kennung des bestehenden Windows-Pakets separat aus.
 
 ## Quellen
 

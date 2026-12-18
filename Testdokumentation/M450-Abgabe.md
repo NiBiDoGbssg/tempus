@@ -1,6 +1,6 @@
 # M450-Abgabe · Softwaretest Tempus · Ina3a / g04
 
-Projektteam: Nicola Bianchini, Aaron Hellmüller und Nico Reisacher. Testobjekt: Tempus 1.1.0. Abgabetermin: 20. Dezember 2026, 23:59 Uhr. Die Aufgabenstellung kündigt die Abgabeform separat an. Der bestätigte Abgabekanal war bei der Zusammenstellung offen.
+Projektteam: Nicola Bianchini, Aaron Hellmüller und Nico Reisacher. Referenzversion: Tempus 1.1.0. Abgabetermin: 20. Dezember 2026, 23:59 Uhr. Die Aufgabenstellung kündigt die Abgabeform separat an. Der bestätigte Abgabekanal war bei der Zusammenstellung offen.
 
 ## Abgabeunterlagen
 
@@ -23,6 +23,8 @@ Projektteam: Nicola Bianchini, Aaron Hellmüller und Nico Reisacher. Testobjekt:
 | Lokal und g04 | Regression, erneuter Slow-4G-Lauf und zweiter Browserfehler | [Lauf vom 18.12.](Testlaeufe/Testlauf-2026-12-18-04.md) |
 | Lokale Berechnung und Integration | Berechnungen, Journal und Monatswerte, HR-Lohnentwurf, weitere Rollenrechte und Monatsabschluss. | [Berechnung](Testlaeufe/Testlauf-2026-12-03-02.md) · [Journal und Abrechnung](Testlaeufe/Testlauf-2026-12-03-03.md) · [ABR-03 mit Server-Vorprüfung](Testlaeufe/Testlauf-2026-12-10-05.md) · [Abschlussnachweise](Testlaeufe/Testlauf-2026-12-16-01.md) |
 | Lokales HTTP | Fehleingaben, parallele Buchungen, Kurzlast mit zehn Konten und Wiederherstellung. | [Abschlussnachweise vom 16.12.](Testlaeufe/Testlauf-2026-12-16-01.md#fehleingaben-gleichzeitige-nutzung-und-datenwiederherstellung) |
+
+Die [lokale Regression mit HR-Stundenliste und Paketstart](Testlaeufe/Testlauf-2026-12-18-05.md) ergänzt die Servernachweise.
 
 ## Bewertungsraster
 

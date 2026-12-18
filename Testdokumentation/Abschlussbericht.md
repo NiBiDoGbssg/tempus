@@ -14,10 +14,10 @@ Gemäss Systemziel 6 schliesst ein hoher offener Fehler ohne Termin auch eine Fr
 
 | Kennzahl | Nachgewiesener Stand |
 | --- | --- |
-| Produktanforderungen | 26 von 31 Anforderungen haben mindestens einen ausgeführten Teilnachweis (83,9 %). Für F18, Q01, Q04, Q05 und Q08 fehlt ein gezielter Ergebnisnachweis. |
-| Benannte Testfälle | 14 Fall-IDs im Testfallkatalog. Varianten und automatisierte Einzeltests zählen hier nicht als zusätzliche Fall-ID. |
+| Produktanforderungen | 28 von 31 Anforderungen haben mindestens einen ausgeführten Teilnachweis (90,3 %). Für Q01, Q05 und Q08 fehlt ein gezielter Ergebnisnachweis. |
+| Benannte Testfälle | 15 Fall-IDs im Testfallkatalog. Varianten und automatisierte Einzeltests zählen hier nicht als zusätzliche Fall-ID. |
 | Nachweise auf `g04` | 13 Fall-IDs mit protokollierten Varianten: ZEIT-01/02, ABR-01–03, ABSCHLUSS-01, RECHT-01–03, FEHLER-01, LAST-01/02 und ZUGANG-01. Bei ZUGANG-01 wurde die Bürovariante real ausgeführt. LAST-02 verfehlte das Antwortzeitsoll. |
-| Lokale Regression | 4 Berechnungs- und 18 Integrationstests bestanden. Der HTTP-Lauf prüfte zusätzlich Fehleingaben, konkurrierende Buchungen, Last und Wiederherstellung. |
+| Lokale Regression | 4 Berechnungs- und 19 Integrationstests bestanden. Der HTTP-Lauf prüfte zusätzlich Fehleingaben, konkurrierende Buchungen, Last und Wiederherstellung. |
 
 Der Projektauftrag verlangt alle geplanten Muss-Fälle ausgeführt und protokolliert sowie mindestens 90 % der Muss-/Hoch-Anforderungen durch ausgeführte Tests abgedeckt. Für eine Freigabe verlangt er mindestens 95 % bestandene Muss-Fälle ohne offene kritische oder hohe Fehler. Für eine Freigabe unter Auflagen verlangt er mindestens 80 % bestandene Muss-Fälle, keinen offenen kritischen Fehler und für jeden offenen hohen Fehler einen vereinbarten Behebungstermin.
 
@@ -36,8 +36,8 @@ Die Anforderungsmatrix weist F01–F23 und Q01–Q08 aus. Die Prioritäten P0–
 | R07 Last und Stabilität | LAST-02 auf `g04`: 50 von 50 Antworten im ersten gemischten Lauf über zwei Sekunden. Mit wiederverwendeten Verbindungen waren es 10 von 50, maximal 5,02 s. Die gespeicherten Buchungen waren vollständig. | Hohe Abnahmeabweichung [PERF-01](Fehlerberichte/PERF-01.md). Ursache, Behebungstermin und verbindliches Dauerprofil sind offen. |
 | R08 Monatsabschluss | ABSCHLUSS-01 auf `g04` belegt die Sperre bei offenem Antrag und falscher Reihenfolge sowie Wiederöffnung und Neuberechnung auf CHF 255.00 netto. | Sperre durch eine laufende Stempeluhr bleibt offen. |
 | R09 Bedienung | Formular und Journal funktionierten bei 390 Pixeln Breite. Unter Slow 4G am Desktop blieben 50 Minuten nach Neuladen erhalten. | Mobilgerät, schmale Ansicht mit Slow 4G und Feedback aller drei Teammitglieder stehen aus. |
-| R10 Betrieb und Datenstand | Lokale Demodatenkopie erfolgreich neu erstellt. Prüfsumme entsprach dem Original, und der Ausgangsstand enthielt keine Lasttestkonten. | Wiederholung durch ein anderes Teammitglied, Server-Reset, Offline-Betrieb, HTTPS auf weiteren Geräten und Migration bleiben offen. |
-| R11 Ausgabe und Protokoll | Nach 50 Korrekturen stimmten die letzten 50 Aktionen, Akteur und Reihenfolge im lokalen Journal. Die Zeitangaben waren vorhanden. | Druck, CSV und HR-Stundenliste bleiben offen. Fehler in den Ausgaben sind möglich. |
+| R10 Betrieb und Datenstand | Demodatenkopie per Prüfsumme bestätigt. Das portable Paket startete ohne Administratorrechte und lieferte die Startseite über Loopback. | Wiederholung durch ein anderes Teammitglied, Server-Reset, Offline-Betrieb, HTTPS auf weiteren Geräten und Migration bleiben offen. |
+| R11 Ausgabe und Protokoll | Das lokale Journal zeigte die letzten 50 Aktionen mit Akteur und Zeitpunkt. Die HR-Stundenliste lieferte die nachgerechneten Summen und beachtete die Eintrittsgrenze. | Browseranzeige der HR-Liste, Druck und CSV bleiben offen. |
 
 ## Abweichungen und Nacharbeiten
 
@@ -60,3 +60,4 @@ Die Anforderungsmatrix weist F01–F23 und Q01–Q08 aus. Die Prioritäten P0–
 - [Lokale Abschlussnachweise](Testlaeufe/Testlauf-2026-12-16-01.md) und [Serverlauf vom 16.12.](Testlaeufe/Testlauf-2026-12-16-02.md) zu Rollen, Lohnentwurf, Monatsabschluss, Fehleingaben, Datenintegrität und Last.
 - [Bürolauf](Testlaeufe/Testlauf-2026-12-18-01.md), [Simulationen](Testlaeufe/Testlauf-2026-12-18-02.md), [Fehleingabe im Browser](Testlaeufe/Testlauf-2026-12-18-03.md) und [Nachweise zum Bewertungsraster](Bewertungsraster-Nachweise.md).
 - [Regression und Slow-4G-Nachtest vom 18.12.](Testlaeufe/Testlauf-2026-12-18-04.md) auf Stand `b7f9a9b` sowie [Versionsübersicht](Testumgebung-und-Softwarestand.md).
+- [Review-Lauf mit HR-Stundenliste und lokalem Paketstart](Testlaeufe/Testlauf-2026-12-18-05.md).
