@@ -29,10 +29,13 @@ public class JournalTests
 
     [TestMethod]
     [TestCategory("ABR-02")]
-    [DataRow("Ferien", 480, 0, -2400, DisplayName = "ABR-02 (TD-06): Monatsabrechnung mit bewilligten Ferien")]
-    [DataRow("Gleitzeitabbau", 0, -480, -2880, DisplayName = "ABR-02 (TD-07): Monatsabrechnung mit bewilligtem Gleitzeitabbau")]
+    [DataRow("Ferien", 480, 480, 0, -2400, DisplayName = "ABR-02 (TD-06): Monatsabrechnung mit bewilligten Ferien")]
+    [DataRow("Gleitzeitabbau", 480, 0, -480, -2880, DisplayName = "ABR-02 (TD-07): Monatsabrechnung mit bewilligtem Gleitzeitabbau")]
+    [DataRow("Krankheit", 480, 480, 0, -2400)]
+    [DataRow("Unbezahlter Urlaub", 0, 0, 0, -2400)]
+    [DataRow("Sabbatical", 0, 0, 0, -2400)]
     public void Monatsauswertung_BeruecksichtigtNurBewilligteAbwesenheiten(
-        string absenzart, int gutschrift, int tagesdifferenz, int endsaldo)
+        string absenzart, int tagessoll, int gutschrift, int tagesdifferenz, int endsaldo)
     {
         using var db = KopiereDemodaten();
         var mitarbeit = VollzeitkontoAnlegen(db);
@@ -58,9 +61,12 @@ public class JournalTests
 
         var bewilligt = Monatsauswertung(journal, mitarbeit.Id);
         Assert.AreEqual("Bewilligt", bewilligt.Absences.Single().Status);
-        Assert.AreEqual(new Tageszeile(ErsterArbeitstag, absenzart, Plan: 480, Soll: 480, Arbeit: 0, Gutschrift: gutschrift, Delta: tagesdifferenz),
+        Assert.AreEqual(new Tageszeile(ErsterArbeitstag, absenzart, Plan: 480, Soll: tagessoll, Arbeit: 0, Gutschrift: gutschrift, Delta: tagesdifferenz),
             bewilligt.Days.Single(tag => tag.Day == ErsterArbeitstag));
-        Assert.AreEqual(new Summe(Carry: 0, Actual: 0, Target: 2880, Credit: gutschrift, Planned: 2880, Delta: endsaldo, Balance: endsaldo),
+        // F11: Neben dem Absenzdatum verbleiben fünf Arbeitstage à 480 Minuten.
+        int monatssoll = 5 * 480 + tagessoll;
+        Assert.AreEqual(new Summe(Carry: 0, Actual: 0, Target: monatssoll, Credit: gutschrift,
+                Planned: monatssoll, Delta: endsaldo, Balance: endsaldo),
             bewilligt.Summary);
     }
 
@@ -307,6 +313,72 @@ public class JournalTests
         StringAssert.Contains(fehler.Message, "offene Anträge");
         Assert.IsFalse(IstMonatAbgeschlossen(hr, mitarbeit.Id));
         Assert.AreEqual(vorher.Absences.Single().Status, Monatsauswertung(hr, mitarbeit.Id).Absences.Single().Status);
+    }
+
+    [TestMethod]
+    [TestCategory("ZEIT-03")]
+    public void Stempeluhr_DoppelstartUndVerwerfenErzeugenKeineBuchung()
+    {
+        using var db = KopiereDemodaten();
+        var person = VollzeitkontoAnlegen(db);
+        var journal = new Journal(db, person);
+        var start = new UhrStart(1, "Kundenportal");
+        journal.Start(start);
+        var fehler = Assert.ThrowsExactly<Fachfehler>(() => journal.Start(start));
+        StringAssert.Contains(fehler.Message, "läuft bereits");
+        journal.CancelTimer();
+        Assert.AreEqual(0, db.ExecuteScalar<int>("select count(*) from timers where owner=@Id", person));
+        Assert.AreEqual(0, db.ExecuteScalar<int>("select count(*) from entries where owner=@Id", person));
+    }
+
+    [TestMethod]
+    [TestCategory("ZEIT-03")]
+    public void Nachtarbeit_PauseAbweisenUndVortagBisMitternachtBuchen()
+    {
+        using var db = KopiereDemodaten();
+        var person = VollzeitkontoAnlegen(db);
+        var journal = new Journal(db, person);
+        var gestern = DateOnly.FromDateTime(DateTime.Today).AddDays(-1).Iso();
+        journal.Start(new UhrStart(1, "Nachtschicht"));
+        // Nur in der Testkopie den Start auf gestern 23:30 setzen.
+        db.Execute("update timers set day=@gestern, fromMin=1410 where owner=@Id", new { gestern, person.Id });
+        var fehler = Assert.ThrowsExactly<Fachfehler>(() => journal.Stop(5));
+        StringAssert.Contains(fehler.Message, "ohne Pause");
+        Assert.AreEqual(0, db.ExecuteScalar<int>("select count(*) from entries where owner=@Id", person));
+
+        journal.Stop(0);
+        var vortag = db.QuerySingle<Zeit>("select * from entries where owner=@Id and day=@gestern", new { person.Id, gestern });
+        Assert.AreEqual(1410, vortag.FromMin);
+        Assert.AreEqual(1440, vortag.ToMin);
+        Assert.AreEqual(0, vortag.Pause);
+        Assert.AreEqual(0, db.ExecuteScalar<int>("select count(*) from timers where owner=@Id", person));
+    }
+
+    [TestMethod]
+    [TestCategory("ZEIT-01")]
+    public void Protokoll_ZeigtDieLetzten50AktionenUndSchuetztFremdeDaten()
+    {
+        using var db = KopiereDemodaten();
+        var person = VollzeitkontoAnlegen(db);
+        var journal = new Journal(db, person);
+        var buchung = new Buchung(ErsterArbeitstag, "08:00", "12:30", 30, 1, "");
+        journal.Save(0, buchung);
+        var id = Monatsauswertung(journal, person.Id).Entries.Single().Id;
+        for (int pause = 1; pause <= 50; pause++)
+            journal.Save(id, buchung with { Pause = pause });
+
+        var daten = JsonSerializer.SerializeToElement(journal.State(person.Id, November), WebJson);
+        var protokoll = daten.GetProperty("audit");
+        Assert.AreEqual(50, protokoll.GetArrayLength());
+        for (int index = 0; index < 50; index++)
+        {
+            var zeile = protokoll[index];
+            Assert.AreEqual(person.Name, zeile.GetProperty("actor").GetString());
+            Assert.IsFalse(string.IsNullOrWhiteSpace(zeile.GetProperty("at").GetString()));
+            StringAssert.EndsWith(zeile.GetProperty("action").GetString()!, $", {50 - index} min Pause");
+        }
+        var fremd = new Journal(db, PersonLaden(db, "nora"));
+        Assert.ThrowsExactly<Zugriff>(() => fremd.State(person.Id, November));
     }
 
     private static SqliteConnection KopiereDemodaten()
