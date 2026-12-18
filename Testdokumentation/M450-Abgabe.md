@@ -27,7 +27,7 @@ Projektteam: Nicola Bianchini, Aaron Hellmüller und Nico Reisacher. Testobjekt:
 
 Die [Nachweismatrix](Bewertungsraster-Nachweise.md) verweist für jeden der 30 Teilaspekte auf die zugehörigen Belege und kennzeichnet die verbleibenden Lücken.
 
-Für den noch offenen Nachweis der Wiederholbarkeit führt Aaron oder Nico [FEHLER-01](Testfaelle.md#fehler-01--ungültige-buchung-erhält-vorhandene-daten) anhand der [Ausführungsanleitung](Ausfuehrung-und-Wiederherstellung.md#2-neuen-ausgangsstand-erstellen) mit einer frischen lokalen Kopie der Demodaten aus. Das eigene Laufprotokoll enthält Name, Zeitpunkt, Version, Ausgangsprüfsummen, die sichtbare Meldung und die gespeicherten Werte vor und nach der Fehleingabe.
+Für den offenen Nachweis der Wiederholbarkeit führt Aaron oder Nico [FEHLER-01 mit der Schritt-für-Schritt-Anleitung und Protokollvorlage](Wiederholung-FEHLER-01.md) auf einer frischen lokalen Kopie der Demodaten aus.
 
 ## Lokal ausführen
 
