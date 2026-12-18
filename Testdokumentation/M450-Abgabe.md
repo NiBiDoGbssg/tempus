@@ -20,6 +20,7 @@ Projektteam: Nicola Bianchini, Aaron Hellmüller und Nico Reisacher. Testobjekt:
 | `g04` | Zeiterfassung und Summen, Teilzeit, Abwesenheiten sowie Projektberichte und Rollen-Lesezugriffe. | [ZEIT-01](Testlaeufe/Testlauf-2026-12-10-01.md) · [ABR-01](Testlaeufe/Testlauf-2026-12-10-02.md) · [ABR-02](Testlaeufe/Testlauf-2026-12-10-03.md) · [RECHT-02](Testlaeufe/Testlauf-2026-12-10-04.md) |
 | `g04` | Ergänzende Rollenprüfungen, Lohnentwurf, Monatsabschluss, Fehleingaben, gleichzeitige Schreibvorgänge und Lastgrenze. | [Serverlauf vom 16.12.](Testlaeufe/Testlauf-2026-12-16-02.md) · [PERF-01](Fehlerberichte/PERF-01.md) |
 | `g04` im Browser | Zeiterfassung im Büro, Simulation der schmalen Ansicht und eines gedrosselten Netzes sowie verständliche Meldung bei einer ungültigen Pause. | [Bürolauf](Testlaeufe/Testlauf-2026-12-18-01.md) · [Simulation](Testlaeufe/Testlauf-2026-12-18-02.md) · [Fehleingabe](Testlaeufe/Testlauf-2026-12-18-03.md) |
+| Lokal und g04 | Regression, erneuter Slow-4G-Lauf und zweiter Browserfehler | [Lauf vom 18.12.](Testlaeufe/Testlauf-2026-12-18-04.md) |
 | Lokale Berechnung und Integration | Berechnungen, Journal und Monatswerte, HR-Lohnentwurf, weitere Rollenrechte und Monatsabschluss. | [Berechnung](Testlaeufe/Testlauf-2026-12-03-02.md) · [Journal und Abrechnung](Testlaeufe/Testlauf-2026-12-03-03.md) · [ABR-03 mit Server-Vorprüfung](Testlaeufe/Testlauf-2026-12-10-05.md) · [Abschlussnachweise](Testlaeufe/Testlauf-2026-12-16-01.md) |
 | Lokales HTTP | Fehleingaben, parallele Buchungen, Kurzlast mit zehn Konten und Wiederherstellung. | [Abschlussnachweise vom 16.12.](Testlaeufe/Testlauf-2026-12-16-01.md#fehleingaben-gleichzeitige-nutzung-und-datenwiederherstellung) |
 
@@ -34,9 +35,13 @@ Für den offenen Nachweis der Wiederholbarkeit führt Aaron oder Nico [FEHLER-01
 Voraussetzungen: .NET 10 SDK, für den ersten Paketbezug Zugriff auf NuGet sowie Python 3.12 für den lokalen HTTP- und Lasttest. Die folgenden Befehle im Stammordner des entpackten Projekts ausführen. Die Fehlercodes prüfen oder die Befehle einzeln ausführen.
 
 ```powershell
-dotnet run --project Tempus.Core.Tests --configuration Release
+foreach ($projekt in 'Tempus.Core.Tests', 'Tempus.Integration.Tests') {
+    dotnet build $projekt -c Release --disable-build-servers -m:1 -p:UseSharedCompilation=false
+    if ($LASTEXITCODE -ne 0) { throw "Build fehlgeschlagen: $projekt" }
+}
+dotnet run --project Tempus.Core.Tests --configuration Release --no-build
 if ($LASTEXITCODE -ne 0) { throw 'Berechnungstests fehlgeschlagen.' }
-dotnet run --project Tempus.Integration.Tests --configuration Release
+dotnet run --project Tempus.Integration.Tests --configuration Release --no-build
 if ($LASTEXITCODE -ne 0) { throw 'Integrationstests fehlgeschlagen.' }
 python Testdokumentation/mehrbenutzer_lokal.py
 if ($LASTEXITCODE -ne 0) { throw 'Lokaler HTTP-Test fehlgeschlagen.' }

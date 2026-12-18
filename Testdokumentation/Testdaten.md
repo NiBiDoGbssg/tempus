@@ -1,6 +1,6 @@
 # Testdaten – Tempus
 
-Stand: 26.11.2026 · Status: vorbereitetes Datenkonzept; Konten und Buchungen unten sind für spätere Testläufe anzulegen und noch nicht als ausgeführt oder auf dem Testserver vorhanden nachgewiesen. Grundlage: Pflichtenheft Tempus 1.1.0, insbesondere F01–F23 und Q01–Q08. Verknüpfung: [Testkonzept](Testkonzept.md), [Rollen und Testkonten](Rollen-und-Testkonten.md).
+Stand 18.12.2026. Diese Daten beschreiben die lokale Ausgangslage. Abweichende Konten und Zeiträume auf g04 sind in den [Testprotokollen](M450-Abgabe.md#ergebnisnachweise) dokumentiert.
 
 ## 1. Ausgangsdaten und Isolation
 
@@ -58,7 +58,7 @@ Für TD-06 und TD-07 gilt der vollständige November 2026 bis 30.11. Seit Eintri
 - **Rollen:** `nora`, `luca`, `samira`, `mara`, `jonas`, `hr` und `admin` gemäss [Rollenübersicht](Rollen-und-Testkonten.md) getrennt anmelden. Für Projektberichte die vorhandenen Projektzuweisungen vor jedem Lauf prüfen; für verbotene Zugriffe die fremde Person und den Datensatz eindeutig bestimmen.
 - **Abschluss:** Auf einer frischen Kopie einen vollständig vergangenen Beschäftigungsmonat wählen. Für TD-P100/TD-P60/TD-P2 ist November 2026 der Eintrittsmonat und kann erst ab 01.12.2026 vollständig vergangen sein. Separat offene Anträge, laufende Uhr und definitives Lohnblatt als blockierende Zustände vorbereiten; je Fall Ausgangsstatus und Reihenfolge dokumentieren.
 - **Last:** Mehrere getrennte Testkonten und definierte Aktionen vorbereiten; Anzahl, Dauer und Grenzwerte mit der Auftraggeberschaft vereinbaren. TD-13 ist ein Integritätsfall und ersetzt keinen Lasttest mit vereinbarten Antwortzeitkriterien.
-- **Weitere Abdeckung:** Für Krankheit, unbezahlten Urlaub, Sabbatical, Ein-/Austritt, Lohn-Grenzen, Passwortregeln, CSV, Druck, Geräte und Migration werden bei der Testfallerstellung ergänzende konkrete Fälle und Sollwerte festgelegt. Diese Liste allein ist noch keine vollständige Testfallabdeckung.
+- **ABR-02, weitere Varianten.** TD-P100, einzeln am 23.11. Krankheit ergibt 480 Minuten Gutschrift bei 2’880 Minuten Monatssoll. Bei unbezahltem Urlaub und Sabbatical entfallen je 480 Minuten Soll, die Gutschrift bleibt null. Ohne Arbeit und Vortrag beträgt der Endsaldo in allen drei Fällen −2’400 Minuten.
 
 ## 5. Nachweis und offene Punkte
 

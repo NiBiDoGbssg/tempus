@@ -1,6 +1,6 @@
 # Ausführung und Wiederherstellung – Tempus
 
-Stand: 26.11.2026 · Anleitung für lokale Vorbereitung und spätere Testläufe. Testfälle: [Testfaelle.md](Testfaelle.md), Ausgangswerte: [Testdaten.md](Testdaten.md), Umgebung: [Testumgebung und Softwarestand](Testumgebung-und-Softwarestand.md). Der offizielle Testserver und sein Reset-Verfahren müssen nach Bereitstellung gesondert bestätigt werden.
+Stand 18.12.2026. Für die unabhängige Wiederholung steht die [Kurzanleitung mit Protokollvorlage](Wiederholung-FEHLER-01.md) bereit.
 
 ## 1. Voraussetzungen
 
@@ -50,8 +50,14 @@ Wenn ein Test mehrere zusammenhängende Schritte benötigt, denselben Arbeitssta
 
 ## 5. Testserver und abweichende Umgebungen
 
-Nach Freigabe in der Woche ab 30.11. Serveradresse, Version/Build, Zugangsweg, Konten, Datenstand, Browser und Reset-/Isolationsverfahren von der verantwortlichen Stelle erfassen. Gemeinsame Daten oder Serverzustände nicht eigenmächtig zurücksetzen. Fehlt eine Voraussetzung, den betroffenen Fall blockieren und als Lücke ausweisen. Homeoffice und unterwegs nur als tatsächlich geprüft ausweisen, wenn der jeweilige Zugang verfügbar war. Für Lasttests Lastprofil und Grenzen vorab vereinbaren.
+Für g04 die [Testumgebung](Testumgebung-und-Softwarestand.md) und die Voraussetzungen des gewählten Falls kontrollieren. Nur eigene Testdaten bereinigen. Simulationen ausdrücklich kennzeichnen. Fehlende Voraussetzungen als Blockierung protokollieren.
 
 ## 6. Bisheriger lokaler Kurztest dieser Anleitung
 
 Am 26.11.2026 wurde eine separate Kopie der Demo-Datenbank in einem neuen temporären Ordner angelegt; deren SHA-256 entsprach vor dem Start der oben genannten Ausgangsdatei. Die Anwendung wurde lokal auf Port 5197 mit diesem Datenordner gestartet. Startseite: HTTP 200; Demoanmeldung `nora`: HTTP 204; Zustandsabfrage: `nora`, Anfangssaldo 90 Minuten und 18 November-Buchungen. Danach wurde der Prozess beendet. Diese technische Stichprobe bestätigt Kopie, Start und lesenden Zugriff auf diesen lokalen Stand; sie belegt weder eine vollständige Wiederherstellung nach veränderten Daten noch Browser-, Fach-, Rechte- oder Serverprüfungen. Der komplette Reset-Ablauf und die Testfälle sind weiterhin separat auszuführen und zu protokollieren.
+
+## 7. Unabhängige Wiederholung und reale Einsatzorte
+
+Die [Anleitung für FEHLER-01](Wiederholung-FEHLER-01.md) beschreibt die Durchführung durch ein weiteres Teammitglied mit Prüfsummen, beiden Fehlerfällen und Wiederherstellung.
+
+Für ZUGANG-01 die Zeiterfassung in jeder tatsächlichen Umgebung ausführen: Büro, Homeoffice und unterwegs. Je Durchgang Datum, Situation, Gerät, Browser, Netztyp, Anmeldung, validen Testeintrag und erneuten Abruf mit Soll- und Ist-Minuten notieren. Den eigenen Testeintrag anschliessend entfernen und den Ausgangswert erneut kontrollieren. Auf einem kleinen Bildschirm zusätzlich Navigation und Eingabemaske prüfen. Ein HTTPS-Lauf aus einer einzelnen Umgebung kann als solcher protokolliert werden, liefert aber keinen Nachweis für die beiden übrigen Situationen.

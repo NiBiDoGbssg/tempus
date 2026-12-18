@@ -1,6 +1,6 @@
 # Testumgebung und Softwarestand – Tempus
 
-Stand der Bestandsaufnahme: 26.11.2026. Dieses Dokument beschreibt die lokale Vorbereitung für das Testprojekt. Der bereitgestellte Testserver ist separat zu erfassen, sobald er verfügbar ist.
+Lokale Bestandsaufnahme vom 26.11.2026, ergänzt am 18.12.2026 um die Zuordnung der Serverläufe.
 
 ## Testobjekt und Identifikation
 
