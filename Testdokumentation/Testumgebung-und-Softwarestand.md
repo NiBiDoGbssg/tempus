@@ -57,7 +57,15 @@ Am 26.11.2026 wurde `dotnet build tempus\Tempus.sln --nologo` erfolgreich ausgef
 
 ## Noch zu erfassen: bereitgestellter Testserver
 
-Gemäss Aufgabenstellung ist der Testserver in der Woche ab 30.11.2026 vorgesehen. Vor den offiziellen Testläufen festhalten: tatsächliche Bereitstellung und Erreichbarkeit, Serveradresse und Zugangsweg, installierte Produktversion und Build/Commit, Betriebssystem und Laufzeit, Datenbank-Ausgangsstand und Wiederherstellung, Testkonten, Browser und Versionen sowie Datum und Zeitzone. Abweichungen zur lokalen Umgebung und Einschränkungen ausdrücklich im Testprotokoll vermerken. Bis dahin sind diese Angaben offen.
+**Abgleich vom 18.12.2026.** Testserver [g04](https://g04.ina3a.gbssg.ch/) über HTTPS mit vorgeschalteter Anmeldung und Tempus-Testkonten. Die folgenden Angaben gelten jeweils für den angegebenen Zeitraum.
+
+| Lauf | Belegter Softwarestand und Konfiguration |
+| --- | --- |
+| 10.12., 01–05 | Die Browserprotokolle nennen Windows und Chrome. Die installierte Serverversion liess sich im Browser nicht ablesen. [Erster Journaltest](Testlaeufe/Testlauf-2026-12-10-01.md) |
+| 16.12., 02 | [HTTPS-Lauf](Testlaeufe/Testlauf-2026-12-16-02.md) unter Windows mit Python 3.12. Die drei Frontenddateien entsprachen nach Normalisierung der Zeilenenden dem Referenzstand 1.1.0. Schreibvorgänge liefen auf separaten Testkonten. |
+| 18.12., 01–03 | [Büro](Testlaeufe/Testlauf-2026-12-18-01.md), [Simulation](Testlaeufe/Testlauf-2026-12-18-02.md) und [Browserprüfung](Testlaeufe/Testlauf-2026-12-18-03.md) über Chrome auf Windows. Die Versionsangabe vom 16.12. gilt nur als Referenz. |
+
+Das lokale Webprojekt deklariert Version 1.1.0 und .NET 10. Gegenüber dem Ausgangsstand `009b57c` enthält der lokale Produktstand `113b3c4` eine Formatänderung in Projektbericht.cs und eine Startkonfiguration. Die [Anwendung](../Tempus.Web/Program.cs) stellt über ihre dokumentierten Aufrufe keine Buildkennung bereit. Für die genaue Zuordnung des laufenden Backends braucht es den Bereitstellungsnachweis der Serververantwortlichen mit Version, Commit und Gültigkeitszeitraum. Auch Serverbetriebssystem und Laufzeit bleiben unbestätigt.
 
 ## Quellen
 
