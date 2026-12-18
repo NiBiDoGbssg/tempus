@@ -257,6 +257,35 @@ public class JournalTests
         Assert.IsTrue(IstMonatAbgeschlossen(hr, personHr.Id));
     }
 
+    [TestMethod(DisplayName = "ABR-04: HR-Stundenliste berücksichtigt Monatsgrenze und unbezahlten Urlaub")]
+    [TestCategory("ABR-04")]
+    public void Stundenliste_ZeigtSollwerteUndNurBisMonatsendeEingetretenePersonen()
+    {
+        using var db = KopiereDemodaten();
+        var mitarbeit = VollzeitkontoAnlegen(db);
+        var journal = new Journal(db, mitarbeit);
+        var hr = new Journal(db, PersonLaden(db, "hr"));
+        var admin = new Journal(db, PersonLaden(db, "admin"));
+        int projekt = db.QuerySingle<int>("select id from projects where name = 'Kundenportal'");
+        admin.CreatePerson(new Konto("Eintritt im Folgemonat", "test.dezember",
+            Guid.NewGuid().ToString("N"), "Mitarbeit", "2026-12-01", 0, [480, 480, 480, 480, 480, 0, 0]));
+        int folgemonatId = PersonLaden(db, "test.dezember").Id;
+
+        journal.Save(0, new Buchung(ErsterArbeitstag, "08:00", "12:30", 30, projekt, ""));
+        journal.Request(new Antrag("2026-11-24", "2026-11-24", "Unbezahlter Urlaub", ""));
+        hr.Decide(Monatsauswertung(journal, mitarbeit.Id).Absences.Single().Id, "Bewilligt");
+
+        var stundenliste = JsonSerializer.SerializeToElement(hr.Stundenbericht(November), WebJson).EnumerateArray().ToArray();
+        Assert.IsFalse(stundenliste.Any(zeile => zeile.GetProperty("id").GetInt32() == folgemonatId));
+        var testzeile = stundenliste.Single(zeile => zeile.GetProperty("id").GetInt32() == mitarbeit.Id);
+        Assert.AreEqual(mitarbeit.Name, testzeile.GetProperty("name").GetString());
+        Assert.AreEqual(480, testzeile.GetProperty("unpaid").GetInt32());
+        Assert.IsFalse(testzeile.GetProperty("closed").GetBoolean());
+        // Fünf Solltage nach Abzug eines unbezahlten Tags, davon 240 Minuten gearbeitet.
+        Assert.AreEqual(new Summe(Carry: 0, Actual: 240, Target: 2400, Credit: 0, Planned: 2400, Delta: -2160, Balance: -2160),
+            testzeile.GetProperty("sum").Deserialize<Summe>(WebJson));
+    }
+
     [TestMethod(DisplayName = "ABSCHLUSS-01: nach definitivem Lohnblatt Zeitmonat kontrolliert wieder öffnen")]
     [TestCategory("ABSCHLUSS-01")]
     public void Zeitmonat_WirdErstNachWiederoeffnungDesDefinitivenLohnblattsKorrigierbar()
