@@ -48,7 +48,7 @@ Der Projektauftrag priorisiert Systemziele. Im Produktpflichtenheft 1.1.0 fehlen
 | Q04 | Lokal und offline betreiben | [Start des bestehenden Windows-Pakets](Testlaeufe/Testlauf-2026-12-18-05.md) ohne Administratorrechte. Startseite und JavaScript über Loopback abgerufen. | Vollständigen Ablauf bei getrennter Netzwerkverbindung und automatisches Öffnen des Standardbrowsers prüfen. |
 | Q05 | Mehrere Geräte verbinden | Zeiterfassung auf `g04` [im Büro](Testlaeufe/Testlauf-2026-12-18-01.md), [im Homeoffice](Testlaeufe/Testlauf-2026-12-19-01.md) und [auf dem Smartphone über Mobilfunk](Testlaeufe/Testlauf-2026-12-19-02.md) geprüft. | Den gemeinsamen Datenstand gezielt über mehrere Geräte und weitere Zugangsvoraussetzungen prüfen. |
 | Q06 | Gleichzeitige Änderungen konsistent speichern | [LAST-01 und LAST-02 auf g04](Testlaeufe/Testlauf-2026-12-16-02.md) belegen genau eine vollständige Buchung aus zwei konkurrierenden Anfragen sowie vollständige Buchungen beim Lasttest. Die Antwortzeitgrenze wurde verfehlt. | Weitere Transaktionsfehler prüfen und [PERF-01](Fehlerberichte/PERF-01.md) nach einer Korrektur erneut testen. |
-| Q07 | Ausgangsstand und Sicherung bereitstellen | Prüfsumme und frische Datenkopie nach Änderungen sind lokal belegt. | Unabhängige Wiederholung und Starterverhalten belegen, Server-Wiederherstellung klären. |
+| Q07 | Ausgangsstand und Sicherung bereitstellen | Aaron Hellmüller bestätigte im [lokalen HTTP-Wiederholungslauf](Testlaeufe/Testlauf-2026-12-19-03.md) dieselbe SHA-256-Prüfsumme für die frische Datenkopie wie für das Original. Die angelegten Lasttestkonten fehlten in der frischen Kopie. | Starterverhalten prüfen und Server-Wiederherstellung klären. |
 | Q08 | Bestehende Daten und Entwicklungsbetrieb | Kein vollständiger Fall; offen | Migration alter Daten/Passwörter und konfigurierbarer Testbetrieb gezielt prüfen. |
 
 ## Bewertungsraster: Soll und Nachweise
@@ -57,6 +57,5 @@ Die [Nachweismatrix zum Bewertungsraster](Bewertungsraster-Nachweise.md) ordnet 
 
 ## Priorisierte nächste Schritte
 
-1. Die Wiederholung durch ein zweites Teammitglied protokollieren.
-2. Backend-Build bestätigen und Muss-/Hoch-Zuordnung für die Abnahme klären.
-3. [PERF-01](Fehlerberichte/PERF-01.md) nach einer Korrektur mit demselben Lastprofil erneut prüfen. Weitere risikorelevante Varianten gemäss den offenen Spalten ergänzen.
+1. Backend-Build bestätigen und Muss-/Hoch-Zuordnung für die Abnahme klären.
+2. [PERF-01](Fehlerberichte/PERF-01.md) nach einer Korrektur mit demselben Lastprofil erneut prüfen. Weitere risikorelevante Varianten gemäss den offenen Spalten ergänzen.
