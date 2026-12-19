@@ -32,7 +32,7 @@ Die [lokale Regression mit HR-Stundenliste und Paketstart](Testlaeufe/Testlauf-2
 
 Die [Nachweismatrix](Bewertungsraster-Nachweise.md) verweist für jeden der 30 Teilaspekte auf die zugehörigen Belege und kennzeichnet die verbleibenden Lücken.
 
-Für den offenen Nachweis der Wiederholbarkeit führt Aaron oder Nico [FEHLER-01 mit der Schritt-für-Schritt-Anleitung und Protokollvorlage](Wiederholung-FEHLER-01.md) auf einer frischen lokalen Kopie der Demodaten aus.
+Für den offenen Nachweis der Wiederholbarkeit führt Aaron oder Nico [FEHLER-01 mit der Schritt-für-Schritt-Anleitung und Protokollvorlage](Wiederholung-FEHLER-01.md) auf einer frischen lokalen Kopie der Demodaten aus. Der [automatisierte lokale HTTP-Lauf](Testlaeufe/Testlauf-2026-12-19-03.md) bestätigt zwar die Schnittstellenwerte und Wiederherstellung, ersetzt jedoch nicht die selbstständige Ausführung und das ausgefüllte Protokoll einer zweiten Person.
 
 ## Lokal ausführen
 
