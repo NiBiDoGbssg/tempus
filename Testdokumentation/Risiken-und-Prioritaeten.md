@@ -22,11 +22,11 @@ Die Priorität richtet sich nach möglichem Schaden, betroffenen Personen und Er
 
 ## Offene Klärungen und Annahmen
 
-- Antwortzeit und Last sind im Pflichtenheft nicht verbindlich festgelegt. Vor einer Leistungsabnahme müssen Auftraggeberschaft und Entwicklung gleichzeitige Benutzerzahl, Aktionen, Testdauer, Messverfahren, Antwortzeitgrenze und zulässige Fehlerquote vereinbaren. Bis dahin Messwerte als Beobachtung ausweisen, keine Abnahme behaupten.
-- Testserver, URL, Zugriff, installierter Stand, Testkonten und Möglichkeit zum Zurücksetzen sind bei Bereitstellung zu klären. Lokale Vorbereitung ersetzt keine Serverprüfung.
+- Systemziel 7 legt zehn gleichzeitige Nutzende, Ladezeiten unter zwei Sekunden und Absturzfreiheit fest. Der [Serverlauf vom 16.12.](Testlaeufe/Testlauf-2026-12-16-02.md) belegt die Abweichung im Kurzprofil.
+- Serverzugang und Testkonten sind erprobt. Backend-Build und vollständige Serverwiederherstellung bleiben offen.
 - Unterstützte Browser, Geräte und Zugang über Homeoffice/unterwegs klären; nicht verfügbare Umgebungen als Testlücke ausweisen.
 - Schweregrade, Meldeweg und verbindliche Einführungs-/Abbruchkriterien mit der Auftraggeberschaft abstimmen. Kritische Abweichungen früh melden.
-- Testfälle und Testdaten werden im nächsten Schritt konkretisiert. Jeder Fall erhält Rolle, Ausgangszustand, Schritte, unabhängig ermittelte Sollwerte und Bezug zum Risiko; Ergebnisse werden erst nach Ausführung dokumentiert.
+- [Testfälle](Testfaelle.md) und [Daten](Testdaten.md) beschreiben Sollwerte. Die [Nachweismatrix](Bewertungsraster-Nachweise.md) verlinkt die Ergebnisse.
 
 ## Abdeckungs- und Auswertungsregel
 

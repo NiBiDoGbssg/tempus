@@ -1,6 +1,6 @@
 # Testkonzept – Tempus
 
-Stand: 26.11.2026 · Status: Entwurf zur Abstimmung · Projekt M450/M306
+Stand 18.12.2026 · M450/M306 · Testplanung und Auswertungskriterien
 
 ## 1. Auftrag und Ziel
 
@@ -24,7 +24,7 @@ Die Reihenfolge folgt der Risikomatrix: P0 zuerst (Berechnungen, Berechtigungen,
 | R04 Erfassung und Zugang | Eine eigene Buchung kann erstellt, geändert, gelöscht und nach erneutem Abruf geprüft werden; Stempeluhr verhält sich gemäss F04–F05. Die vorgesehenen Nutzungssituationen werden abgedeckt. | Wiederholbare UI-/API-Fälle; Büro, Homeoffice und unterwegs auf verfügbaren Geräten und Netzen prüfen. Nicht verfügbare Situationen als Lücke ausweisen. |
 | R05 Projektsummen | Nach Änderung einer Buchung entsprechen persönliches Monatstotal und Projektsumme beim nächsten Abruf den unabhängig neu berechneten Werten. | Definierte Ausgangssummen erfassen, eine bekannte Buchung ändern, beide Summen vergleichen; Projektleitung und Entwicklungsleitung getrennt prüfen. |
 | R06 Fehleingaben | Ungültige Eingabe wird abgewiesen, die Meldung erklärt den Anlass und vorhandene Daten bleiben unverändert; zulässige Grenzwerte werden akzeptiert. | Beispielsweise Pause mindestens so lang wie Anwesenheit und Überschneidung prüfen; angrenzende Intervalle und 24:00 als zulässiges Ende testen. Daten vor/nachher vergleichen; Meldung manuell beurteilen. |
-| R07 Last und Stabilität | Gemessene Antwortzeiten erfüllen die mit der Auftraggeberschaft vereinbarten Grenzen; Fehler, Abbrüche und Datenverlust bleiben innerhalb vereinbarter Grenzen. Ohne Vereinbarung keine Leistungsabnahme behaupten. | Definierte gleichzeitige Lese- und Schreibaktionen mit mehreren Konten, protokollierter Benutzerzahl, Dauer und Umgebung; Antwortzeiten, Fehlerrate, Abbrüche und Datenzustand erfassen. |
+| R07 Last und Stabilität | Bei zehn gleichzeitigen Nutzenden bleibt jede Antwort unter 2 Sekunden. Kein Absturz, kein Verlust gespeicherter Buchungen. | Je Runde eine Buchung, fünf Monatsübersichten und vier Projektberichte. HTTPS-Zeit bis zum vollständigen Empfang, Statuscodes und gespeicherte Werte vergleichen. |
 | R08 Abschluss | Vergangene Monate werden je Person in der vorgesehenen Reihenfolge geschlossen; offene Anträge oder laufende Uhr verhindern den Abschluss. Wiederöffnung beginnt beim jüngsten Abschluss und berücksichtigt definitive Lohnblätter. | HR-/Admin-Fälle mit offenen und geschlossenen Monaten; positive und blockierte Schritte sowie unveränderte Daten prüfen. |
 | R09 Bedienung | Person, Monat und Status sind erkennbar; Navigation und Formulare bleiben bei repräsentativen Bildschirmbreiten nutzbar; Meldungen benennen den Anlass. | Manuelle Szenarien mit dokumentiertem Browser, Gerät und Bildschirmbreite; Desktop und schmale Ansicht. |
 | R10 Betrieb/Wiederherstellung | Eine neue Testkopie lässt sich gemäss Anleitung starten und zum dokumentierten Ausgangsstand zurückführen. Gerätezugriff und Migration entsprechen den Voraussetzungen und Anforderungen, soweit Umgebung verfügbar. | Anleitung von zweiter Person ausführen lassen; Datenbank-Prüfsumme vor dem Lauf vergleichen. Offline, HTTPS und Migration mit geeigneten Voraussetzungen separat prüfen. |
@@ -35,7 +35,7 @@ Die Tabelle definiert die Testziele; konkrete Testfall-IDs, einzelne Schritte, e
 ## 4. Methoden und Werkzeuge
 
 - **Fachliche Blackbox-Tests:** Oberfläche und öffentliche API gegen Pflichtenheft prüfen. Äquivalenzklassen und Grenzwerte wählen, z. B. gültige/ungültige Pause, 24:00, 60-%-Wochenplan und unterschiedliche Abwesenheitsarten. Sollwerte unabhängig von der Implementierung berechnen.
-- **Automatisierung, soweit eingerichtet:** Wiederholbare Berechnungs-, API-, Rechte- und Integrationsfälle eignen sich für Skripte oder ein .NET-Testprojekt; sie liefern schnelle Regressionen. Die konkrete Werkzeugauswahl und Ausführungsbefehle werden bei Implementierung samt Version dokumentiert. Es sind noch keine solchen Tests als vorhanden vorausgesetzt.
+- **Automatisierung.** MSTest ruft die .NET-Berechnungen und die Anwendungsschicht direkt auf. Isolierte SQLite-Kopien erlauben reproduzierbare Schreibtests. Das Python-Skript koordiniert parallele HTTP-Sitzungen, misst Antwortzeiten und vergleicht Daten nach den Schreibvorgängen. Die [Regression vom 18.12.](Testlaeufe/Testlauf-2026-12-18-04.md) dokumentiert die Ausführung.
 - **Manuelle Tests:** Bedienbarkeit, verständliche Meldungen, Bildschirmgrössen, Druck und repräsentative Gerätezugriffe werden anhand wiederholbarer Schritte beurteilt. Screenshots dürfen keine echten Personendaten oder Passwörter enthalten.
 - **Last- und Parallelitätstests:** Ein geeignetes Skript oder Lastwerkzeug erzeugt definierte gleichzeitige Aktionen. Messverfahren und Werkzeugversion werden vor dem Lauf festgehalten; Datenintegrität wird nach dem Lauf gesondert geprüft.
 - **Regression und Retest:** Korrekturen zuerst mit dem ursprünglichen Fehlerfall nachtesten, danach betroffene Nachbarfälle und priorisierte Kernfälle erneut ausführen.
@@ -58,7 +58,7 @@ Ein Fehlerbericht enthält ID, Schweregrad, Version und Umgebung, Rolle/Daten, r
 
 **Voraussetzungen für einen offiziellen Lauf:** Testserver freigegeben und erreichbar; Version und Konfiguration bekannt; Testkonten, Rechte und geeigneter Datenstand verfügbar; Testfälle mit Sollwerten und Protokollvorlage vorbereitet; Wiederherstellung oder Isolation geklärt. Fehlende Voraussetzungen als Blockierung dokumentieren.
 
-**Vorschlag für Abschluss und Empfehlung:** Alle priorisierten Fälle ausführen oder mit Begründung als Lücke ausweisen, Befunde reproduzierbar dokumentieren und Korrekturen nachtesten. Offene kritische Fehler, insbesondere Datenschutzverletzung, Datenverlust oder nachgewiesen falsche Abrechnung, sprechen gegen eine Einführung. Eine positive Empfehlung setzt darüber hinaus voraus, dass die vereinbarten Freigabekriterien erfüllt und verbleibende Risiken akzeptiert sind. Diese Kriterien und die zuständige entscheidende Person sind noch abzustimmen; sie sind keine bereits erteilte Freigabe.
+**Entscheidungsgrundlage.** Systemziel 6 verlangt für eine Freigabe mindestens 95 % bestandene Muss-Fälle und keine offenen kritischen oder hohen Fehler. Unter Auflagen gelten mindestens 80 %, keine offenen kritischen Fehler und vereinbarte Termine für hohe Fehler. Ein hoher Fehler ohne Termin spricht für Zurückstellung. Die Zuordnung der Muss-Fälle bleibt offen.
 
 Der Abschlussbericht zeigt je Risiko Abdeckung, Ergebnisse, offene Fehler und Lücken sowie deren Einfluss auf die Empfehlung. Er enthält keine erfundenen Messergebnisse und unterscheidet lokale Vorprüfung und Testserverlauf.
 
@@ -66,6 +66,6 @@ Der Abschlussbericht zeigt je Risiko Abdeckung, Ergebnisse, offene Fehler und L�
 
 - **26.11.2026:** Testkonzept, Testfälle und Testdaten vorbereiten.
 - **Woche ab 30.11.2026:** Tests nach Bereitstellung auf dem Testserver beginnen.
-- **03.12.2026:** Statusbericht; **10.12.2026:** Projektarbeit und Präsentation gemäss Kickoff; **17.12.2026:** M306-Präsentation aller Gruppen; **20.12.2026, 23:59:** Projektabgabe. Abgabeform separat klären.
-- Auftraggeberschaft/Entwicklung: Anzahl gleichzeitiger Benutzer, Aktionen, Testdauer, Antwortzeitgrenze, zulässige Fehlerquote und Messmethode vereinbaren. Beispielwerte sind keine verbindlichen Vorgaben.
-- Unterstützte Browser und Geräte, Zugriff im Homeoffice/unterwegs, Serverversion, Testkonten, Rücksetzung, Fehler-Meldeweg und verbindliche Freigabekriterien klären. Bis zur Entscheidung als offen führen.
+- **20.12.2026** Abgabe des Softwaretests. Die Lehrperson legt Präsentationstermin und Abgabeweg separat fest.
+- Das Kurzprofil folgt Systemziel 7. Verbindliches Dauerprofil und Schwellen für technische Fehler sind noch zu klären.
+- Ausstehende Angaben zu Netzen, Server-Build, Wiederherstellung und Meldeweg stehen in den [offenen Entscheidungen](Offene-Fragen-und-Entscheidungen.md).

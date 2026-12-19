@@ -1,6 +1,6 @@
 # Testfälle – Tempus
 
-Stand: 16.12.2026. Die manuellen und automatisierten Fälle decken die in Aufgabe 6 genannten Kernbereiche risikobasiert ab. Ausgangsdaten und Rechenwege: [Testdaten](Testdaten.md), Rollenrechte: [Rollen und Testkonten](Rollen-und-Testkonten.md), Methoden und Risiken: [Testkonzept](Testkonzept.md) und [Risiken und Prioritäten](Risiken-und-Prioritaeten.md).
+Stand: 18.12.2026. Die manuellen und automatisierten Fälle decken die in Aufgabe 6 genannten Kernbereiche risikobasiert ab. Ausgangsdaten und Rechenwege: [Testdaten](Testdaten.md), Rollenrechte: [Rollen und Testkonten](Rollen-und-Testkonten.md), Methoden und Risiken: [Testkonzept](Testkonzept.md) und [Risiken und Prioritäten](Risiken-und-Prioritaeten.md).
 
 ## Allgemeine Voraussetzungen und Protokollierung
 
@@ -18,7 +18,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Build fehlgeschlagen.' }
 dotnet run --no-build --configuration Release --project Tempus.Integration.Tests/Tempus.Integration.Tests.csproj -- --show-test-results all
 ```
 
-Die Ergebnisse stehen im [lokalen Testlaufprotokoll](Testlaeufe/Testlauf-2026-12-03-03.md). Browser, HTTP und Testserver werden in eigenen Läufen geprüft.
+Die [Regression vom 18.12.](Testlaeufe/Testlauf-2026-12-18-04.md) enthält Befehle und Resultate der lokalen Tests sowie zwei ergänzende Browserprüfungen.
 
 ## Zeiterfassung und Datenbestand
 
@@ -127,7 +127,7 @@ Der [HR-Integrationstest](../Tempus.Integration.Tests/JournalTests.cs) verwendet
 3. Als HR zuerst das definitive Lohnblatt und danach den Zeitmonat wieder öffnen. Als Mitarbeit die Korrektur erneut speichern. Der Zeitmonat bleibt offen und die Monatssumme beträgt 300 Minuten.
 4. Auf einer frischen Kopie mit offenem Ferienantrag versuchen, den Zeitmonat abzuschliessen. Der Monat muss offen bleiben, der Antrag im Status `Beantragt`.
 
-Lokale Ausführung und offene Serverfälle sind im [Abschlussnachweis](Testlaeufe/Testlauf-2026-12-16-01.md) dokumentiert.
+Siehe [lokaler Abschlussnachweis](Testlaeufe/Testlauf-2026-12-16-01.md) und [Serverlauf vom 16.12.](Testlaeufe/Testlauf-2026-12-16-02.md).
 
 ## Rollenrechte
 
@@ -174,7 +174,7 @@ Lokale Ausführung und offene Serverfälle sind im [Abschlussnachweis](Testlaeuf
 2. Für denselben Tag auf freiem Intervall 14:00–15:00 eine Pause von 60 Minuten eingeben und speichern versuchen.
 3. Fehlermeldung dokumentieren und das Journal erneut laden. Danach eine Buchung von 15:00 bis 14:00 mit 0 Minuten Pause versuchen. Fehlermeldung und Datenzustand nochmals vergleichen.
 
-**Soll:** Beide Eingaben werden abgewiesen. Die erste Meldung verlangt eine kürzere Pause, die zweite ein Ende nach dem Beginn. Es entsteht keine neue Buchung. TD-01 und ihr Wert bleiben nach beiden Versuchen unverändert. Der Inhalt der Meldungen und der Datenvergleich sind zu belegen. Der lokale HTTP-Nachweis steht im [Abschlussnachweis](Testlaeufe/Testlauf-2026-12-16-01.md). Die Prüfung im Browser und weitere Masken bleiben separate Fälle.
+**Soll:** Beide Eingaben werden abgewiesen. Die erste Meldung verlangt eine kürzere Pause, die zweite ein Ende nach dem Beginn. Es entsteht keine neue Buchung. TD-01 und ihr Wert bleiben nach beiden Versuchen unverändert. Der Inhalt der Meldungen und der Datenvergleich sind zu belegen. Browserbelege für [Pause](Testlaeufe/Testlauf-2026-12-18-03.md) und [Zeitfolge](Testlaeufe/Testlauf-2026-12-18-04.md).
 
 ## Gleichzeitige Nutzung, Leistung und Zugangsorte
 
@@ -212,12 +212,27 @@ python Testdokumentation/mehrbenutzer_lokal.py
 
 **Risiko/Anforderung:** R04, R09; F01, Q03–Q05 · **Priorität:** P1 · **Rolle:** Testkonto Mitarbeit.
 
-1. Je Nutzungssituation mit freigegebenem Gerät, Browser und vorgesehenem Zugang anmelden; Ortssituation, Gerät, Browser und Verbindung dokumentieren.
-2. Einen zuvor festgelegten gültigen Eintrag in einem freien Zeitraum speichern und erneut laden; anschliessend abmelden. Für jede Situation getrennte Testdaten verwenden.
-3. Auf schmalem Bildschirm Navigation, Formular, Person, Monat und Status prüfen.
+1. Auf `g04` mit einem freigegebenen Mitarbeit-Testkonto anmelden. Pro Situation Gerät, Betriebssystem, Browser-Version, Netz und effektiven Zugang erfassen. Für Homeoffice das dortige Netz verwenden. Für unterwegs ein Mobilgerät über Mobilfunk nutzen.
+2. Einen offenen Monat und einen freien, bereits vergangenen Zeitraum wählen. Ausgangssumme und bestehenden Eintrag protokollieren. Eine Testbuchung über 30 Minuten ohne Pause mit einer eindeutigen Notiz speichern.
+3. Die Buchung auf 45 Minuten korrigieren. Seite vollständig neu laden. In Journal und Monatssumme müssen 45 zusätzliche Minuten erscheinen. In der mobilen Ansicht prüfen, dass Navigation, Person, Monat, Status und die Schaltflächen des Formulars bedienbar bleiben.
+4. Nur die markierte Testbuchung löschen, erneut laden und prüfen, dass Ausgangssumme und bestehender Eintrag unverändert sind. Abmelden. Je Situation Soll, Ist, Status sowie Bereinigung separat protokollieren.
 
-**Soll:** Anmeldung und Speicherung funktionieren je verfügbarer Situation, der gespeicherte Wert bleibt nach erneutem Laden erhalten und die zentralen Bedienelemente sind nutzbar. Nicht verfügbare Geräte, Netze oder HTTPS-/VPN-Zugänge einzeln als blockiert und als Testlücke ausweisen; lokale Simulation nicht als tatsächlich getesteten externen Zugang ausgeben.
+**Soll:** Anmeldung, Erfassung, Korrektur, Wiederabruf und Bereinigung sind je Nutzungssituation nachvollziehbar. Fehlende Geräte oder Zugänge im Protokoll als blockiert ausweisen. Simulationen und tatsächlich genutzte Netze separat aufführen.
 
-## Noch zu ergänzen
+### ABR-04 – HR-Stundenliste auswerten
 
-Weitere Fälle sind insbesondere für Nachtaufteilung, zusätzliche Abwesenheitsarten, Passwort- und Sitzungsschutz, weitere Sperren und Reihenfolgen beim Monatsabschluss, HR-Lohnblatt auf dem Server, CSV/Druck und Migration offen. Die Zuordnung und der Nachweisstand stehen in der [Anforderungsabdeckung](Anforderungsabdeckung.md).
+**Risiko und Anforderung** R01/R11, F18 · **Priorität** P1 · **Rollen** Mitarbeit, Personalbüro, Administration.
+
+1. Auf einer isolierten Kopie zwei Vollzeitkonten mit Eintritt am 23.11.2026 und am 01.12.2026 anlegen. Der Wochenplan enthält 480 Minuten pro Werktag, der Anfangssaldo beträgt null.
+2. Für das Novemberkonto am 23.11. von 08:00 bis 12:30 mit 30 Minuten Pause buchen. Am 24.11. einen Tag unbezahlten Urlaub beantragen und durch HR bewilligen.
+3. Die HR-Stundenliste für November abrufen. Die Zeile des Novemberkontos muss 240 Minuten Arbeit, 2’400 Minuten Soll, 0 Gutschrift, 480 unbezahlte Minuten, −2’160 Minuten Differenz und Endsaldo sowie den Status «offen» enthalten. Das Dezemberkonto fehlt in der Liste.
+
+[Automatisierter Test](../Tempus.Integration.Tests/JournalTests.cs) und [Ergebnis](Testlaeufe/Testlauf-2026-12-18-05.md).
+
+## Ergänzende automatisierte Varianten
+
+Die [Integrationstests](../Tempus.Integration.Tests/JournalTests.cs) verwenden für jede Variante ein frisches Vollzeitkonto mit Eintritt am 23.11.2026. Die Ausführung und Istwerte stehen im [Regressionsprotokoll](Testlaeufe/Testlauf-2026-12-18-04.md).
+
+- ZEIT-01 / F17, R11. Nach dem Anlegen einer Buchung die Pause von 1 bis 50 Minuten in Einerschritten ändern. Die letzten 50 Korrekturen müssen absteigend mit Zeitpunkt und korrektem Akteur erscheinen. Eine andere Mitarbeitsperson darf das Journal nicht lesen.
+- ZEIT-03 / F04–05, R04. Doppelstart und Verwerfen getrennt von der Nachtvariante prüfen. In der isolierten Testkopie den Timerstart auf den Vortag 23:30 setzen. Ein Stopp mit fünf Minuten Pause muss ohne Buchung scheitern. Mit null Pause muss der Vortag um 24:00 enden und die Uhr beendet sein.
+- ABR-02 / F11, R01. Jeweils am 23.11. Krankheit, unbezahlten Urlaub oder Sabbatical beantragen und durch HR bewilligen. Vor Bewilligung ändert sich die Bilanz nicht. Danach gelten die [Sollwerte zu den Abwesenheitsarten](Testdaten.md#4-ergänzende-daten-für-rollen-abschluss-und-last).

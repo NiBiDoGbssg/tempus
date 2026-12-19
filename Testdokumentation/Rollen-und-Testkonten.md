@@ -1,6 +1,6 @@
 # Rollen und Testkonten – Tempus
 
-Stand: 26.11.2026 · Status: Testvorbereitung, noch nicht ausgeführt. Grundlage sind das Pflichtenheft Tempus 1.1.0, insbesondere F01, F09–F10, F13–F17, F18–F23 und Q01–Q02, sowie die mitgelieferte Bedienungsanleitung. Diese Übersicht beschreibt Sollrechte und geplante Prüfungen, keine festgestellten Testergebnisse.
+Stand 18.12.2026. Die Matrix beschreibt die Sollrechte für Tempus 1.1.0. Ergebnisse siehe [Projektberichte](Testlaeufe/Testlauf-2026-12-10-04.md) und [Serverlauf vom 16.12.](Testlaeufe/Testlauf-2026-12-16-02.md).
 
 ## 1. Vorgesehene Konten
 
@@ -14,7 +14,7 @@ Stand: 26.11.2026 · Status: Testvorbereitung, noch nicht ausgeführt. Grundlage
 | `hr` | Personalbüro | Fremde Journale, Anträge, Zeitmonate, Stundenlisten und Lohnblätter |
 | `admin` | Administration | Konten, Pensen und Projekte verwalten; Projekt- und HR-Funktionen; eigene HR-Vorgänge bearbeiten |
 
-Die Zuordnung entspricht der Bedienungsanleitung für die mitgelieferte Demoausgangsdatenbank. Vor jedem Lauf Konten, Rollen und Projektzuweisungen anhand des tatsächlichen Datenstands überprüfen. Für lokale Demo-Zugänge siehe `Verteilung/LIESMICH.md`; Passwörter und Sitzungscookies nicht in Testprotokollen ablegen. Für den Testserver sind Konten und Zugangsweg noch zu bestätigen. Bekannte Demopasswörter sind laut Anleitung für die HTTPS-Anmeldung gesperrt; benötigte persönliche Zugangsdaten vorab über den vorgesehenen Weg klären.
+Die Zuordnung entspricht der Bedienungsanleitung für die mitgelieferte Demoausgangsdatenbank. Vor jedem Lauf Konten, Rollen und Projektzuweisungen anhand des tatsächlichen Datenstands überprüfen. Für lokale Demo-Zugänge siehe `Verteilung/LIESMICH.md`; Passwörter und Sitzungscookies nicht in Testprotokollen ablegen. Auf g04 gilt die im Lauf dokumentierte Projektzuweisung. Bekannte Demopasswörter sind laut Anleitung für die HTTPS-Anmeldung gesperrt; benötigte persönliche Zugangsdaten vorab über den vorgesehenen Weg klären.
 
 ## 2. Sollrechte nach Geschäftsrolle
 
@@ -56,7 +56,7 @@ Die Fälle sind Prüfansätze. Vor Ausführung müssen konkrete Voraussetzungen,
 
 ## 4. Offene Punkte
 
-- Testserverkonten, Rollen, tatsächlich zugewiesene Projekte und Reset-Verfahren nach Bereitstellung bestätigen.
+- Vollständiges Reset-Verfahren auf dem Server klären.
 - Gewünschte Browser/Geräte und Vorgehen für getrennte Sitzungen festlegen; für jeden Lauf Version und Zugang dokumentieren.
 - Für eigene HR-Vorgänge und Lohnblattfälle konkrete, fachlich gültige Ausgangszustände vorbereiten. Offene Fragen zu individuellen Rechten mit der Auftraggeberschaft klären und als Annahme dokumentieren.
 - Ergebnisse, Fehlermeldungen und Befunde erst nach dem jeweiligen Testlauf mit Version, Ist-Ergebnis, Status und Belegen protokollieren.
