@@ -1,6 +1,6 @@
 # Anforderungsabdeckung – Tempus
 
-Stand 18.12.2026. Die Übersicht bewertet, ob die vorhandenen [Testfälle](Testfaelle.md) konkrete Prüfschritte und Sollwerte für die jeweilige Anforderung enthalten. **Teilweise** bedeutet, dass einzelne Aspekte abgedeckt sind. **Offen** bedeutet, dass ein geeigneter konkreter Testfall fehlt. Die ausgeführten Prüfungen sind mit ihren Protokollen verknüpft.
+Stand 19.12.2026. Die Übersicht bewertet, ob die vorhandenen [Testfälle](Testfaelle.md) konkrete Prüfschritte und Sollwerte für die jeweilige Anforderung enthalten. **Teilweise** bedeutet, dass einzelne Aspekte abgedeckt sind. **Offen** bedeutet, dass ein geeigneter konkreter Testfall fehlt. Die ausgeführten Prüfungen sind mit ihren Protokollen verknüpft.
 
 ## Reichweite der ausgeführten Prüfungen
 
@@ -44,9 +44,9 @@ Der Projektauftrag priorisiert Systemziele. Im Produktpflichtenheft 1.1.0 fehlen
 | --- | --- | --- | --- |
 | Q01 | Sitzungen und Zugang schützen | Kein Fall; offen | Zwölfstundenablauf, Anmeldebegrenzung, Passwortspeicherung und Cookieattribute prüfen. |
 | Q02 | Rechte serverseitig durchsetzen | [RECHT-01–03 auf g04](Testlaeufe/Testlauf-2026-12-16-02.md) belegen ausgewählte erlaubte und verweigerte Lese- und Schreibzugriffe mit getrennten Rollen. | Weitere Rollen- und Schnittstellenvarianten prüfen. |
-| Q03 | Bedienung am Gerät unterstützen | [Schmale Ansicht](Testlaeufe/Testlauf-2026-12-18-02.md) mit 390 CSS-Pixeln geprüft. [FEHLER-01](Testlaeufe/Testlauf-2026-12-18-03.md) belegt die verständliche Meldung im Browser. | Reales Mobilgerät und weitere Status- und Meldungsfälle prüfen. |
+| Q03 | Bedienung am Gerät unterstützen | [Schmale Ansicht](Testlaeufe/Testlauf-2026-12-18-02.md) mit 390 CSS-Pixeln geprüft. Zeiterfassung und Wiederabruf [auf dem Smartphone](Testlaeufe/Testlauf-2026-12-19-02.md) bestätigt. [FEHLER-01](Testlaeufe/Testlauf-2026-12-18-03.md) belegt die verständliche Meldung im Browser. | Weitere Status- und Meldungsfälle auf dem Mobilgerät prüfen. |
 | Q04 | Lokal und offline betreiben | [Start des bestehenden Windows-Pakets](Testlaeufe/Testlauf-2026-12-18-05.md) ohne Administratorrechte. Startseite und JavaScript über Loopback abgerufen. | Vollständigen Ablauf bei getrennter Netzwerkverbindung und automatisches Öffnen des Standardbrowsers prüfen. |
-| Q05 | Mehrere Geräte verbinden | [ZUGANG-01 im Büro](Testlaeufe/Testlauf-2026-12-18-01.md) belegt Zeiterfassung über HTTPS auf dem Bürogerät. | Reale Geräte und Netze im Homeoffice und unterwegs sowie gemeinsamen Datenstand und weitere Zugangsvoraussetzungen prüfen. |
+| Q05 | Mehrere Geräte verbinden | Zeiterfassung auf `g04` [im Büro](Testlaeufe/Testlauf-2026-12-18-01.md), [im Homeoffice](Testlaeufe/Testlauf-2026-12-19-01.md) und [auf dem Smartphone über Mobilfunk](Testlaeufe/Testlauf-2026-12-19-02.md) geprüft. | Den gemeinsamen Datenstand gezielt über mehrere Geräte und weitere Zugangsvoraussetzungen prüfen. |
 | Q06 | Gleichzeitige Änderungen konsistent speichern | [LAST-01 und LAST-02 auf g04](Testlaeufe/Testlauf-2026-12-16-02.md) belegen genau eine vollständige Buchung aus zwei konkurrierenden Anfragen sowie vollständige Buchungen beim Lasttest. Die Antwortzeitgrenze wurde verfehlt. | Weitere Transaktionsfehler prüfen und [PERF-01](Fehlerberichte/PERF-01.md) nach einer Korrektur erneut testen. |
 | Q07 | Ausgangsstand und Sicherung bereitstellen | Prüfsumme und frische Datenkopie nach Änderungen sind lokal belegt. | Unabhängige Wiederholung und Starterverhalten belegen, Server-Wiederherstellung klären. |
 | Q08 | Bestehende Daten und Entwicklungsbetrieb | Kein vollständiger Fall; offen | Migration alter Daten/Passwörter und konfigurierbarer Testbetrieb gezielt prüfen. |
@@ -57,6 +57,6 @@ Die [Nachweismatrix zum Bewertungsraster](Bewertungsraster-Nachweise.md) ordnet 
 
 ## Priorisierte nächste Schritte
 
-1. Reale Läufe im Homeoffice und unterwegs sowie die Wiederholung durch ein zweites Teammitglied protokollieren.
+1. Die Wiederholung durch ein zweites Teammitglied protokollieren.
 2. Backend-Build bestätigen und Muss-/Hoch-Zuordnung für die Abnahme klären.
 3. [PERF-01](Fehlerberichte/PERF-01.md) nach einer Korrektur mit demselben Lastprofil erneut prüfen. Weitere risikorelevante Varianten gemäss den offenen Spalten ergänzen.
