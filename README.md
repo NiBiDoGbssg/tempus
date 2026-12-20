@@ -2,6 +2,10 @@
 
 C#-Anwendung für das gemeinsame Testprojekt M450/M306. Tempus umfasst Arbeitszeit und Stempeluhr, datierte Teilzeitpensen, Gleitzeitkonten und Abwesenheiten. Das Personalbüro kann Monatsauswertungen exportieren und einfache Lohnblätter in CHF erstellen. Die Oberfläche läuft im Browser auf dem eigenen Rechner. SQLite speichert die Daten lokal.
 
+## M450-Abgabe
+
+Die [Abgabeübersicht](Testdokumentation/M450-Abgabe.md) enthält den Abschlussbericht, die Testfälle, Ergebnisnachweise und die Befehle zur Wiederholung der Tests.
+
 ## Start mit Visual Studio oder der Konsole
 
 Zum Entwickeln werden das .NET 10 SDK und beim ersten Build Zugriff auf NuGet benötigt. Unter Windows **Start-Entwicklung.cmd** doppelklicken. Das Skript kopiert beim ersten Start die gemeinsame Ausgangsdatenbank nach **Daten** und öffnet die Anwendung im Standardbrowser.
@@ -34,6 +38,8 @@ Gemeinsames Demopasswort: **Tempus-Demo26!**. Die mitgelieferte Datenbank enthä
 | --- | --- |
 | Tempus.Core | Isoliert testbare Berechnung von Arbeitszeit, Gleitzeit und Lohn |
 | Tempus.Web | HTTP-Endpunkte, Rollen, Datenzugriff und Weboberfläche in wwwroot |
+| Tempus.Core.Tests, Tempus.Integration.Tests | Automatisierte Berechnungs- und Integrationstests |
+| Testdokumentation | Testkonzept, Testfälle, Ausführungsanleitung und Protokolle |
 | Demodaten | Gemeinsamer Ausgangsstand für die Gruppen |
 | Verteilung | Startdatei und Bedienungsanleitung für die portable Windows-Version sowie Paketskript |
 

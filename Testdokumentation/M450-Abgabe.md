@@ -11,7 +11,7 @@ Projektteam: Nicola Bianchini, Aaron Hellmüller und Nico Reisacher. Referenzver
 | Manuelle Testfälle, Rollen und Sollwerte | [Testfälle](Testfaelle.md) · [Testdaten](Testdaten.md) · [Rollen und Testkonten](Rollen-und-Testkonten.md) · [Anforderungsabdeckung](Anforderungsabdeckung.md) |
 | Automatisierte Tests und Ausgangsdaten | [Berechnungstests](../Tempus.Core.Tests/Tempus.Core.Tests.csproj) · [Integrationstests](../Tempus.Integration.Tests/Tempus.Integration.Tests.csproj) · [lokaler HTTP- und Lasttest](mehrbenutzer_lokal.py) · [SQLite-Demodaten](../Demodaten/tempus.sqlite3) |
 | Ausführung und Wiederherstellung | [Ausführungsanleitung](Ausfuehrung-und-Wiederherstellung.md) · [Testumgebung und Softwarestand](Testumgebung-und-Softwarestand.md) |
-| Abweichungen und Status | [Abweichungen im Abschlussbericht](Abschlussbericht.md#abweichungen-und-nacharbeiten) · [PERF-01](Fehlerberichte/PERF-01.md) · [Statusbericht vom 08.12.](Statusbericht-2026-12-08.md) |
+| Abweichungen | [Abweichungen im Abschlussbericht](Abschlussbericht.md#abweichungen-und-nacharbeiten) · [PERF-01](Fehlerberichte/PERF-01.md) |
 
 ## Ergebnisnachweise
 
@@ -30,13 +30,18 @@ Die [lokale Regression mit HR-Stundenliste und Paketstart](Testlaeufe/Testlauf-2
 
 ## Bewertungsraster
 
-Die [Nachweismatrix](Bewertungsraster-Nachweise.md) verweist für jeden der 30 Teilaspekte auf die zugehörigen Belege und kennzeichnet die verbleibende Lücke. Die [Anforderungsabdeckung](Anforderungsabdeckung.md) enthält zusätzlich einen Abgleich mit dem Projektpflichtenheft M306 und führt offene Entscheide und Testvarianten auf.
+Die [Nachweismatrix](Bewertungsraster-Nachweise.md) führt die zugehörigen Belege für alle 30 Teilaspekte und den teilweise belegten Versionsnachweis auf. Die [Anforderungsabdeckung](Anforderungsabdeckung.md) enthält zusätzlich einen Abgleich mit dem Projektpflichtenheft M306 und führt offene Entscheide und Testvarianten auf.
 
 Aaron Hellmüller wiederholte FEHLER-01 mit dem unten dokumentierten HTTP-Skript auf einer frischen lokalen Kopie der Demodaten. Das [Protokoll](Testlaeufe/Testlauf-2026-12-19-03.md) belegt die Wiederholbarkeit für Rasterpunkt 27. Für eine separate manuelle Prüfung steht die [Browser-Anleitung](Wiederholung-FEHLER-01.md) bereit.
 
-## Paket prüfen
+## Umfang der Abgabe
 
-Den vollständigen Projektstand mit den manuellen und automatisierten Tests, der Demo-Datenbank, dieser Dokumentation und sämtlichen verlinkten Protokollen paketieren. Das ZIP in einen frischen Ordner entpacken, diese Übersicht und das Abschluss-PDF öffnen und die nachstehenden Testbefehle aus dem entpackten Projektstamm ausführen. Der Abgabekanal und zusätzliche Dateiformate richten sich nach der Vorgabe der Lehrperson.
+- Das Projekt mit Tempus-Quellcode, den beiden Testprojekten, der unveränderten Demo-Datenbank, Startdateien und den zugehörigen Lizenzhinweisen übernehmen.
+- Die oben verlinkte Testdokumentation, die ausgefüllten lokalen und g04-Testprotokolle, den Fehlerbericht und die Wiederholungsanleitung mitnehmen. Die Protokolle halten auch blockierte und fehlgeschlagene Durchläufe fest.
+- Der Kickoff-Check, leere Protokollvorlagen und die beiden Statusbericht-Entwürfe bleiben in der Projekthistorie. Statusbericht und Präsentation folgen den separaten M306-Abgabevorgaben.
+- Alte Pakete, Arbeitsdatenbanken, lokale Zugangsdaten, Build-Ausgaben und temporäre Prüfdateien aus der Abgabe ausschliessen.
+
+Das endgültige Paket gemäss Abgabevorgabe in einem frischen Ordner öffnen. Diese Übersicht und den Abschlussbericht aufrufen und die nachstehenden Testbefehle aus dem entpackten Projektstamm ausführen.
 
 ## Lokal ausführen
 

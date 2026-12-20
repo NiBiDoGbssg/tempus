@@ -42,7 +42,7 @@ Für lokale Tests stehen laut Anleitung unter anderem `nora` und `luca` (Mitarbe
 
 ## Lokalen Testlauf vorbereiten und starten
 
-1. PowerShell im Ordner `C:\repo\m450-Testprojekt\tempus` öffnen.
+1. PowerShell im Projektstamm mit `Tempus.sln` öffnen.
 2. Einen neuen, leeren Ordner für den Testlauf anlegen. Beispiel: `New-Item -ItemType Directory -Path .\Testlauf-01`. Falls dieser Ordner bereits existiert, einen neuen Namen wählen und keine bestehende Datenbank überschreiben.
 3. Die Ausgangsdaten kopieren: `Copy-Item -LiteralPath .\Demodaten\tempus.sqlite3 -Destination .\Testlauf-01\tempus.sqlite3`.
 4. Starten: `dotnet run --project .\Tempus.Web -- --Port 5184 --DataDir (Resolve-Path .\Testlauf-01).Path --NoBrowser true`.
@@ -57,19 +57,20 @@ Am 26.11.2026 wurde `dotnet build tempus\Tempus.sln --nologo` erfolgreich ausgef
 
 ## Bereitgestellter Testserver
 
-**Abgleich vom 18.12.2026.** Testserver [g04](https://g04.ina3a.gbssg.ch/) über HTTPS mit vorgeschalteter Anmeldung und Tempus-Testkonten. Die folgenden Angaben gelten jeweils für den angegebenen Zeitraum.
+**Stand vom 19.12.2026.** Testserver [g04](https://g04.ina3a.gbssg.ch/) über HTTPS mit vorgeschalteter Anmeldung und Tempus-Testkonten. Die folgenden Angaben gelten jeweils für den angegebenen Zeitraum.
 
 | Lauf | Belegter Softwarestand und Konfiguration |
 | --- | --- |
 | 10.12., 01–05 | Die Browserprotokolle nennen Windows und Chrome. Die installierte Serverversion liess sich im Browser nicht ablesen. [Erster Journaltest](Testlaeufe/Testlauf-2026-12-10-01.md) |
 | 16.12., 02 | [HTTPS-Lauf](Testlaeufe/Testlauf-2026-12-16-02.md) unter Windows mit Python 3.12. Die drei Frontenddateien entsprachen nach Normalisierung der Zeilenenden dem Referenzstand 1.1.0. Schreibvorgänge liefen auf separaten Testkonten. |
 | 18.12., 01–04 | [Büro](Testlaeufe/Testlauf-2026-12-18-01.md), [Simulation](Testlaeufe/Testlauf-2026-12-18-02.md) und [Browserprüfung](Testlaeufe/Testlauf-2026-12-18-03.md) sowie [Slow-4G-Nachtest](Testlaeufe/Testlauf-2026-12-18-04.md) über Chrome auf Windows. Die Versionsangabe vom 16.12. gilt nur als Referenz. |
+| 19.12., 01–02 | [Homeoffice](Testlaeufe/Testlauf-2026-12-19-01.md) mit Chrome auf Windows am Heimanschluss. [Smartphone](Testlaeufe/Testlauf-2026-12-19-02.md) mit Chrome über Mobilfunk und ausgeschaltetem WLAN. |
 
 Das lokale Webprojekt deklariert Version 1.1.0 und .NET 10. Gegenüber dem Ausgangsstand `009b57c` enthält der lokale Produktstand `113b3c4` eine Formatänderung in Projektbericht.cs und eine Startkonfiguration. Die [Anwendung](../Tempus.Web/Program.cs) stellt über ihre dokumentierten Aufrufe keine Buildkennung bereit. Für die genaue Zuordnung des laufenden Backends braucht es den Bereitstellungsnachweis der Serververantwortlichen mit Version, Commit und Gültigkeitszeitraum. Auch Serverbetriebssystem und Laufzeit bleiben unbestätigt.
 
-## Lokaler Review-Lauf vom 18.12.2026
+## Lokale Regression und unabhängige Wiederholung
 
-Das [Protokoll der Regression und des Paketstarts](Testlaeufe/Testlauf-2026-12-18-05.md) weist den Release-Quellstand und die SHA-256-Kennung des bestehenden Windows-Pakets separat aus.
+Das [Protokoll der Regression und des Paketstarts](Testlaeufe/Testlauf-2026-12-18-05.md) weist den Release-Quellstand und die SHA-256-Kennung des bestehenden Windows-Pakets separat aus. Aaron Hellmüller wiederholte [FEHLER-01 und die Wiederherstellung](Testlaeufe/Testlauf-2026-12-19-03.md) am 19.12. auf einer isolierten lokalen Kopie.
 
 ## Quellen
 

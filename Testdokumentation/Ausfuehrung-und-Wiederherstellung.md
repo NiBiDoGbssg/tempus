@@ -4,7 +4,7 @@ Stand 18.12.2026. Für die unabhängige Wiederholung steht die [Kurzanleitung mi
 
 ## 1. Voraussetzungen
 
-- Windows mit .NET 10 SDK, beschreibbarer Ordner und bei erstmaliger Paketwiederherstellung gegebenenfalls NuGet-Zugriff. PowerShell im Projektordner `C:\repo\m450-Testprojekt\tempus` öffnen.
+- Windows mit .NET 10 SDK, beschreibbarer Ordner und bei erstmaliger Paketwiederherstellung gegebenenfalls NuGet-Zugriff. PowerShell im Projektstamm mit `Tempus.sln` öffnen. Ein geliefertes Archiv vorher vollständig entpacken.
 - Ausgangsdatei `Demodaten\tempus.sqlite3` vorhanden; diese Datei bleibt unverändert. Pro unabhängigem Lauf einen **neuen**, noch nicht vorhandenen Datenordner verwenden. Vorhandene Ordner oder Datenbanken nicht überschreiben.
 - Einen freien lokalen Port wählen; die Beispiele verwenden 5184. Bei belegtem Port einen anderen wählen und in der URL ersetzen. Datum/Uhrzeit und Zeitzone des Rechners festhalten: Sie beeinflussen tages- und monatsbezogene Werte.
 - Für jeden Testfall Voraussetzungen, Rolle, Daten und erwartete Ergebnisse vorab lesen. Für Tests mit zusätzlichen Testpersonen die Konten gemäss [Testdaten](Testdaten.md) über die Administration anlegen. Passwörter und Sitzungscookies nicht protokollieren.
