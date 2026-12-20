@@ -1,12 +1,12 @@
 # Anforderungsabdeckung – Tempus
 
-Stand 19.12.2026. Die Übersicht bewertet, ob die vorhandenen [Testfälle](Testfaelle.md) konkrete Prüfschritte und Sollwerte für die jeweilige Anforderung enthalten. **Teilweise** bedeutet, dass einzelne Aspekte abgedeckt sind. **Offen** bedeutet, dass ein geeigneter konkreter Testfall fehlt. Die ausgeführten Prüfungen sind mit ihren Protokollen verknüpft.
+Stand 20.12.2026. Die Übersicht bewertet, ob die vorhandenen [Testfälle](Testfaelle.md) konkrete Prüfschritte und Sollwerte für die jeweilige Anforderung enthalten. **Teilweise** bedeutet, dass einzelne Aspekte abgedeckt sind. **Offen** bedeutet, dass ein geeigneter konkreter Testfall fehlt. Die ausgeführten Prüfungen sind mit ihren Protokollen verknüpft.
 
 ## Reichweite der ausgeführten Prüfungen
 
-Für **28 von 31 Produktanforderungen (90,3 %)** liegt mindestens ein ausgeführter fachlicher Teilnachweis vor. Gezählt werden F01–F23 sowie Q02–Q04, Q06 und Q07 jeweils einmal. Eingeschlossen sind die [lokalen Regressionstests und der Paketprüfung](Testlaeufe/Testlauf-2026-12-18-05.md) und [Serverprüfungen](M450-Abgabe.md#ergebnisnachweise). Ein einzelner geprüfter Aspekt reicht für diese Bestandsaufnahme. Die vollständige Erfüllung einer Anforderung kann weitere Varianten erfordern.
+Für **29 von 31 Produktanforderungen (93,5 %)** liegt mindestens ein ausgeführter fachlicher Teilnachweis vor. Gezählt werden F01–F23 sowie Q02–Q07 jeweils einmal. Grundlage sind die [lokalen Regressionstests und die Paketprüfung](Testlaeufe/Testlauf-2026-12-18-05.md) sowie die [Serverprüfungen](M450-Abgabe.md#ergebnisnachweise). Ein einzelner geprüfter Aspekt reicht für diese Bestandsaufnahme. Die vollständige Erfüllung einer Anforderung kann weitere Varianten erfordern.
 
-Für Q01 (Sitzungsschutz), Q05 (mehrere reale Geräte) und Q08 (Migration und Entwicklungsbetrieb) fehlt ein gezielter Ergebnisnachweis. Der Start einer lokalen Kopie und die Anmeldung allein genügen dafür nicht.
+Für Q01 (Sitzungsschutz) und Q08 (Migration und Entwicklungsbetrieb) fehlt ein gezielter Ergebnisnachweis. Q05 zählt aufgrund der Browserläufe auf dem Desktop und dem Smartphone über Mobilfunk als teilweise belegt. Der geräteübergreifende Abgleich derselben Buchung und die übrigen Zugangsvoraussetzungen sind offen.
 
 Der Projektauftrag priorisiert Systemziele. Im Produktpflichtenheft 1.1.0 fehlen die entsprechenden Einzelprioritäten für F01–F23 und Q01–Q08. Damit bleibt der Nenner für die 90-%-Muss-/Hoch-Abdeckung offen. Die 80-/95-%-Bestehensquoten setzen zusätzlich die verbindliche Liste der Muss-Testfälle voraus.
 
@@ -50,6 +50,22 @@ Der Projektauftrag priorisiert Systemziele. Im Produktpflichtenheft 1.1.0 fehlen
 | Q06 | Gleichzeitige Änderungen konsistent speichern | [LAST-01 und LAST-02 auf g04](Testlaeufe/Testlauf-2026-12-16-02.md) belegen genau eine vollständige Buchung aus zwei konkurrierenden Anfragen sowie vollständige Buchungen beim Lasttest. Die Antwortzeitgrenze wurde verfehlt. | Weitere Transaktionsfehler prüfen und [PERF-01](Fehlerberichte/PERF-01.md) nach einer Korrektur erneut testen. |
 | Q07 | Ausgangsstand und Sicherung bereitstellen | Aaron Hellmüller bestätigte im [lokalen HTTP-Wiederholungslauf](Testlaeufe/Testlauf-2026-12-19-03.md) dieselbe SHA-256-Prüfsumme für die frische Datenkopie wie für das Original. Die angelegten Lasttestkonten fehlten in der frischen Kopie. | Starterverhalten prüfen und Server-Wiederherstellung klären. |
 | Q08 | Bestehende Daten und Entwicklungsbetrieb | Kein vollständiger Fall; offen | Migration alter Daten/Passwörter und konfigurierbarer Testbetrieb gezielt prüfen. |
+
+## Abgleich mit dem Projektpflichtenheft M306
+
+Das Projektpflichtenheft M306 V1.0 nutzt FANQ-, NFANQ- und PANQ-Kennungen mit Muss- und Soll-Prioritäten. Die folgende Zuordnung verweist auf vorhandene Nachweise und verbleibende Lücken. Die Zuordnung und der Umgang mit abweichenden Sollwerten sind als [Entscheide für die Abnahme](Offene-Fragen-und-Entscheidungen.md#4-verbleibende-entscheidungen) zu bestätigen.
+
+| M306-Anforderung | Bezug zu Tempus und Prüfungen | Fehlende oder abweichende Nachweise |
+| --- | --- | --- |
+| FANQ_01_01 · Zeiterfassung | F01, F06, Q05; ZEIT-01 und ZUGANG-01 belegen Projektzuordnung, Erfassen und Wiederabruf. | Die geforderte Bestätigung innerhalb von 1,5 Sekunden wurde nicht gemessen. |
+| FANQ_01_02 · Abwesenheiten, Korrekturen und Grenzfälle | F02–F05, F07, F09–F14, F17; ZEIT-02/03, ABR-02, ABSCHLUSS-01 und das lokale Änderungsprotokoll. | Ferienkontingent, ursprüngliche Werte im Audit-Log, rückwirkende Buchung am Monatswechsel, Planwechsel im Monat, Folgetag beim Nachtstopp und Zeitumstellung. Die Meldung bei einem gesperrten Monat mit dem M306-Soll abgleichen. |
+| FANQ_01_03 · Abrechnung | F07, F08, F12, F15; ABR-01/02 und ZEIT-01 belegen Teilzeitsaldo und nachgerechnete Summen. | 42 h Vollzeit und 21 h bei 50 % gemäss M306 stehen dem Tempus-Vollzeitsoll von 40 h gegenüber. Das verbindliche Soll für die Abnahme ist offen. |
+| FANQ_01_04 · Übersichten | F15, F18–F21; RECHT-02, ABR-03/04 und ABSCHLUSS-01 belegen Monatsprojektbericht, lokale HR-Stundenliste und Lohnblattvarianten. | Wochen- und Jahresfilter sowie vollständige Browserprüfung der HR-Stundenliste und der Absenzen. |
+| NFANQ_01_01 · Rollenrechte | Q02, F10, F15, F18–F21; RECHT-01–03 und ABR-03 belegen ausgewählte erlaubte und verweigerte Zugriffe. | HR-Projektrechte gemäss beiden Pflichtenheften abgleichen. Für verweigerte Buchungsänderungen wurde HTTP 400 protokolliert. M306 nennt für die dort definierten Manipulationsversuche HTTP 403. |
+| NFANQ_01_02 · Robustheit | F02, F03, Q06; FEHLER-01 und LAST-01 belegen Fehlermeldungen, unveränderte Daten und konkurrierende Neuanlagen. | Verbindungsabbruch beim Speichern, parallele Änderungen einer bestehenden Buchung und zwei Browser-Fehleingaben je weiterer Erfassungsmaske. |
+| NFANQ_01_03 · Last | LAST-02 auf g04 gemäss Projektauftrag; zehn gleichzeitige Nutzer, jede Antwort unter zwei Sekunden als Testsoll, Grenzwert verfehlt. | M306 nennt 50 parallele Nutzer und 95 % der Antworten unter zwei Sekunden. Arbeitsprofil und Entscheidung zur Abnahme dokumentieren. |
+| NFANQ_01_04 · Bedienbarkeit | Q03, ZUGANG-01 und FEHLER-01 belegen ausgewählte Bedienabläufe. | M306 verlangt fünf Personen und maximal drei Minuten ohne Schulung. Das qualitative Feedback der drei Teammitglieder gemäss Projektauftrag ist ebenfalls offen. |
+| PANQ_01_01–04 · Vorgehen und Ergebnisse | Risikomatrix, Testkonzept, Testläufe, PERF-01 und Abschlussbericht liefern die methodischen und fachlichen Belege. | Muss-/Soll-Zuordnung zur Nachweisreihenfolge, fristgerechte Übergabe der Lieferobjekte und Meldung von PERF-01 separat belegen. Retest und Regression nach einer bereitgestellten Korrektur protokollieren. |
 
 ## Bewertungsraster: Soll und Nachweise
 

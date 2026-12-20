@@ -1,6 +1,6 @@
 # Nachweise zum Bewertungsraster M450
 
-**Tempus · Ina3a / g04 · Stand 19.12.2026**
+**Tempus · Ina3a / g04 · Stand 20.12.2026**
 
 Grundlage ist die Aufgabenstellung «Softwaretest» der GBS St. Gallen, Seiten 4–5. Das Raster enthält zehn Kriterien mit je drei bewerteten Teilaspekten. Die Status unten beziehen sich auf die Nachweislage für die Schulabgabe. Die Lehrperson vergibt die Punkte.
 
@@ -17,7 +17,7 @@ Grundlage ist die Aufgabenstellung «Softwaretest» der GBS St. Gallen, Seiten 4
 | 03 | Risiken und Prioritäten | Reihenfolge und Testtiefe aus den Folgen ableiten | Belegt | Die [Risikomatrix](Risiken-und-Prioritaeten.md#bewertung-und-reihenfolge) begründet P0–P2 anhand des möglichen Schadens. Fachlich kritische Abrechnungs-, Rechte- und Integritätsfälle werden mit mehreren Varianten geprüft. |
 | 04 | Testziele | Jedes Risiko einem Testziel zuordnen | Belegt | [Testkonzept, Abschnitt 3](Testkonzept.md#3-testziele-sollwerte-und-methoden), ordnet R01–R11 je ein Ziel zu. |
 | 05 | Testziele | Für jedes Ziel ein prüfbares Soll formulieren | Belegt | [Testkonzept, Abschnitt 3](Testkonzept.md#3-testziele-sollwerte-und-methoden), definiert erwartete Werte bzw. Zustände. Für Last konkretisieren die [offenen Entscheidungen](Offene-Fragen-und-Entscheidungen.md) das Soll für das geprüfte Kurzprofil mit zehn gleichzeitigen Nutzenden, unter zwei Sekunden und ohne Absturz. |
-| 06 | Testziele | Offene Fragen und Annahmen festhalten | Belegt | [Offene Fragen und Entscheidungen](Offene-Fragen-und-Entscheidungen.md) führt OF-01–OF-12 mit Zuständigkeit, Status und dokumentierten Entscheidungen. |
+| 06 | Testziele | Offene Fragen und Annahmen festhalten | Belegt | [Offene Fragen und Entscheidungen](Offene-Fragen-und-Entscheidungen.md) führt OF-01–OF-15 mit Zuständigkeit, Status und dokumentierten Entscheidungen. |
 | 07 | Testmethoden | Für jedes Ziel eine geeignete Methode wählen | Belegt | [Testkonzept, Abschnitt 3](Testkonzept.md#3-testziele-sollwerte-und-methoden), nennt je Risiko Methode und Testdaten, etwa Nachrechnung bei Abrechnungen und Zustandsvergleiche bei Schreibvorgängen. |
 | 08 | Testmethoden | Werkzeugwahl und Einsatz manueller oder automatisierter Tests begründen | Belegt | [Testkonzept, Abschnitt 4](Testkonzept.md#4-methoden-und-werkzeuge), begründet Browserprüfungen für sichtbare Abläufe, automatisierte Rechen- und Integrationsprüfungen sowie Messungen bei gleichzeitiger Nutzung. |
 | 09 | Testmethoden | Normal-, Grenz- und Fehlerdaten abdecken | Belegt | [Testdaten, Abschnitt 3](Testdaten.md#3-normal--grenz--und-fehlerdaten), enthält u. a. TD-01 (gültige Buchung), TD-03 (angrenzende Buchungen und Ende 24:00) und TD-10 (unzulässige Überschneidung). |

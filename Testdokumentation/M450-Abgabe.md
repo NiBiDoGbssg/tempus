@@ -30,9 +30,13 @@ Die [lokale Regression mit HR-Stundenliste und Paketstart](Testlaeufe/Testlauf-2
 
 ## Bewertungsraster
 
-Die [Nachweismatrix](Bewertungsraster-Nachweise.md) verweist für jeden der 30 Teilaspekte auf die zugehörigen Belege und kennzeichnet die verbleibenden Lücken.
+Die [Nachweismatrix](Bewertungsraster-Nachweise.md) verweist für jeden der 30 Teilaspekte auf die zugehörigen Belege und kennzeichnet die verbleibende Lücke. Die [Anforderungsabdeckung](Anforderungsabdeckung.md) enthält zusätzlich einen Abgleich mit dem Projektpflichtenheft M306 und führt offene Entscheide und Testvarianten auf.
 
 Aaron Hellmüller wiederholte FEHLER-01 mit dem unten dokumentierten HTTP-Skript auf einer frischen lokalen Kopie der Demodaten. Das [Protokoll](Testlaeufe/Testlauf-2026-12-19-03.md) belegt die Wiederholbarkeit für Rasterpunkt 27. Für eine separate manuelle Prüfung steht die [Browser-Anleitung](Wiederholung-FEHLER-01.md) bereit.
+
+## Paket prüfen
+
+Den vollständigen Projektstand mit den manuellen und automatisierten Tests, der Demo-Datenbank, dieser Dokumentation und sämtlichen verlinkten Protokollen paketieren. Das ZIP in einen frischen Ordner entpacken, diese Übersicht und das Abschluss-PDF öffnen und die nachstehenden Testbefehle aus dem entpackten Projektstamm ausführen. Der Abgabekanal und zusätzliche Dateiformate richten sich nach der Vorgabe der Lehrperson.
 
 ## Lokal ausführen
 

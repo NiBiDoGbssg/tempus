@@ -1,6 +1,6 @@
 # PERF-01 · Antwortzeit unter gleichzeitiger Nutzung überschreitet 2 Sekunden
 
-**Status:** offen · **Schweregrad:** hoch als Abnahmeabweichung · **Behebungspriorität:** hoch. Ein Behebungstermin ist noch offen. Der technische Verursacher ist nicht bestätigt.
+**Status:** offen · **Schweregrad:** hoch als Abnahmeabweichung · **Behebungspriorität:** hoch. Zuständige Entwicklungs- oder Serverstelle, Meldungsdatum und vereinbarter Behebungstermin sind in den verfügbaren Unterlagen nicht belegt. Der technische Verursacher ist nicht bestätigt.
 
 **Bezug:** Projektauftrag V1.0, Systemziel 7, Risiko R07, Test LAST-02. Beobachtet am 16.12.2026 auf Tempus `g04` über HTTPS. Schreibdaten lagen auf einem separaten, synthetischen Mitarbeit-Konto.
 

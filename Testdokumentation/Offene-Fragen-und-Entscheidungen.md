@@ -1,6 +1,6 @@
 # Offene Fragen und Entscheidungen – Tempus
 
-Stand: 18.12.2026. Der Projektauftrag V1.0, Systemziel 7, gibt den Arbeitsmassstab für den Lasttest vor. Die gemessenen Kurzprofile auf dem bereitgestellten Server sind im [Serverlauf](Testlaeufe/Testlauf-2026-12-16-02.md) dokumentiert. Grundlage sind ausserdem die Aufgabenstellung, das Pflichtenheft Tempus 1.1.0 sowie [Testkonzept](Testkonzept.md) und [Testfälle](Testfaelle.md).
+Stand: 20.12.2026. Der Projektauftrag V1.0, Systemziel 7, gibt den Arbeitsmassstab für den Lasttest vor. Die gemessenen Kurzprofile auf dem bereitgestellten Server sind im [Serverlauf](Testlaeufe/Testlauf-2026-12-16-02.md) dokumentiert. Grundlage sind ausserdem die Aufgabenstellung, das Pflichtenheft Tempus 1.1.0 sowie [Testkonzept](Testkonzept.md) und [Testfälle](Testfaelle.md).
 
 ## 1. Priorisierte Fragen
 
@@ -18,6 +18,9 @@ Stand: 18.12.2026. Der Projektauftrag V1.0, Systemziel 7, gibt den Arbeitsmassst
 | OF-10 | Welche Kriterien und welche Person bestimmen Einführung, Abbruch bzw. Freigabe trotz offener Fehler? | Offene kritische Datenschutz-, Datenverlust- oder Abrechnungsfehler sprechen aus Testsicht gegen Einführung. Verbindliche Kriterien und Risikoverantwortung abstimmen. | Auftraggeberschaft | Offen |
 | OF-11 | Wie ist die Abgabe einzureichen und welche Nachweise bzw. Formate werden verlangt? | Auftrag nennt Abgabe bis 20.12.2026; Form wird separat bekannt gegeben. | Lehrperson / Auftraggeberschaft | Offen |
 | OF-12 | Welches Vollzeit-Wochensoll gilt fachlich? | Für den Test von Tempus 1.1.0 gelten 40 h gemäss Produktpflichtenheft F07. Die im Statusbericht vom 08.12. festgehaltene Abweichung zu 42 h im Projektpflichtenheft bleibt für die Abnahme offen. Die 42 h in Kapitel 8.1 des Projektauftrags sind der geplante Projektaufwand. | Auftraggeberschaft | Fachliche Bestätigung offen, Testsoll für diesen Produktstand dokumentiert |
+| OF-13 | Welche Last- und Freigabekriterien gelten bei widersprüchlichen Vorgaben? | Der Projektauftrag verlangt zehn gleichzeitige Nutzer, jede Ladezeit unter 2,0 s und keinen Absturz. Das Projektpflichtenheft M306 verlangt 50 parallele Nutzer, 95 % unter 2,0 s und keine Deadlocks oder Timeouts. Auch die Regeln für Muss-/Soll-Abdeckung und Freigabe unterscheiden sich. | Auftraggeberschaft und Entwicklung | Entscheidung und verbindliche Bezugsgrösse offen |
+| OF-14 | Welche Projektberichte darf HR lesen und welcher Statuscode gilt bei verweigerten Zugriffen? | Die M306-Rollenmatrix erlaubt HR Projektstunden und das Gesamtdashboard. Die Tempus-Prüfungen verwenden die Sollrechte des Produktpflichtenhefts. M306 nennt HTTP 403 für Manipulationsversuche. Schutzwirkung und protokollierten Status getrennt bewerten. | Auftraggeberschaft und Entwicklung | Bestätigung offen |
+| OF-15 | Welche Pflichtenheft-Anforderungen und Testfälle zählen als Muss, Hoch oder Soll? | Den [Abgleich](Anforderungsabdeckung.md#abgleich-mit-dem-projektpflichtenheft-m306) vervollständigen und für jeden Fall Priorität sowie Teststatus festlegen. Damit lassen sich ausgeführte und bestandene Fälle getrennt auswerten. | Auftraggeberschaft und Projektteam | Zuordnung und Nenner der Quoten offen |
 
 ## 2. Leistungstest: Entscheidungsvorlage
 
@@ -51,4 +54,4 @@ Für jede Antwort Frage-ID, Entscheidung und konkrete Werte, entscheidende Perso
 
 ## 4. Verbleibende Entscheidungen
 
-Für die Abnahme fehlen insbesondere die Zuordnung der Muss-/Hoch-Anforderungen und Muss-Testfälle, die Backend-Kennung je Lauf sowie ein Termin für [PERF-01](Fehlerberichte/PERF-01.md). Der [Abschlussbericht](Abschlussbericht.md) führt die Auswirkungen auf die Empfehlung auf.
+Priorität haben die Entscheide zu Wochensoll, Lastprofil, Rollenrechten und Muss-/Hoch-Zuordnung (OF-12 bis OF-15). Für PERF-01 fehlen die bestätigte Zuständigkeit, der Meldungsnachweis und ein vereinbarter Behebungstermin. Die Backend-Kennung je Lauf ist in der [Versionsübersicht](Testumgebung-und-Softwarestand.md) nachzuführen. Der [Abschlussbericht](Abschlussbericht.md) zeigt die Auswirkungen auf die Empfehlung.

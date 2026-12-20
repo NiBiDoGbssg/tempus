@@ -1,6 +1,6 @@
 # Abschlussbericht Softwaretest Tempus
 
-**Projekt 001 · Ina3a / g04 · Version 1.0 · Stand 19. Dezember 2026**
+**Projekt 001 · Ina3a / g04 · Version 1.0 · Stand 20. Dezember 2026**
 
 Projektteam: Nicola Bianchini (Projektleitung), Aaron Hellmüller und Nico Reisacher (Tests). Auftraggeber: Riccardo Russo. Testobjekt: Tempus 1.1.0. M450-Abgabe: 20. Dezember 2026, 23:59 Uhr. Projektendtermin gemäss Auftrag: 14. Januar 2027.
 
@@ -21,7 +21,7 @@ Gemäss Systemziel 6 schliesst ein hoher offener Fehler ohne Termin auch eine Fr
 
 Der Projektauftrag verlangt alle geplanten Muss-Fälle ausgeführt und protokolliert sowie mindestens 90 % der Muss-/Hoch-Anforderungen durch ausgeführte Tests abgedeckt. Für eine Freigabe verlangt er mindestens 95 % bestandene Muss-Fälle ohne offene kritische oder hohe Fehler. Für eine Freigabe unter Auflagen verlangt er mindestens 80 % bestandene Muss-Fälle, keinen offenen kritischen Fehler und für jeden offenen hohen Fehler einen vereinbarten Behebungstermin.
 
-Die Anforderungsmatrix weist F01–F23 und Q01–Q08 aus. Die Prioritäten P0–P2 steuern die Testreihenfolge. Für die Berechnung der Abdeckungs- und Bestehensquoten fehlt weiterhin die verbindliche Zuordnung der einzelnen Anforderungen und Fälle zu Muss/Hoch bzw. Muss.
+Die Anforderungsmatrix weist F01–F23 und Q01–Q08 aus. Die Prioritäten P0–P2 steuern die Testreihenfolge. Der [Abgleich mit dem Projektpflichtenheft M306](Anforderungsabdeckung.md#abgleich-mit-dem-projektpflichtenheft-m306) dokumentiert die zugehörigen Nachweise und abweichenden Kriterien. Für die Berechnung der Abdeckungs- und Bestehensquoten fehlt weiterhin die verbindliche Zuordnung der einzelnen Anforderungen und Fälle zu Muss/Hoch bzw. Muss.
 
 ## Ergebnisse und Restrisiken je Risikobereich
 
@@ -48,7 +48,7 @@ Die Anforderungsmatrix weist F01–F23 und Q01–Q08 aus. Die Prioritäten P0–
 | Serverstand teilweise bestätigt | Der Serverlauf vom 16.12. verglich die Frontenddateien mit Tempus 1.1.0. Die Browserläufe vom 10.12. bestimmten den Build nicht. Die Bestätigung des Backend-Builds steht aus. |
 | Wochensoll in den Unterlagen weicht ab | Für den getesteten Produktstand wurden 40 Wochenstunden gemäss F07 verwendet. Die Abweichung zu 42 Stunden im Projektpflichtenheft bleibt fachlich offen. Die 42 Stunden Projektaufwand im Projektauftrag sind eine separate Grösse. |
 
-**Reihenfolge bis zum Projektabschluss.** Backend-Build und Muss-/Hoch-Zuordnung klären und die Quoten nachführen. Sobald eine Korrektur für PERF-01 bereitsteht, dasselbe Lastprofil erneut ausführen und die betroffenen Funktionen mit Regressionstests absichern. Die Resultate in Version 1.1 aufnehmen. Pro Person das Arbeitsjournal bis zum Projektabschluss nachführen.
+**Reihenfolge bis zum Projektabschluss.** Die abweichenden Sollwerte und die Muss-/Hoch-Zuordnung klären, die Quoten berechnen und die verbleibenden Muss-Varianten nach Priorität prüfen. Sobald eine Korrektur für PERF-01 bereitsteht, das gemischte Lastprofil erneut ausführen und die betroffenen Funktionen mit Regressionstests absichern. Ergebnisse in Version 1.1 aufnehmen und die drei Arbeitsjournale bis zum Projektabschluss nachführen.
 
 **Automatisierung.** Die MSTest-Suiten und den isolierten HTTP-Kurzlauf als Regression bei Änderungen an Berechnung, Rollen oder Buchungen beibehalten. Die Fälle liefern wiederholbare Soll-Ist-Vergleiche mit identischen Ausgangsdaten. Browserbedienung, Nutzung aus unterschiedlichen Netzen und die Leistungsabnahme auf der bereitgestellten Umgebung werden als eigene Prüfungen geführt.
 
@@ -61,4 +61,4 @@ Die Anforderungsmatrix weist F01–F23 und Q01–Q08 aus. Die Prioritäten P0–
 - [Bürolauf](Testlaeufe/Testlauf-2026-12-18-01.md), [Simulationen](Testlaeufe/Testlauf-2026-12-18-02.md), [Fehleingabe im Browser](Testlaeufe/Testlauf-2026-12-18-03.md) und [Nachweise zum Bewertungsraster](Bewertungsraster-Nachweise.md).
 - [Homeoffice-Lauf](Testlaeufe/Testlauf-2026-12-19-01.md) und [Smartphone-Lauf über Mobilfunk](Testlaeufe/Testlauf-2026-12-19-02.md).
 - [Regression und Slow-4G-Nachtest vom 18.12.](Testlaeufe/Testlauf-2026-12-18-04.md) auf Stand `b7f9a9b` sowie [Versionsübersicht](Testumgebung-und-Softwarestand.md).
-- [Review-Lauf mit HR-Stundenliste und lokalem Paketstart](Testlaeufe/Testlauf-2026-12-18-05.md).
+- [Review-Lauf mit HR-Stundenliste und lokalem Paketstart](Testlaeufe/Testlauf-2026-12-18-05.md) und [unabhängige Wiederholung von FEHLER-01 durch Aaron](Testlaeufe/Testlauf-2026-12-19-03.md).
