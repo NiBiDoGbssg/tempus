@@ -1,6 +1,6 @@
 # M450-Abgabe · Softwaretest Tempus · Ina3a / g04
 
-Projektteam: Nicola Bianchini, Aaron Hellmüller und Nico Reisacher. Referenzversion: Tempus 1.1.0. Abgabetermin: 20. Dezember 2026, 23:59 Uhr. Die Aufgabenstellung kündigt die Abgabeform separat an. Der bestätigte Abgabekanal war bei der Zusammenstellung offen.
+Projektteam: Nicola Bianchini, Aaron Hellmüller und Nico Reisacher. Referenzversion: Tempus 1.1.0. Abgabetermin: 20. Dezember 2026, 23:59 Uhr. Die Abgabe erfolgt in Microsoft Teams als ZIP-Datei mit einem Link zum [GitHub-Repository](https://github.com/NiBiDoGbssg/tempus).
 
 ## Abgabeunterlagen
 
