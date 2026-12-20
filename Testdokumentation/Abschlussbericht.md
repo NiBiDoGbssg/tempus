@@ -8,7 +8,7 @@ Projektteam: Nicola Bianchini (Projektleitung), Aaron Hellmüller und Nico Reisa
 
 **Einführung zurückstellen.** Auf `g04` sind Kernabläufe zur Zeiterfassung und Abrechnung belegt, darunter Rollenrechte, Lohnentwurf und Monatsabschluss in den geprüften Varianten. Der gemischte Lasttest mit zehn Sitzungen verfehlte die Zwei-Sekunden-Grenze auch bei wiederverwendeten Verbindungen. [PERF-01](Fehlerberichte/PERF-01.md) ist als hohe offene Abnahmeabweichung dokumentiert. Ursache und Behebungstermin sind offen.
 
-Gemäss Systemziel 6 schliesst ein hoher offener Fehler ohne Termin auch eine Freigabe unter Auflagen aus. Zeiterfassung und Wiederabruf sind im Büro, im Homeoffice und direkt auf einem Smartphone über Mobilfunk belegt. Die verbindliche Muss-/Hoch-Zuordnung für die Abdeckungs- und Freigabequoten steht aus. Der Entscheid über die Einführung liegt bei der Geschäftsleitung.
+Gemäss Systemziel 6 schliesst ein hoher offener Fehler ohne Termin auch eine Freigabe unter Auflagen aus. Zeiterfassung und Wiederabruf sind im Büro, im Homeoffice und direkt auf einem Smartphone über Mobilfunk belegt. Die für diese Auswertung hergeleitete Muss-Zuordnung ergibt 9 von 14 vollständig auf g04 bestandene Muss-Fälle (64,3 %). Damit ist auch die Schwelle von 80 % für eine Freigabe unter Auflagen unterschritten. Der Entscheid über die Einführung liegt bei der Geschäftsleitung.
 
 ## Umfang und Abdeckung
 
@@ -21,7 +21,7 @@ Gemäss Systemziel 6 schliesst ein hoher offener Fehler ohne Termin auch eine Fr
 
 Der Projektauftrag verlangt alle geplanten Muss-Fälle ausgeführt und protokolliert sowie mindestens 90 % der Muss-/Hoch-Anforderungen durch ausgeführte Tests abgedeckt. Für eine Freigabe verlangt er mindestens 95 % bestandene Muss-Fälle ohne offene kritische oder hohe Fehler. Für eine Freigabe unter Auflagen verlangt er mindestens 80 % bestandene Muss-Fälle, keinen offenen kritischen Fehler und für jeden offenen hohen Fehler einen vereinbarten Behebungstermin.
 
-Die Anforderungsmatrix weist F01–F23 und Q01–Q08 aus. Die Prioritäten P0–P2 steuern die Testreihenfolge. Der [Abgleich mit dem Projektpflichtenheft M306](Anforderungsabdeckung.md#abgleich-mit-dem-projektpflichtenheft-m306) dokumentiert die zugehörigen Nachweise und abweichenden Kriterien. Für die Berechnung der Abdeckungs- und Bestehensquoten fehlt weiterhin die verbindliche Zuordnung der einzelnen Anforderungen und Fälle zu Muss/Hoch bzw. Muss.
+Die [Muss- und Hoch-Auswertung](Anforderungsabdeckung.md#auswertung-für-muss-und-hoch) weist 28 von 29 Anforderungen mit mindestens einem ausgeführten Teilnachweis (96,6 %) aus. Die mindestens 90 % nach Systemziel 4 sind damit auf Basis der dokumentierten Arbeitszuordnung erreicht. Die Quote vollständig auf g04 bestandener Muss-Fälle ist davon getrennt. Die Arbeitszuordnung beruht auf dem Projektauftrag, dem Produktpflichtenheft und der Risikobewertung.
 
 ## Ergebnisse und Restrisiken je Risikobereich
 
@@ -46,9 +46,9 @@ Die Anforderungsmatrix weist F01–F23 und Q01–Q08 aus. Die Prioritäten P0–
 | ZEIT-01 zuerst durch Anmeldeunterbrechung blockiert | Daten bereinigt und Lauf erfolgreich wiederholt. Die Ursache der Unterbrechung ist unbestätigt. Ein reproduzierbarer Produktfehler wurde in diesem Lauf nicht nachgewiesen. |
 | LAST-02 verfehlt die Zwei-Sekunden-Grenze | [PERF-01](Fehlerberichte/PERF-01.md) enthält Reproduktion, Auswirkungen und Messwerte. Die zuständige Entwicklungs- oder Serverstelle soll die Ursache eingrenzen und einen Behebungstermin festlegen. |
 | Serverstand teilweise bestätigt | Der Serverlauf vom 16.12. verglich die Frontenddateien mit Tempus 1.1.0. Die Browserläufe vom 10.12. bestimmten den Build nicht. Die Bestätigung des Backend-Builds steht aus. |
-| Wochensoll in den Unterlagen weicht ab | Für den getesteten Produktstand wurden 40 Wochenstunden gemäss F07 verwendet. Die Abweichung zu 42 Stunden im Projektpflichtenheft bleibt fachlich offen. Die 42 Stunden Projektaufwand im Projektauftrag sind eine separate Grösse. |
+| Wochensoll in den Unterlagen weicht ab | Für den getesteten Produktstand wurden 40 Wochenstunden gemäss F07 verwendet. Die 42 Stunden im Projektpflichtenheft M306 bleiben als abweichende fachliche Vorgabe dokumentiert. Die 42 Stunden Projektaufwand im Projektauftrag sind eine separate Grösse. |
 
-**Reihenfolge bis zum Projektabschluss.** Die abweichenden Sollwerte und die Muss-/Hoch-Zuordnung klären, die Quoten berechnen und die verbleibenden Muss-Varianten nach Priorität prüfen. Sobald eine Korrektur für PERF-01 bereitsteht, das gemischte Lastprofil erneut ausführen und die betroffenen Funktionen mit Regressionstests absichern. Ergebnisse in Version 1.1 aufnehmen und die drei Arbeitsjournale bis zum Projektabschluss nachführen.
+**Reihenfolge bis zum Projektabschluss.** Die verbleibenden Muss-Varianten auf g04 nach Priorität prüfen und die Quoten mit den neuen Nachweisen aktualisieren. Sobald eine Korrektur für PERF-01 bereitsteht, das gemischte Lastprofil erneut ausführen und die betroffenen Funktionen mit Regressionstests absichern. Ergebnisse in Version 1.1 aufnehmen und die drei Arbeitsjournale bis zum Projektabschluss nachführen.
 
 **Automatisierung.** Die MSTest-Suiten und den isolierten HTTP-Kurzlauf als Regression bei Änderungen an Berechnung, Rollen oder Buchungen beibehalten. Die Fälle liefern wiederholbare Soll-Ist-Vergleiche mit identischen Ausgangsdaten. Browserbedienung, Nutzung aus unterschiedlichen Netzen und die Leistungsabnahme auf der bereitgestellten Umgebung werden als eigene Prüfungen geführt.
 

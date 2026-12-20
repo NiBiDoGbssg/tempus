@@ -58,7 +58,7 @@ Ein Fehlerbericht enthält ID, Schweregrad, Version und Umgebung, Rolle/Daten, r
 
 **Voraussetzungen für einen offiziellen Lauf:** Testserver freigegeben und erreichbar; Version und Konfiguration bekannt; Testkonten, Rechte und geeigneter Datenstand verfügbar; Testfälle mit Sollwerten und Protokollvorlage vorbereitet; Wiederherstellung oder Isolation geklärt. Fehlende Voraussetzungen als Blockierung dokumentieren.
 
-**Entscheidungsgrundlage.** Systemziel 6 verlangt für eine Freigabe mindestens 95 % bestandene Muss-Fälle und keine offenen kritischen oder hohen Fehler. Unter Auflagen gelten mindestens 80 %, keine offenen kritischen Fehler und vereinbarte Termine für hohe Fehler. Ein hoher Fehler ohne Termin spricht für Zurückstellung. Die Zuordnung der Muss-Fälle bleibt offen.
+**Entscheidungsgrundlage.** Systemziel 6 verlangt für eine Freigabe mindestens 95 % bestandene Muss-Fälle und keine offenen kritischen oder hohen Fehler. Unter Auflagen gelten mindestens 80 %, keine offenen kritischen Fehler und vereinbarte Termine für hohe Fehler. Ein hoher Fehler ohne Termin spricht für Zurückstellung. Die [Auswertungsmatrix](Anforderungsabdeckung.md#auswertung-für-muss-und-hoch) hält die hergeleitete Zuordnung und die Belege je Muss-Fall fest.
 
 Der Abschlussbericht zeigt je Risiko Abdeckung, Ergebnisse, offene Fehler und Lücken sowie deren Einfluss auf die Empfehlung. Er enthält keine erfundenen Messergebnisse und unterscheidet lokale Vorprüfung und Testserverlauf.
 
@@ -67,5 +67,5 @@ Der Abschlussbericht zeigt je Risiko Abdeckung, Ergebnisse, offene Fehler und L�
 - **26.11.2026:** Testkonzept, Testfälle und Testdaten vorbereiten.
 - **Woche ab 30.11.2026:** Tests nach Bereitstellung auf dem Testserver beginnen.
 - **20.12.2026** Abgabe des Softwaretests. Die Lehrperson legt Präsentationstermin und Abgabeweg separat fest.
-- Das Kurzprofil folgt Systemziel 7. Verbindliches Dauerprofil und Schwellen für technische Fehler sind noch zu klären.
+- Das Kurzprofil folgt Systemziel 7. Die [Prüfannahmen für Nachtest und Dauerlauf](Offene-Fragen-und-Entscheidungen.md#2-leistungstest-prüfsoll) legen die Messpunkte und Grenzen fest.
 - Ausstehende Angaben zu Netzen, Server-Build, Wiederherstellung und Meldeweg stehen in den [offenen Entscheidungen](Offene-Fragen-und-Entscheidungen.md).

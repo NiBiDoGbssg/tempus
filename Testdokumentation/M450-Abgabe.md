@@ -6,7 +6,7 @@ Projektteam: Nicola Bianchini, Aaron Hellmüller und Nico Reisacher. Referenzver
 
 | Bestandteil | Einstieg |
 | --- | --- |
-| Abschlussbericht und Freigabeempfehlung | [Abschlussbericht-M450-g04.pdf](Abschlussbericht-M450-g04.pdf) · [editierbare Fassung](Abschlussbericht.md) |
+| Abschlussbericht und Freigabeempfehlung | [Aktuelle Fassung](Abschlussbericht.md) · [vorheriger PDF-Stand](Abschlussbericht-M450-g04.pdf) |
 | Testkonzept, Risiken und Entscheidungen | [Testkonzept](Testkonzept.md) · [Risikomatrix](Risiken-und-Prioritaeten.md) · [offene Fragen](Offene-Fragen-und-Entscheidungen.md) |
 | Manuelle Testfälle, Rollen und Sollwerte | [Testfälle](Testfaelle.md) · [Testdaten](Testdaten.md) · [Rollen und Testkonten](Rollen-und-Testkonten.md) · [Anforderungsabdeckung](Anforderungsabdeckung.md) |
 | Automatisierte Tests und Ausgangsdaten | [Berechnungstests](../Tempus.Core.Tests/Tempus.Core.Tests.csproj) · [Integrationstests](../Tempus.Integration.Tests/Tempus.Integration.Tests.csproj) · [lokaler HTTP- und Lasttest](mehrbenutzer_lokal.py) · [SQLite-Demodaten](../Demodaten/tempus.sqlite3) |
